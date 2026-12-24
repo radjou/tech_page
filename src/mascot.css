@@ -1,0 +1,41 @@
+.mascot-figure{position:relative;display:flex;align-items:center;justify-content:center;min-width:0}
+.mascot-pose{width:auto;max-width:100%;height:100%;max-height:100%;object-fit:contain;transform-origin:50% 90%;filter:drop-shadow(0 5px 4px #59443918)}
+.pose-playing{animation-duration:3.8s;animation-timing-function:ease-in-out;animation-iteration-count:1}
+.pose-joyful.pose-playing,.pose-celebrating.pose-playing{animation-name:mascot-joy}
+.pose-curious.pose-playing,.pose-puzzled.pose-playing{animation-name:mascot-think}
+.pose-reader.pose-playing,.pose-scientist.pose-playing,.pose-helper.pose-playing{animation-name:mascot-study}
+.pose-artist.pose-playing{animation-name:mascot-create}
+.pose-waving.pose-playing{animation-name:mascot-wave}
+.pose-celebrating.pose-playing{animation-name:mascot-victory}
+.pose-puzzled.pose-playing{animation-name:mascot-puzzled}
+.pose-scientist.pose-playing{animation-name:mascot-research}
+.pose-helper.pose-playing{animation-name:mascot-helper}
+@keyframes mascot-joy{0%,100%{transform:translateY(0) rotate(0)}22%{transform:translateY(-9px) rotate(-3deg)}42%{transform:translateY(0) rotate(2deg)}62%{transform:translateY(-5px) rotate(-2deg)}82%{transform:translateY(0) rotate(1deg)}}
+@keyframes mascot-think{0%,100%{transform:rotate(0)}25%,55%{transform:rotate(-3deg)}40%,75%{transform:rotate(2deg)}}
+@keyframes mascot-study{0%,100%{transform:translateY(0) rotate(0)}28%,62%{transform:translateY(-4px) rotate(2deg)}45%,80%{transform:translateY(0) rotate(-1deg)}}
+@keyframes mascot-create{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-3deg)}40%,80%{transform:rotate(3deg)}}
+@keyframes mascot-wave{0%,100%{transform:rotate(0)}20%,55%{transform:rotate(-3deg)}38%,75%{transform:rotate(3deg)}}
+@keyframes mascot-victory{0%,100%{transform:translateY(0) rotate(0)}25%,60%{transform:translateY(-7px) rotate(-2deg)}43%,80%{transform:translateY(0) rotate(1deg)}}
+@keyframes mascot-puzzled{0%,100%{transform:rotate(0)}28%,65%{transform:rotate(3deg)}46%,82%{transform:rotate(-2deg)}}
+@keyframes mascot-research{0%,100%{transform:translateY(0) rotate(0)}35%,70%{transform:translateY(-3px) rotate(-2deg)}50%{transform:rotate(1deg)}}
+@keyframes mascot-helper{0%,100%{transform:rotate(0)}24%,62%{transform:rotate(2deg)}42%,80%{transform:rotate(-1deg)}}
+.mascot-replay{position:absolute;right:5px;bottom:5px;width:32px;height:32px;border:1px solid #9aab91;border-radius:50%;background:#faf5e9e8;color:var(--green);display:grid;place-items:center}
+.mascot-stage{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:1.77;background:radial-gradient(ellipse at 50% 80%,#c9dcb8 0%,#e9ecd4 42%,#f4e4c7 100%);display:grid;place-items:center}
+.stage-grid{position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#52674b13 1px,transparent 1px),linear-gradient(90deg,#52674b13 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(135deg,#000,transparent 95%)}
+.stage-orbit{position:absolute;border:1px solid #829b7955;border-radius:50%;width:47%;aspect-ratio:1;z-index:-1;left:26%;top:7%}
+.orbit-two{width:57%;left:21%;top:-2%;border-style:dashed}
+.hero-mascot{position:absolute;left:27%;width:46%;top:5%;height:87%}
+.hero-mascot:after{content:'';position:absolute;bottom:0;width:55%;height:12px;background:#6a795b30;border-radius:50%;filter:blur(5px);z-index:-1}
+.hero-mascot .mascot-replay{position:fixed;right:auto;bottom:auto}
+.mascot-stage>.hero-mascot .mascot-replay{position:absolute;left:calc(100% + 42%);bottom:0}
+.stage-note{position:absolute;display:flex;flex-direction:column;gap:4px;padding:10px 13px;border:1px solid #9fae90;border-radius:13px;background:#faf5e9e8;box-shadow:0 4px 0 #9caa8b66;color:var(--green);font:11px var(--mono);z-index:1}
+.stage-code{left:5%;top:16%;transform:rotate(-5deg)}.stage-code i{display:block;width:52px;height:3px;border-radius:4px;background:#b4c6a7}.stage-code i:last-child{width:34px}
+.stage-math{right:5%;top:16%;transform:rotate(5deg)}
+.stage-network{right:7%;bottom:15%;transform:rotate(3deg)}
+.auth-mascot{height:100px;width:85px}.auth-brand-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.auth-brand-row .logo{margin-bottom:0}
+.section-mascot{height:120px;width:100px}
+.mascot-aside{display:flex;align-items:center;gap:16px;border:1px solid var(--line);background:var(--cream);border-radius:16px;padding:12px;margin:16px 0}
+.mascot-aside p{font-size:14px}
+@media(max-width:520px){.stage-note{padding:5px 7px;font-size:8px;gap:2px;border-radius:8px}.stage-note svg{width:14px;height:14px}.stage-code i{height:2px;width:30px}.hero-mascot .mascot-replay{width:25px;height:25px}.section-mascot{height:90px;width:70px}}
+@media(prefers-reduced-motion:reduce){.mascot-pose.pose-playing{animation:none!important}.mascot-replay{display:none}}

@@ -6,6 +6,7 @@ const {paths,articles,projects}=await import('data:text/javascript;base64,'+Buff
 const html=await readFile('dist/index.html','utf8')
 const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const routes=[['/learn/','Learning paths','Explore structured AI learning paths.'],['/roadmap/','AI learning roadmap','From fundamentals to production AI systems.'],['/projects/','Project laboratory','Explore proposed AI engineering projects.'],['/fieldnotes/','Fieldnotes library','Browse concise AI engineering articles.'],['/about/','About AI Fieldnotes','Learn about AI Fieldnotes by Radjou S.'],['/playground/','AI playground','Explore guided AI demonstrations.'],...paths.map(p=>['/learn/'+p.slug+'/',p.title,p.description]),...projects.map(p=>['/projects/'+p.slug+'/',p.title,p.description]),...articles.map(a=>['/fieldnotes/'+a.slug+'/',a.title,a.description])]
+routes.push(['/welcome/','Sign in','Sign in to AI Fieldnotes.'],['/auth/callback/','Completing sign-in','Complete your sign-in.'],['/account/','Account settings','Manage your account preferences.'],['/privacy/','Privacy','Learn how sign-in and optional analytics use your data.'])
 for(const p of paths) for(const [i,t] of p.topics.entries()) routes.push(['/learn/'+p.slug+'/lesson-'+(i+1)+'/',t,p.description])
 for(const [route,title,description] of routes){
  const url='https://radjou.in'+route

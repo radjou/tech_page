@@ -1,5 +1,7 @@
 # AI Fieldnotes
 
+For Google sign-in and database-backed traffic analytics, follow [the Supabase setup guide](supabase/SETUP.md). The feature activates after the public Supabase configuration is supplied.
+
 A static React and TypeScript learning platform by Radjou S. The supplied mascot is displayed as a single image with restrained motion. The approved brand SVGs remain in public/brand.
 
 ## Local development
@@ -31,3 +33,7 @@ The included workflow builds dist and deploys it to GitHub Pages on pushes to ma
 ## Assets
 
 Brand SVGs and mascot artwork were supplied for this site. Fonts are bundled through Fontsource. Confirm redistribution rights for any new assets before publishing.
+
+The expression sheet is stored in artwork/mascot-expression-sheet.png. Transparent WebP poses live in public/mascots. Mascot.tsx provides reusable 3.8-second motion, a hero replay control and reduced-motion support. The illustrations are flat images, so movement is applied to each complete pose. Facial or limb animation would require rigged source artwork.
+
+To regenerate the poses, install Python with Pillow, NumPy and SciPy, then run python scripts/prepare-mascots.py.
