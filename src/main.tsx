@@ -1,0 +1,136 @@
+import React,{useEffect,useState,lazy,Suspense} from 'react'
+import {createRoot} from 'react-dom/client'
+import {ArrowDown,ArrowLeft,ArrowRight,BookOpen,Check,ChevronDown,Code2,Compass,GraduationCap,Lightbulb,Menu,Search,Sparkles,Target,X,Layers3,Network,Share2,Play,ChartNoAxesCombined} from 'lucide-react'
+import {motion,useReducedMotion} from 'motion/react'
+import gsap from 'gsap'
+import {ScrollTrigger} from 'gsap/ScrollTrigger'
+import Lenis from 'lenis'
+import {paths,articles,projects,demos} from './data'
+import {Diagram} from './Diagram'
+import {Code} from './Code'
+import {Daily} from './Daily'
+import {KnowledgeGallery} from './KnowledgeGallery'
+import {CourseLesson} from './CourseLesson'
+import {ConceptDiagram} from './ConceptDiagram'
+import {VideoShelf} from './VideoShelf'
+import {History} from './History'
+import {projectDetails} from './projectDetails'
+import 'katex/dist/katex.min.css'
+import './style.css'
+gsap.registerPlugin(ScrollTrigger)
+const Rag=lazy(()=>import('./chapters/rag.mdx'))
+const Attention=lazy(()=>import('./chapters/attention.mdx'))
+const Celebration=lazy(()=>import('./Celebration').then(m=>({default:m.Celebration})))
+const Foundations=lazy(()=>import('./chapters/foundations.mdx'))
+const Analytics=lazy(()=>import('./Analytics'))
+const nav=[['Learn','/learn/'],['Roadmaps','/roadmap/'],['Projects','/projects/'],['Fieldnotes','/fieldnotes/'],['About','/about/']]
+const path=decodeURIComponent(window.location.pathname).replace(/\/+$/,'')+'/'
+function readStore<T>(key:string,fallback:T):T {try{return JSON.parse(localStorage.getItem(key)||'null')??fallback}catch{return fallback}}
+function save(key:string,value:unknown){try{localStorage.setItem(key,JSON.stringify(value))}catch{}}
+function Logo(){return <a className="logo" href="/" aria-label="AI Fieldnotes home"><img src="/brand/primary.svg" alt=""/><span><strong>Radjou S</strong><small>AI · FIELDNOTES</small></span></a>}
+function Header(){
+ const [open,setOpen]=useState(false)
+ return <header className="header"><div className="header-inner"><Logo/><nav className={'nav '+(open?'open':'')} aria-label="Main navigation">{nav.map(([label,url])=><a key={url} className={path.startsWith(url)?'active':''} href={url}>{label}</a>)}</nav><a className="button primary header-cta" href="/learn/">Start Learning <ArrowRight size={16}/></a><button className="menu-toggle" onClick={()=>setOpen(!open)} aria-label={open?'Close menu':'Open menu'} aria-expanded={open}>{open?<X/>:<Menu/>}</button></div></header>
+}
+function Intro(){
+ const [show,setShow]=useState(()=>{try{return path==='/'&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('fieldnotes-intro')}catch{return false}})
+ useEffect(()=>{if(!show)return; const timer=setTimeout(()=>{setShow(false);try{sessionStorage.setItem('fieldnotes-intro','1')}catch{}},3000);return()=>clearTimeout(timer)},[show])
+ return show?<div className="intro" aria-label="Loading AI Fieldnotes"><img className="intro-wave" src="/brand/loader-wave.svg" alt="Loading"/></div>:null
+}
+function MotionSystem(){
+ const reduced=useReducedMotion()
+ useEffect(()=>{
+  if(reduced)return
+  const desktop=matchMedia('(min-width: 900px) and (pointer: fine)').matches
+  const lenis=desktop?new Lenis({autoRaf:false,duration:1.05}):null
+  const tick=(time:number)=>lenis?.raf(time*1000)
+  const update=()=>ScrollTrigger.update()
+  lenis?.on('scroll',update);gsap.ticker.add(tick)
+  const ctx=gsap.context(()=>{gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach(el=>{gsap.from(el,{y:20,opacity:0,duration:.65,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 94%',once:true}})})})
+  return()=>{ctx.revert();gsap.ticker.remove(tick);lenis?.destroy()}
+ },[reduced])
+ return null
+}
+function Hero(){
+ const reduced=useReducedMotion()
+ const [offset,setOffset]=useState({x:0,y:0})
+ return <section className="hero shell"><div className="hero-copy">
+  <motion.div className="eyebrow" initial={reduced?false:{opacity:0,y:8}} animate={{opacity:1,y:0}}><span className="status-dot"/> AI FIELDNOTES <span className="eyebrow-line"/> LEARNING STUDIO</motion.div>
+  <h1>{['Big ideas.','Simple explanations.','Real understanding.'].map((line,i)=><span className="headline-mask" key={line}><motion.span initial={reduced?false:{y:'100%'}} animate={{y:0}} transition={{duration:.65,delay:.12+i*.11,ease:[.22,1,.36,1]}} className={i===2?'accent':''}>{line}</motion.span></span>)}</h1>
+  <p className="hero-description">Explore AI, machine learning and engineering through short, crisp fieldnotes that make complex concepts click.</p>
+  <div className="actions"><a className="button primary" href="/learn/">Start Learning <ArrowRight size={18}/></a><a className="button secondary" href="/fieldnotes/"><BookOpen size={17}/> Explore Fieldnotes</a></div>
+  <div className="hero-index"><span>01 / 04</span><span className="index-rule"/><a href="#featured">Discover the library <ArrowDown size={14}/></a></div>
+ </div>
+ <div className="hero-art" onPointerMove={e=>{if(reduced||e.pointerType!=='mouse')return;const r=e.currentTarget.getBoundingClientRect();setOffset({x:(e.clientX-r.left-r.width/2)/45,y:(e.clientY-r.top-r.height/2)/45})}} onPointerLeave={()=>setOffset({x:0,y:0})}>
+   <motion.div className="art-frame" initial={reduced?false:{opacity:0,y:22}} animate={{opacity:1,y:0}} transition={{duration:.8,delay:.2}}><img className="mascot" src="/mascot.webp" srcSet="/mascot-800.webp 800w, /mascot.webp 1344w" sizes="(max-width: 800px) 95vw, 52vw" alt="Joyful learner in a yellow checked shirt celebrating an AI insight" fetchPriority="high"/></motion.div>
+   <span className="floating-tag" style={{transform:'translate('+offset.x+'px,'+offset.y+'px)'}}><Sparkles size={14}/> Short reads. Big insights.</span>
+   <motion.div className="insight-card" initial={reduced?false:{opacity:0,y:15}} animate={{opacity:1,y:0}} transition={{type:'spring',delay:.55}}><span className="insight-icon"><Lightbulb size={23}/></span><span><strong>Finally, I get it!</strong><small>Complex AI, made simple.</small></span></motion.div>
+ </div></section>
+}
+function SectionHead({kicker,title,description,link,label}:{kicker:string;title:string;description?:string;link?:string;label?:string}){
+ return <div className="section-head"><div><div className="eyebrow"><span className="status-dot"/>{kicker}</div><h2>{title}</h2>{description&&<p>{description}</p>}</div>{link&&<a className="text-link" href={link}>{label} <ArrowRight size={17}/></a>}</div>
+}
+function ArticleCard({article,index=0}:{article:typeof articles[number];index?:number}){
+ return <a className="article-card" href={'/fieldnotes/'+article.slug+'/'}><div className={'cover cover-'+index%3}><div className="cover-grid"/><span className="cover-label">FIELDNOTE / 0{index+1}</span>{index%2===0?<Network size={74} strokeWidth={1.1}/>:<Layers3 size={74} strokeWidth={1.1}/>}<span className="cover-mark">AI / FN</span></div><div className="card-body"><div className="meta">{article.topic} <span>·</span> {'date' in article?article.date:article.time+' min read'} <span>·</span> {article.level}</div><h3>{article.title}</h3><p>{article.description}</p><span className="text-link">Read fieldnote <ArrowRight size={16}/></span></div></a>
+}
+function PathCard({item,index}:{item:typeof paths[number];index:number}){
+ return <a className="path-card" href={'/learn/'+item.slug+'/'}><div className="path-top"><span className="path-number">{String(index+1).padStart(2,'0')}</span><ArrowRight size={18}/></div><div className="meta">{item.category} · {item.level}</div><h3>{item.title}</h3><p>{item.description}</p><div className="path-foot"><BookOpen size={15}/> {item.topics.length} lessons <span>·</span> {item.minutes} min</div></a>
+}
+function Home(){return <><Hero/><KnowledgeGallery/><section id="featured" className="section shell" data-reveal><SectionHead kicker="THE READING ROOM" title="Understand more. Read less." description="Clear explanations for curious minds and working engineers." link="/fieldnotes/" label="All fieldnotes"/><div className="article-grid">{articles.map((a,i)=><ArticleCard key={a.slug} article={a} index={i}/>)}</div></section>
+ <section className="section tinted"><div className="shell" data-reveal><SectionHead kicker="LEARNING PATHS" title="Build your AI foundations." description="Follow a structured path, one concept at a time." link="/learn/" label="Explore all paths"/><div className="path-grid">{[paths[1],paths[6],paths[7]].map((p,i)=><PathCard key={p.slug} item={p} index={i}/>)}</div></div></section>
+ <section className="section shell" data-reveal><SectionHead kicker="DAILY FIELDNOTE" title="One idea, made clearer." description="A concise, cited technical note."/><Daily/></section>
+ <section className="section shell" data-reveal><SectionHead kicker="INTERACTIVE LAB" title="See the idea in action." description="Explore guided, preset demonstrations of core AI concepts."/><Playground/></section><section className="section shell"><VideoShelf/></section></>}
+function Library(){
+ const [q,setQ]=useState(''),[topic,setTopic]=useState('All')
+ return <section className="section shell inner"><SectionHead kicker="FIELDNOTES LIBRARY" title="The reading room." description="Short technical notes, organized for discovery."/><div className="filters"><label className="search"><Search size={18}/><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search fieldnotes" aria-label="Search fieldnotes"/></label>{['All',...new Set(articles.map(a=>a.topic))].map(t=><button className={'chip '+(topic===t?'chosen':'')} onClick={()=>setTopic(t)} key={t}>{t}</button>)}</div><div className="article-grid">{articles.filter(a=>(topic==='All'||a.topic===topic)&&(a.title+' '+a.description+' '+a.topic).toLowerCase().includes(q.toLowerCase())).map((a,i)=><ArticleCard key={a.slug} article={a} index={i}/>)}</div>{!articles.some(a=>(topic==='All'||a.topic===topic)&&(a.title+' '+a.description+' '+a.topic).toLowerCase().includes(q.toLowerCase()))&&<p>No matching fieldnotes. Try another search.</p>}</section>
+}
+function Learn(){
+ const [done]=useState<string[]>(()=>readStore('fn-lessons',[]))
+ return <section className="section shell inner"><SectionHead kicker="LEARNING LIBRARY" title="Choose your learning path." description="Structured lessons from programming foundations to production AI."/><div className="progress-panel"><div><div className="meta">YOUR LOCAL PROGRESS</div><h3>{done.length} lessons completed</h3><p>Progress is saved in this browser.</p></div><Suspense fallback={null}><Analytics completed={done.length} total={paths.length*4}/></Suspense></div><History/><div className="path-grid">{paths.map((p,i)=><PathCard key={p.slug} item={p} index={i}/>)}</div></section>
+}
+function Roadmap(){return <section className="section shell inner"><SectionHead kicker="LEARNING ROADMAP" title="From fundamentals to production AI systems." description="Follow the milestones in order, or open any path to explore its prerequisites."/><div className="roadmap">{[0,1,2,3,5,7,8].map((n,i)=><a href={'/learn/'+paths[n].slug+'/'} className="milestone" key={n}><span>{String(i+1).padStart(2,'0')}</span><div><div className="meta">MILESTONE {i+1}</div><h3>{paths[n].title}</h3><p>{paths[n].description}</p></div><ArrowRight/></a>)}</div></section>}
+function PathDetail(){
+ const p=paths.find(x=>x.slug===path.split('/')[2])
+ const [done,setDone]=useState<string[]>(()=>readStore('fn-lessons',[]))
+ if(!p)return <NotFound/>
+ const toggle=(id:string)=>{const next=done.includes(id)?done.filter(x=>x!==id):[...done,id];setDone(next);save('fn-lessons',next)}
+ const count=p.topics.filter((_,i)=>done.includes(p.slug+':'+i)).length
+ return <section className="section shell inner"><a className="back" href="/learn/"><ArrowLeft size={16}/> All learning paths</a><SectionHead kicker={p.category+' · '+p.level} title={p.title} description={p.description}/><div className="reading-layout"><div><h3>Curriculum</h3><div className="lesson-list">{p.topics.map((t,i)=>{const id=p.slug+':'+i;return <div className="lesson" key={id}><span className="lesson-number">{String(i+1).padStart(2,'0')}</span><div><a className="lesson-link" href={'/learn/'+p.slug+'/lesson-'+(i+1)+'/'}><strong>{t}</strong></a><p>Practice · Explain {t.toLowerCase()} in your own words, then sketch a small example and one possible failure.</p></div><button className={'chip '+(done.includes(id)?'chosen':'')} onClick={()=>toggle(id)}>{done.includes(id)?<><Check size={15}/> Done</>:'Mark done'}</button></div>})}</div></div><aside className="side-panel"><div className="meta">PATH PROGRESS</div><h3>{count} of {p.topics.length} lessons</h3><progress value={count} max={p.topics.length}/><p>Saved locally on this device.</p><a className="text-link" href="/projects/">Explore project lab <ArrowRight size={15}/></a></aside></div>{count===p.topics.length&&<Suspense fallback={null}><Celebration/></Suspense>}</section>
+}
+function Article(){
+ const a=articles.find(x=>x.slug===path.split('/')[2])
+ const [progress,setProgress]=useState(0)
+ useEffect(()=>{const fn=()=>{const d=document.documentElement;setProgress(d.scrollHeight>d.clientHeight?Math.round(window.scrollY/(d.scrollHeight-d.clientHeight)*100):100)};window.addEventListener('scroll',fn,{passive:true});return()=>window.removeEventListener('scroll',fn)},[])
+ useEffect(()=>{if(a){const h=readStore<string[]>('fn-history',[]);save('fn-history',[a.slug,...h.filter(x=>x!==a.slug)])}},[a])
+ if(!a)return <NotFound/>
+ const Content=a.chapter==='rag'?Rag:a.chapter==='attention'?Attention:Foundations
+ return <section className="section shell inner"><div className="reading-progress" style={{width:progress+'%'}}/><a className="back" href="/fieldnotes/"><ArrowLeft size={16}/> Reading room</a><div className="eyebrow"><span className="status-dot"/>{a.topic} · {a.time} MIN READ</div><h1 className="page-title">{a.title}</h1><p className="lead">{a.description}</p><div className="reading-layout"><article className="prose"><Suspense fallback={<p>Loading chapter…</p>}><Content/></Suspense>{a.chapter==='rag'&&<><h2>Explore the pipeline</h2><Diagram steps={['Prepare evidence','Retrieve context','Answer and evaluate']}/></>}{a.chapter==='attention'&&<ConceptDiagram kind="attention"/>}<div className="article-end"><button className="button secondary" onClick={()=>{if(navigator.share)navigator.share({title:a.title,url:location.href}).catch(()=>{});else navigator.clipboard?.writeText(location.href)}}><Share2 size={16}/> Share fieldnote</button><a className="text-link" href={'/fieldnotes/'+articles.find(x=>x.slug!==a.slug)?.slug+'/'}>Next fieldnote <ArrowRight size={16}/></a></div></article><aside className="side-panel toc"><div className="meta">IN THIS NOTE</div>{(a.chapter==='rag'?['The retrieval pipeline','Worked example','Where it can fail','Try it'] : a.chapter==='attention'?['The scale of a dot product','Scaled attention','Try it']:['From data to model','A simple loss','Try it']).map(t=><a key={t} href={'#'+t.toLowerCase().replace(/ /g,'-')}>{t}</a>)}<button className="chip" onClick={()=>window.scrollTo({top:0,behavior:'auto'})}>Back to top</button></aside></div></section>
+}
+function Playground(){
+ const [selected,setSelected]=useState(0),[step,setStep]=useState(0)
+ const d=demos[selected]
+ return <div className="playground"><div className="demo-picker"><div className="meta"><Sparkles size={15}/> PRESET DEMONSTRATIONS</div>{demos.map((x,i)=><button key={x.title} className={selected===i?'picked':''} onClick={()=>{setSelected(i);setStep(0)}}>{x.title}<ArrowRight size={15}/></button>)}</div><div className="demo-content"><div className="meta">GUIDED EXPLANATION · NO LIVE AI CONNECTION</div><h3>{d.title}</h3><p>{d.answer}</p><Diagram key={selected} steps={d.steps}/>{selected===1&&<ConceptDiagram kind="vectors"/>}{selected===2&&<ConceptDiagram kind="attention"/>}<button className="chip chosen" onClick={()=>setStep((step+1)%d.steps.length)}>Next step <ArrowRight size={14}/></button><p className="step-note">Step {step+1} · {d.steps[step]}</p><Code code={d.code}/></div></div>
+}
+function Projects(){
+ const slug=path.split('/')[2],p=projects.find(x=>x.slug===slug)
+ if(slug&&!p)return <NotFound/>
+ return <section className="section shell inner"><SectionHead kicker="PROJECT LAB" title={p?p.title:'From concepts to systems.'} description={p?p.description:'Proposed project briefs for hands-on exploration. Implementation links will be added when available.'}/>{p?<><div className="meta">PROPOSED ARCHITECTURE</div><Diagram steps={p.steps}/><h3>Implementation walkthrough</h3><p className="meta">{projectDetails[p.slug].stack}</p><ol>{projectDetails[p.slug].walkthrough.map(s=><li key={s}>{s}</li>)}</ol><div className="side-panel"><div className="meta">LEARNING OUTCOME</div><p>{projectDetails[p.slug].outcome}</p></div><a className="back" href="/projects/"><ArrowLeft size={16}/> All projects</a></>:<div className="path-grid">{projects.map((x,i)=><a className="path-card" href={'/projects/'+x.slug+'/'} key={x.slug}><div className="path-top"><span className="path-number">0{i+1}</span><ArrowRight size={18}/></div><div className="meta">PROPOSED PROJECT</div><h3>{x.title}</h3><p>{x.description}</p></a>)}</div>}</section>
+}
+function About(){return <section className="section shell inner"><SectionHead kicker="ABOUT THE PLATFORM" title="Radjou S · AI Fieldnotes" description="Learn. Engineer. Build."/><div className="side-panel"><h3>Complex technology. Simple explanations.</h3><p>AI Fieldnotes is a learning platform for AI, machine learning and engineering. More personal details, Topmate and video links will be added as they become available.</p><a className="text-link" href="https://www.linkedin.com/in/radjou-s/" target="_blank" rel="noreferrer">LinkedIn <ArrowRight size={16}/></a></div><a className="button primary" href="/learn/">Explore learning paths <ArrowRight size={16}/></a></section>}
+function NotFound(){return <section className="section shell inner"><h1 className="page-title">Page not found.</h1><a className="button primary" href="/">Return home</a></section>}
+function App(){
+ let page:React.ReactNode
+ if(path==='/')page=<Home/>
+ else if(path==='/learn/')page=<Learn/>
+ else if(path.startsWith('/learn/')&&path.split('/')[3]?.startsWith('lesson-'))page=<CourseLesson/>
+ else if(path.startsWith('/learn/'))page=<PathDetail/>
+ else if(path==='/roadmap/')page=<Roadmap/>
+ else if(path==='/fieldnotes/')page=<Library/>
+ else if(path.startsWith('/fieldnotes/'))page=<Article/>
+ else if(path.startsWith('/projects/'))page=<Projects/>
+ else if(path==='/about/')page=<About/>
+ else if(path==='/playground/')page=<section className="section shell inner"><SectionHead kicker="INTERACTIVE LAB" title="AI playground."/><Playground/></section>
+ else page=<NotFound/>
+ return <><a href="#main" className="skip">Skip to content</a><Intro/><Header/><main id="main">{page}</main><footer><div className="shell footer-inner"><Logo/><span>Learn. Engineer. Build.</span><div><a href="/playground/">Playground</a><a href="/about/">About</a></div></div></footer><MotionSystem/></>
+}
+createRoot(document.getElementById('root')!).render(<App/>)

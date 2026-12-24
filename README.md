@@ -1,22 +1,33 @@
-# Radjou S · AI Fieldnotes
+# AI Fieldnotes
 
-The site is a static HTML, CSS and JavaScript website published from the repository root.
+A static React and TypeScript learning platform by Radjou S. The supplied mascot is displayed as a single image with restrained motion. The approved brand SVGs remain in public/brand.
 
-## Pages and assets
+## Local development
 
-- `index.html` contains the homepage, topic library, learning paths and featured fieldnote.
-- `rag-first-principles.html` is the first article and a starting point for future articles.
-- `profile.html` holds the professional and personal placeholders.
-- `fieldnotes.css` and `fieldnotes.js` provide the reading layout, interactive walkthrough and motion.
-- `styles.css` and `script.js` contain the original site styling and functionality.
-- `brand/` contains the approved logo and loading assets.
+Install Node.js 22 or newer, then run:
 
-## Add a fieldnote
+```sh
+npm ci
+npm run dev
+```
 
-1. Copy `rag-first-principles.html` to a new descriptive filename.
-2. Update its title, description, headings, article text, table of contents and source links.
-3. Add a link to the new page in `index.html` alongside the featured fieldnote or in the relevant learning path.
-4. Commit and push the changes to the branch configured in GitHub Pages.
+Open the URL printed by Vite. To validate the production site:
 
-The interactive RAG walkthrough uses an illustrative policy and runs entirely in the browser.
-The daily fieldnote still attempts to load `/api/daily-note` and displays its built-in fallback if that endpoint is unavailable. GitHub Pages does not provide that API.
+```sh
+npm run build
+npm run preview
+```
+
+## Content
+
+Edit src/data.ts for learning paths, project proposals and fieldnote metadata. Technical chapters live in src/chapters as MDX. Add a chapter component and route mapping in src/main.tsx when adding an article. The build generates static route entry points, article metadata and sitemap. The existing /api/daily-note integration is requested when the daily card loads and falls back to the dated, cited note in src/Daily.tsx on static hosting. A separate server can implement that endpoint. No client secrets are needed.
+
+Progress and reading history are stored in the current browser only. Playground responses and project briefs are educational presets and proposals. Add verified project, video, Topmate and profile links when available.
+
+## GitHub Pages
+
+The included workflow builds dist and deploys it to GitHub Pages on pushes to main. In repository Settings → Pages, select GitHub Actions as the source. The public/CNAME file contains radjou.in. Keep the custom domain configured in Pages and point DNS to GitHub Pages. The generated static paths support direct navigation and refresh on the custom domain. Do not publish source or local environment files as deployment artifacts.
+
+## Assets
+
+Brand SVGs and mascot artwork were supplied for this site. Fonts are bundled through Fontsource. Confirm redistribution rights for any new assets before publishing.

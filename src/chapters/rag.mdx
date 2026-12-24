@@ -1,0 +1,46 @@
+import {Code} from '../Code'
+
+# Retrieval-augmented generation
+
+A language model learns patterns during training. It may lack a recent policy, an internal document, or the exact facts needed for a question. Retrieval-augmented generation (RAG) searches an external collection and supplies relevant evidence to the model at answer time.
+
+For example, a company assistant can search its policy documents before answering a question about leave. The source can be updated without retraining the language model.
+
+## The retrieval pipeline
+
+First, prepare the documents for search. A common approach splits documents into passages, creates numerical representations called embeddings, and stores them in an index. Keyword search is another option.
+
+## Worked example
+
+Suppose a policy says customers may request a refund within 30 days of purchase. A visitor asks how long they have to request one.
+
+The retriever selects the policy passage. The model receives the question and passage together, then can answer “within 30 days of purchase” and cite the policy. This is a simplified example with an illustrative policy.
+
+## Where it can fail
+
+Search may miss the relevant passage, retrieve an outdated policy, or return conflicting evidence. The model may also misinterpret a correct passage. Evaluate retrieval and answer quality separately, check source freshness, and allow the system to say when evidence is insufficient.
+
+## Similarity in practice
+
+Cosine similarity compares the direction of two vectors:
+
+$$
+\operatorname{sim}(a,b)=\frac{a\cdot b}{\|a\|\|b\|}
+$$
+
+A higher score means the vectors point in more similar directions. Similarity is a retrieval signal, and the retrieved text still needs to be relevant.
+
+## A Python sketch
+
+<Code code={"def answer_question(question, index, generate):\n    passages = index.search(question, k=3)\n    return generate(question, context=passages)"}/>
+
+This sketch assumes the index handles query encoding and returns passages with source identifiers.
+
+## Try it
+
+Take three short paragraphs and write a question for each. Identify which paragraph should be retrieved and explain why. Then consider what happens when the answer is absent.
+
+## Sources and further reading
+
+* [Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://papers.nips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html)
+* [Microsoft Learn, RAG and indexes](https://learn.microsoft.com/en-us/azure/foundry/concepts/retrieval-augmented-generation)

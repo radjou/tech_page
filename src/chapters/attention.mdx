@@ -1,0 +1,23 @@
+# Why does attention divide by √dₖ?
+
+Large dot-product scores can push softmax into regions with small gradients.
+
+## The scale of a dot product
+
+Suppose query and key components are independent, each with mean zero and variance one. The dot product is a sum of $d_k$ products, so its variance is $d_k$ under these assumptions.
+
+## Scaled attention
+
+Dividing by $\sqrt{d_k}$ keeps the variance near one before softmax.
+
+$$
+\operatorname{Attention}(Q,K,V)=\operatorname{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V
+$$
+
+## Try it
+
+Compare softmax on the scores [1, 2, 3] and [10, 20, 30]. Notice how the larger scores concentrate weight on the largest value.
+
+## Source
+
+[Attention Is All You Need · Vaswani et al.](https://arxiv.org/abs/1706.03762)

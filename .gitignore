@@ -22,3 +22,7 @@ coverage/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Local demo captures
+demo-*.png
+.vite/
