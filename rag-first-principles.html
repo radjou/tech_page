@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171C24">
+  <meta name="description" content="A beginner's guide to retrieval-augmented generation, from document indexing to grounded answers.">
+  <title>RAG from First Principles — Radjou S</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="fieldnotes.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand-lockup" href="index.html#top" aria-label="Radjou S, AI Fieldnotes">
+      <picture><source media="(prefers-reduced-motion: reduce)" srcset="brand/primary.svg"><img class="brand-symbol" src="brand/convergence-loop.svg" alt=""></picture>
+      <span class="brand-copy"><strong>Radjou S</strong><span class="brand-name">AI · FIELDNOTES</span><small>Learn. Engineer. Build.</small></span>
+    </a>
+    <nav class="nav" aria-label="Main navigation"><a href="index.html#fieldnotes">Fieldnotes</a><a href="index.html#library">Library</a><a href="index.html#paths">Learning paths</a></nav>
+    <a class="contact-link" href="https://www.linkedin.com/in/radjou-s/" target="_blank" rel="me noopener noreferrer">Connect</a>
+  </header>
+  <main id="main" class="article-layout wrap">
+    <aside class="article-toc" aria-label="On this page">
+      <span>On this page</span>
+      <a href="#idea">The idea</a><a href="#pipeline">The pipeline</a><a href="#example">Worked example</a><a href="#limits">Limitations</a><a href="#sources">Sources</a>
+    </aside>
+    <article class="article-body">
+      <p class="eyebrow">RAG series · Beginner · Fieldnote 01</p>
+      <h1>RAG from first principles</h1>
+      <p class="article-lead">How retrieval gives a language model evidence to work with when it answers a question.</p>
+      <section id="idea">
+        <h2>The idea</h2>
+        <p>A language model learns patterns during training. It may lack a recent policy, an internal document, or the exact facts needed for a question. Retrieval-augmented generation (RAG) searches an external collection and supplies relevant evidence to the model at answer time.</p>
+        <p>For example, a company assistant can search its policy documents before answering a question about leave. The source can be updated without retraining the language model.</p>
+      </section>
+      <section id="pipeline">
+        <h2>The pipeline</h2>
+        <p>First, prepare the documents for search. A common approach splits documents into passages, creates numerical representations called embeddings, and stores them in an index. Keyword search is another option.</p>
+        <div class="article-flow" aria-label="RAG stages"><span>Retrieve</span><b aria-hidden="true">→</b><span>Augment</span><b aria-hidden="true">→</b><span>Generate</span></div>
+        <ol>
+          <li><strong>Retrieve.</strong> Search the index for passages relevant to the question.</li>
+          <li><strong>Augment.</strong> Assemble the question and selected passages into the model's context.</li>
+          <li><strong>Generate.</strong> Ask the model to answer using that context and provide sources where possible.</li>
+        </ol>
+      </section>
+      <section id="example">
+        <h2>Worked example</h2>
+        <p>Suppose a policy says customers may request a refund within 30 days of purchase. A visitor asks how long they have to request one.</p>
+        <p>The retriever selects the policy passage. The model receives the question and passage together, then can answer “within 30 days of purchase” and cite the policy. This is a simplified example with an illustrative policy.</p>
+      </section>
+      <section id="limits">
+        <h2>Where it can fail</h2>
+        <p>Search may miss the relevant passage, retrieve an outdated policy, or return conflicting evidence. The model may also misinterpret a correct passage. Evaluate retrieval and answer quality separately, check source freshness, and allow the system to say when evidence is insufficient.</p>
+        <p>Next in the series, we will look at how splitting documents into passages affects retrieval.</p>
+      </section>
+      <section id="sources">
+        <h2>Sources and further reading</h2>
+        <ul>
+          <li><a href="https://papers.nips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html">Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks, NeurIPS 2020</a></li>
+          <li><a href="https://learn.microsoft.com/en-us/azure/foundry/concepts/retrieval-augmented-generation">Microsoft Learn, RAG and indexes</a></li>
+        </ul>
+      </section>
+      <a class="button button-dark" href="index.html#fieldnotes">← Back to fieldnotes</a>
+    </article>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner"><span>Radjou S · AI Fieldnotes</span><a href="index.html">Home</a></div></footer>
+  <script src="fieldnotes.js" defer></script>
+</body>
+</html>

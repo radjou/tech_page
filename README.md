@@ -1,13 +1,22 @@
-# tech_page
-A personal tech blog page
+# Radjou S · AI Fieldnotes
 
-## Site files
+The site is a static HTML, CSS and JavaScript website published from the repository root.
 
-- `index.html` is the static homepage.
-- `styles.css` contains the responsive design.
-- `script.js` handles topic filters, the daily fieldnote, and loading states.
-- `brand/` contains the Neural Convergence V3 logo, reduced-motion static mark, and V5 loading buffer.
+## Pages and assets
 
-Open `index.html` locally to preview the site. The daily fieldnote uses `/api/daily-note`, which is served by the current Sites host; a future GitHub Pages migration will need a replacement for that endpoint and its scheduled updates.
+- `index.html` contains the homepage, topic library, learning paths and featured fieldnote.
+- `rag-first-principles.html` is the first article and a starting point for future articles.
+- `profile.html` holds the professional and personal placeholders.
+- `fieldnotes.css` and `fieldnotes.js` provide the reading layout, interactive walkthrough and motion.
+- `styles.css` and `script.js` contain the original site styling and functionality.
+- `brand/` contains the approved logo and loading assets.
 
-Fonts are loaded from Google Fonts at runtime; no font binaries are included in this repository.
+## Add a fieldnote
+
+1. Copy `rag-first-principles.html` to a new descriptive filename.
+2. Update its title, description, headings, article text, table of contents and source links.
+3. Add a link to the new page in `index.html` alongside the featured fieldnote or in the relevant learning path.
+4. Commit and push the changes to the branch configured in GitHub Pages.
+
+The interactive RAG walkthrough uses an illustrative policy and runs entirely in the browser.
+The daily fieldnote still attempts to load `/api/daily-note` and displays its built-in fallback if that endpoint is unavailable. GitHub Pages does not provide that API.
