@@ -1,5 +1,4 @@
 import {ArrowUpRight} from 'lucide-react'
-import {paths} from './data'
 const items=[{label:'Python',slug:'python',kind:'code'},{label:'Mathematics',slug:'mathematics',kind:'math'},{label:'Neural networks',slug:'deep-learning',kind:'network'},{label:'Retrieval',slug:'rag',kind:'retrieval'},{label:'AI agents',slug:'agents',kind:'agent'}]
 function Art({kind}:{kind:string}){
  if(kind==='code')return <svg viewBox="0 0 140 76" aria-hidden="true"><g fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M44 21 27 38l17 17m52-34 17 17-17 17M79 15 61 61"/></g></svg>

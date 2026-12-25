@@ -1,6 +1,6 @@
 import React,{useEffect,useState,lazy,Suspense} from 'react'
 import {createRoot} from 'react-dom/client'
-import {ArrowDown,ArrowLeft,ArrowRight,BookOpen,Check,ChevronDown,Code2,Compass,GraduationCap,Lightbulb,Menu,Search,Sparkles,Target,X,Layers3,Network,Share2,Play,ChartNoAxesCombined} from 'lucide-react'
+import {ArrowDown,ArrowLeft,ArrowRight,BookOpen,Check,Lightbulb,Menu,Search,Sparkles,X,Layers3,Network,Share2} from 'lucide-react'
 import {motion,useReducedMotion} from 'motion/react'
 import gsap from 'gsap'
 import {ScrollTrigger} from 'gsap/ScrollTrigger'
