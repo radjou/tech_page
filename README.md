@@ -22,9 +22,19 @@ npm run preview
 
 ## Content
 
-Edit src/data.ts for learning paths, project proposals and fieldnote metadata. Technical chapters live in src/chapters as MDX. Add a chapter component and route mapping in src/main.tsx when adding an article. The build generates static route entry points, article metadata and sitemap. The existing /api/daily-note integration is requested when the daily card loads and falls back to the dated, cited note in src/Daily.tsx on static hosting. A separate server can implement that endpoint. No client secrets are needed.
+Edit src/data.ts for learning paths, project proposals and fieldnote metadata. Technical chapters live in src/chapters as MDX. Add a chapter component and route mapping in src/main.tsx when adding an article. The build generates static route entry points, article metadata and sitemap. No client secrets are needed.
 
 Progress and reading history are stored in the current browser only. Playground responses and project briefs are educational presets and proposals. Add verified project, video, Topmate and profile links when available.
+
+## Daily fieldnote
+
+The home page shows the note in src/daily-note.json. To publish a new note, replace the values in that file and merge the change to main; the deployment builds it into the site. Earlier notes stay in the file's Git history.
+
+- date: the publication date in IST, as YYYY-MM-DD. It cannot be in the future.
+- topic, title, summary and body: plain text.
+- sources: at least one primary source, each with a title and an https:// address.
+
+`npm run build` checks these rules first and stops if the note breaks one.
 
 ## GitHub Pages
 
