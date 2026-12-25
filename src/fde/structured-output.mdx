@@ -1,0 +1,61 @@
+import {Code} from '../Code'
+import {Diagram} from '../Diagram'
+
+**Structured output means the model fills in a form instead of writing a paragraph.** You decide the boxes on the form. The model puts the facts in them, and your software reads each box.
+
+## The idea
+
+A model normally replies in free text. A person can read that, but software needs each fact in a known place.
+
+Suppose a customer writes: "Invoice INV-204 charged us ₹18,500 twice." You ask a model what the email is about.
+
+Here is the same answer in both styles:
+
+<div className="reply-compare">
+<div><h3>Free text</h3><p>It looks like this customer was billed twice for invoice INV-204, which came to ₹18,500. You may want to look into it.</p></div>
+<div><h3>Structured output</h3><dl><div><dt>Category</dt><dd>billing</dd></div><div><dt>Invoice number</dt><dd>INV-204</dd></div><div><dt>Amount in rupees</dt><dd>18500</dd></div><div><dt>Needs a person?</dt><dd>yes</dd></div></dl></div>
+</div>
+
+The next free-text reply could be worded differently, so your software can't reliably find the invoice number. With structured output, each fact has its own named box, so software can open a ticket and send it to the billing team.
+
+## Three words to know
+
+* **JSON** is the text format usually used for the filled-in form. Each box has a name and a value.
+* **Schema** is the blank form. It lists the boxes, what type of value each one takes and which choices are allowed.
+* **Validation** is the check that a reply matches the schema before anything uses it.
+
+<Diagram steps={['Design the form','Model fills it in','Check the form','Use it, or send it to a person']}/>
+
+## What it looks like in JSON
+
+This is the same filled-in form, as your software receives it:
+
+<Code label="JSON · EXAMPLE" code={"{\n  \"category\": \"billing\",\n  \"invoice_id\": \"INV-204\",\n  \"amount_inr\": 18500,\n  \"needs_human\": true\n}"}/>
+
+You can ask for this in the prompt, but the model may still add extra words or miss a box. Many providers let you send the schema with your request and hold the model to it. That is more dependable. Keep your own check too, because a reply can be cut off or the model can refuse.
+
+## In a client project
+
+Design the form with the people who will use it. Ask two questions:
+
+* **What if the email doesn't mention a value?** Allow an empty box. If the box must be filled, the model may make something up.
+* **Who gets the replies that fail the check?** Name a person or team, and count the failures. A rising count tells you something has changed.
+
+## Common mistake
+
+A correctly filled-in form can still contain a wrong fact. If the model writes INV-240 instead of INV-204, every box is filled and the invoice is wrong. Check important values against the client's own system.
+
+## Check yourself
+
+<details>
+<summary>Every reply passes the check, but some tickets go to the wrong team. Is the schema broken?</summary>
+
+Probably not. The schema checks that the category is one of the allowed choices, not that it is the right one. To measure that, test the model on emails where you already know the correct category.
+
+</details>
+
+## Sources
+
+* [Claude documentation: structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
+* [Claude documentation: when a reply might not match the schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting)
+* [JSON Schema documentation: about JSON and schemas](https://json-schema.org/understanding-json-schema/about)
