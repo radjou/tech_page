@@ -5,6 +5,5 @@
     "Temperature changes how strongly it prefers the likely ones. At a low temperature, “sent” rises to 87% and nearly always wins. At a high one it drops to 51%, and the weaker choices appear more often. The scores behind them stay the same.",
     "The model sees only what fits in its context window. In the example chat, Priya gives a name in the first message. The oldest messages no longer fit, so when Priya asks “What’s my name?”, the model doesn’t know."
   ]}},
-  {"slug": "getting-output-your-software-can-check", "title": "Getting output your software can check", "summary": "Ask for a fixed shape, validate it, and plan for the replies that fail.", "topic": "LLM basics", "minutes": 5, "date": "2026-12-25"},
   {"slug": "why-rag-exists", "title": "Why RAG exists", "summary": "What a model can't know about a company, and how retrieval fills the gap.", "topic": "RAG", "minutes": 5, "date": "2026-12-25"}
 ]
