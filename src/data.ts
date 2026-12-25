@@ -9,7 +9,7 @@ const rows: [string,string,string,string,string,string[]][] = [
 ['rag','Retrieval-Augmented Generation','Retrieval','Ground model answers in relevant documents.','Intermediate',['Documents and chunks','Vector retrieval','Grounded generation','Evaluate retrieval']],
 ['agents','Agentic AI','Agents','Explore tool use, state and controlled workflows.','Intermediate',['Tools and schemas','State and memory','Workflow design','Evaluate an agent']],
 ['system-design','AI System Design','Engineering','Design reliable systems around models and data.','Advanced',['Requirements','Serving architecture','Observability','Reliability']],
-['fde','Forward Deployed Engineering','Engineering','Connect technical prototypes to real user needs.','Advanced',['Discovery','Prototype design','Deployment planning','Measure outcomes']]
+['fde','Forward Deployed Engineering','Engineering','Turn AI concepts into systems a client can use.','Intermediate',[]]
 ]
 export const paths:Path[]=rows.map(([slug,title,category,description,level,topics])=>({slug,title,category,description,level,topics,minutes:topics.length*15}))
 export const articles=[

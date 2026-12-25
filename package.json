@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/check-daily-note.mjs && tsc --noEmit && vite build && node scripts/generate-pages.mjs",
+    "build": "node scripts/check-daily-note.mjs && node scripts/check-fde-lessons.mjs && tsc --noEmit && vite build && node scripts/generate-pages.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
