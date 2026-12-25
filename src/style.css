@@ -51,3 +51,4 @@
 .series-lesson{max-width:760px}.series-lesson details{border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:16px 0}.series-lesson summary{cursor:pointer;font-weight:600}
 .series-lesson ul{list-style:disc;padding-left:22px;margin:12px 0 18px}.series-lesson li{margin:8px 0}.series-lesson li a{color:var(--green);text-decoration:underline;text-underline-offset:3px}.series-lesson>.button{margin-top:26px}
 .lesson-video{margin:18px 0 30px;max-width:560px}.lesson-video video{display:block;width:100%;height:auto;aspect-ratio:1;border:1px solid var(--line);border-radius:18px;background:var(--canvas)}.lesson-video figcaption{margin:10px 0;color:var(--muted);font-size:14px}.lesson-video details p{font-size:16px}
+.latest-lessons{margin:44px 0 34px}.home-lessons{padding-top:12px}.home-lessons .latest-lessons{margin:0}.latest-lessons .path-card{min-height:0}.latest-lessons .path-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
