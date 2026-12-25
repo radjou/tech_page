@@ -25,6 +25,7 @@ for(const slug of slugs) if(files.has(slug)){
 const media=new Set(await readdir('public/lessons').catch(()=>[])),wanted=new Set()
 for(const l of lessons) if(l.video){
  if(!Number.isInteger(l.video.seconds)||l.video.seconds<1) errors.push(l.slug+': video seconds must be a whole number')
+ if('voice' in l.video&&typeof l.video.voice!=='boolean') errors.push(l.slug+': video voice must be true or false')
  if(!Array.isArray(l.video.text)||!l.video.text.length||l.video.text.some(p=>typeof p!=='string'||!p.trim())) errors.push(l.slug+': video text must describe the video in words')
  for(const f of [l.slug+'.mp4',l.slug+'.jpg']){
   wanted.add(f)

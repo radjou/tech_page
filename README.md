@@ -42,7 +42,7 @@ The path at /learn/fde/ lists the lessons in src/fde-lessons.json, in that order
 
 `npm run build` stops if a lesson has no source link, has a future date, or has a text file that isn't listed.
 
-A lesson can have a short animated video: add public/lessons/<slug>.mp4 and <slug>.jpg (the still shown before it plays, each up to 3 MB), and a `video` entry with its length in seconds and the same content in words. The build stops if a file is missing or belongs to no lesson.
+A lesson can have a short animated video: add public/lessons/<slug>.mp4 and <slug>.jpg (the still shown before it plays, each up to 3 MB), and a `video` entry with its length in seconds and the same content in words. Set `voice` to true when the video has a voice-over. The build stops if a file is missing or belongs to no lesson.
 
 This repository is public, so keep unpublished lessons and plans out of it, including branches and pull requests.
 

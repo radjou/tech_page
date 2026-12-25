@@ -3,7 +3,7 @@ import {ArrowLeft,ArrowRight,Check} from 'lucide-react'
 import lessons from './fde-lessons.json'
 import {paths} from './data'
 const chapters=Object.fromEntries(Object.entries(import.meta.glob<{default:ComponentType}>('./fde/*.mdx')).map(([file,load])=>[file.slice('./fde/'.length,-'.mdx'.length),lazy(load)]))
-type Lesson={slug:string;title:string;summary:string;topic:string;minutes:number;date:string;video?:{seconds:number;text:string[]}}
+type Lesson={slug:string;title:string;summary:string;topic:string;minutes:number;date:string;video?:{seconds:number;voice?:boolean;text:string[]}}
 const all:Lesson[]=lessons
 const base='/learn/fde/'
 const idOf=(slug:string)=>'fde:'+slug
@@ -21,8 +21,8 @@ export function FdePath(){
  {topics.map(topic=><div className="series-topic" key={topic}><h2>{topic}</h2><div className="lesson-list">{lessons.map((l,i)=>l.topic===topic&&<div className="lesson" key={l.slug}><span className="lesson-number">{String(i+1).padStart(2,'0')}</span><div><a className="lesson-link" href={base+l.slug+'/'}><strong>{l.title}</strong></a><p>{l.summary}</p><div className="meta">{formatDate(l.date)} · {l.minutes} min read</div></div>{done.includes(idOf(l.slug))&&<span className="chip chosen"><Check size={15}/> Done</span>}</div>)}</div></div>)}</section>
 }
 const clock=(seconds:number)=>Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')
-function LessonVideo({slug,title,video}:{slug:string;title:string;video:{seconds:number;text:string[]}}){
- return <figure className="lesson-video"><video controls playsInline preload="none" width={1080} height={1080} poster={'/lessons/'+slug+'.jpg'} src={'/lessons/'+slug+'.mp4'} aria-label={'Animated video: '+title}/><figcaption>Watch the idea first · {clock(video.seconds)} · no sound needed</figcaption><details><summary>Read the video as text</summary>{video.text.map(p=><p key={p}>{p}</p>)}</details></figure>
+function LessonVideo({slug,title,video}:{slug:string;title:string;video:{seconds:number;voice?:boolean;text:string[]}}){
+ return <figure className="lesson-video"><video controls playsInline preload="none" width={1080} height={1080} poster={'/lessons/'+slug+'.jpg'} src={'/lessons/'+slug+'.mp4'} aria-label={'Animated video: '+title}/><figcaption>Watch the idea first · {clock(video.seconds)} · {video.voice?'with voice-over':'no sound needed'}</figcaption><details><summary>Read the video as text</summary>{video.text.map(p=><p key={p}>{p}</p>)}</details></figure>
 }
 export function FdeLesson(){
  const {done,toggle}=useDone()
