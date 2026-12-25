@@ -3,11 +3,13 @@ import ts from 'typescript'
 const source=await readFile('src/data.ts','utf8')
 const js=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2020}}).outputText
 const {paths,articles,projects}=await import('data:text/javascript;base64,'+Buffer.from(js).toString('base64'))
+const fdeLessons=JSON.parse(await readFile('src/fde-lessons.json','utf8'))
 const html=await readFile('dist/index.html','utf8')
 const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const routes=[['/learn/','Learning paths','Explore structured AI learning paths.'],['/roadmap/','AI learning roadmap','From fundamentals to production AI systems.'],['/projects/','Project laboratory','Explore proposed AI engineering projects.'],['/fieldnotes/','Fieldnotes library','Browse concise AI engineering articles.'],['/about/','About AI Fieldnotes','Learn about AI Fieldnotes by Radjou S.'],['/playground/','AI playground','Explore guided AI demonstrations.'],...paths.map(p=>['/learn/'+p.slug+'/',p.title,p.description]),...projects.map(p=>['/projects/'+p.slug+'/',p.title,p.description]),...articles.map(a=>['/fieldnotes/'+a.slug+'/',a.title,a.description])]
 routes.push(['/welcome/','Sign in','Sign in to AI Fieldnotes.'],['/auth/callback/','Completing sign-in','Complete your sign-in.'],['/account/','Account settings','Manage your account preferences.'],['/privacy/','Privacy','Learn how sign-in and optional analytics use your data.'])
 for(const p of paths) for(const [i,t] of p.topics.entries()) routes.push(['/learn/'+p.slug+'/lesson-'+(i+1)+'/',t,p.description])
+for(const l of fdeLessons) routes.push(['/learn/fde/'+l.slug+'/',l.title,l.summary])
 for(const [route,title,description] of routes){
  const url='https://radjou.in'+route
  const isArticle=route.startsWith('/fieldnotes/')&&route!='/fieldnotes/'
@@ -19,4 +21,5 @@ await writeFile('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlse
 await writeFile('dist/robots.txt','User-agent: *\nAllow: /\nSitemap: https://radjou.in/sitemap.xml\n')
 await writeFile('dist/.nojekyll','')
 await writeFile('dist/rag-first-principles.html','<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/fieldnotes/rag-from-first-principles/"><a href="/fieldnotes/rag-from-first-principles/">Read RAG from first principles</a>')
+for(const n of [1,2,3,4]){const dir='dist/learn/fde/lesson-'+n;await mkdir(dir,{recursive:true});await writeFile(dir+'/index.html','<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/learn/fde/"><a href="/learn/fde/">Forward Deployed Engineering lessons</a>')}
 await writeFile('dist/profile.html','<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/about/"><a href="/about/">About Radjou S</a>')

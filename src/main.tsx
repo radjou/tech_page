@@ -11,6 +11,8 @@ import {Code} from './Code'
 import {Daily} from './Daily'
 import {KnowledgeGallery} from './KnowledgeGallery'
 import {CourseLesson} from './CourseLesson'
+import {FdePath,FdeLesson} from './FdeSeries'
+import fdeLessons from './fde-lessons.json'
 import {ConceptDiagram} from './ConceptDiagram'
 import {VideoShelf} from './VideoShelf'
 import {History} from './History'
@@ -76,7 +78,9 @@ function ArticleCard({article,index=0}:{article:typeof articles[number];index?:n
  return <a className="article-card" href={'/fieldnotes/'+article.slug+'/'}><div className={'cover cover-'+index%3}><div className="cover-grid"/><span className="cover-label">FIELDNOTE / 0{index+1}</span>{index%2===0?<Network size={74} strokeWidth={1.1}/>:<Layers3 size={74} strokeWidth={1.1}/>}<span className="cover-mark">AI / FN</span></div><div className="card-body"><div className="meta">{article.topic} <span>·</span> {'date' in article?article.date:article.time+' min read'} <span>·</span> {article.level}</div><h3>{article.title}</h3><p>{article.description}</p><span className="text-link">Read fieldnote <ArrowRight size={16}/></span></div></a>
 }
 function PathCard({item,index}:{item:typeof paths[number];index:number}){
- return <a className="path-card" href={'/learn/'+item.slug+'/'}><div className="path-top"><span className="path-number">{String(index+1).padStart(2,'0')}</span><ArrowRight size={18}/></div><div className="meta">{item.category} · {item.level}</div><h3>{item.title}</h3><p>{item.description}</p><div className="path-foot"><BookOpen size={15}/> {item.topics.length} lessons <span>·</span> {item.minutes} min</div></a>
+ const lessons=item.slug==='fde'?fdeLessons.length:item.topics.length
+ const minutes=item.slug==='fde'?fdeLessons.reduce((sum,l)=>sum+l.minutes,0):item.minutes
+ return <a className="path-card" href={'/learn/'+item.slug+'/'}><div className="path-top"><span className="path-number">{String(index+1).padStart(2,'0')}</span><ArrowRight size={18}/></div><div className="meta">{item.category} · {item.level}</div><h3>{item.title}</h3><p>{item.description}</p><div className="path-foot"><BookOpen size={15}/> {lessons} {lessons===1?'lesson':'lessons'} <span>·</span> {minutes} min</div></a>
 }
 function Home(){return <><Hero/><KnowledgeGallery/><section id="featured" className="section shell" data-reveal><SectionHead kicker="THE READING ROOM" title="Understand more. Read less." description="Clear explanations for curious minds and working engineers." link="/fieldnotes/" label="All fieldnotes"/><div className="article-grid">{articles.map((a,i)=><ArticleCard key={a.slug} article={a} index={i}/>)}</div></section>
  <section className="section tinted"><div className="shell" data-reveal><SectionHead kicker="LEARNING PATHS" title="Build your AI foundations." description="Follow a structured path, one concept at a time." link="/learn/" label="Explore all paths"/><div className="path-grid">{[paths[1],paths[6],paths[7]].map((p,i)=><PathCard key={p.slug} item={p} index={i}/>)}</div></div></section>
@@ -88,7 +92,7 @@ function Library(){
 }
 function Learn(){
  const [done]=useState<string[]>(()=>readStore('fn-lessons',[]))
- return <section className="section shell inner"><SectionHead kicker="LEARNING LIBRARY" title="Choose your learning path." description="Structured lessons from programming foundations to production AI."/><div className="mascot-aside"><Mascot emotion="artist" className="section-mascot"/><p>Build your own learning journey, one lesson at a time.</p></div><div className="progress-panel"><div><div className="meta">YOUR LOCAL PROGRESS</div><h3>{done.length} lessons completed</h3><p>Progress is saved in this browser.</p></div><Suspense fallback={null}><Analytics completed={done.length} total={paths.length*4}/></Suspense></div><History/><div className="path-grid">{paths.map((p,i)=><PathCard key={p.slug} item={p} index={i}/>)}</div></section>
+ return <section className="section shell inner"><SectionHead kicker="LEARNING LIBRARY" title="Choose your learning path." description="Structured lessons from programming foundations to production AI."/><div className="mascot-aside"><Mascot emotion="artist" className="section-mascot"/><p>Build your own learning journey, one lesson at a time.</p></div><div className="progress-panel"><div><div className="meta">YOUR LOCAL PROGRESS</div><h3>{done.length} lessons completed</h3><p>Progress is saved in this browser.</p></div><Suspense fallback={null}><Analytics completed={done.length} total={paths.reduce((sum,p)=>sum+p.topics.length,fdeLessons.length)}/></Suspense></div><History/><div className="path-grid">{paths.map((p,i)=><PathCard key={p.slug} item={p} index={i}/>)}</div></section>
 }
 function Roadmap(){return <section className="section shell inner"><SectionHead kicker="LEARNING ROADMAP" title="From fundamentals to production AI systems." description="Follow the milestones in order, or open any path to explore its prerequisites."/><div className="mascot-aside"><Mascot emotion="curious" className="section-mascot"/><p>Wondering where to start? Begin with programming and build from there.</p></div><div className="roadmap">{[0,1,2,3,5,7,8].map((n,i)=><a href={'/learn/'+paths[n].slug+'/'} className="milestone" key={n}><span>{String(i+1).padStart(2,'0')}</span><div><div className="meta">MILESTONE {i+1}</div><h3>{paths[n].title}</h3><p>{paths[n].description}</p></div><ArrowRight/></a>)}</div></section>}
 function PathDetail(){
@@ -126,6 +130,8 @@ function App(){
  else if(path==='/privacy/')page=<Privacy/>
  else if(path==='/')page=<Home/>
  else if(path==='/learn/')page=<Learn/>
+ else if(path==='/learn/fde/')page=<FdePath/>
+ else if(path.startsWith('/learn/fde/'))page=<FdeLesson/>
  else if(path.startsWith('/learn/')&&path.split('/')[3]?.startsWith('lesson-'))page=<CourseLesson/>
  else if(path.startsWith('/learn/'))page=<PathDetail/>
  else if(path==='/roadmap/')page=<Roadmap/>

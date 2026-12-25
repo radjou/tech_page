@@ -1,0 +1,55 @@
+import {Diagram} from '../Diagram'
+
+Ask a model about your client's refund policy and it may give a confident answer it has never read. RAG gives the model the right page before it answers.
+
+## The idea
+
+A model learns general patterns from its training data. That leaves three gaps in a company setting:
+
+* **Private facts:** it hasn't seen the client's internal documents.
+* **Recent facts:** its training stopped at some date.
+* **Confident guesses:** it can produce a fluent answer that is false, known as a hallucination. One 2025 paper argues that training and tests often reward guessing over saying "I don't know".
+
+**Retrieval-augmented generation (RAG)** searches a trusted set of documents for passages related to the question, then puts them in the prompt. The model answers from those passages and can point to them.
+
+<Diagram steps={['Receive the question','Find related passages','Add them to the prompt','Answer with sources']}/>
+
+## Worked example
+
+A made-up policy says: "Opened medical supplies can't be returned. Unopened items can be returned within 14 days."
+
+A customer asks, "Can I return an opened box of gloves?"
+
+* **Without RAG:** the model may describe a typical shop policy, such as 30 days. It sounds right and is wrong here.
+* **With RAG:** the search finds the policy passage. The model answers "No, opened medical supplies can't be returned" and cites it.
+
+When the policy changes, you update the document and its search index. You don't retrain the model.
+
+## When to use something else
+
+* **The text is short and rarely changes:** put it straight in the prompt.
+* **The answer is a live number, such as stock or a balance:** query the system that holds it.
+* **You want a different tone or format:** try better instructions and examples first.
+
+## In a client project
+
+"We need RAG" is a solution, so ask about the problem behind it. Which questions do people ask today? Where is the correct answer written? Who keeps it up to date? If two documents disagree, which one wins? RAG can't fix a policy that nobody maintains.
+
+## Common mistake
+
+RAG reduces wrong answers but doesn't remove them. The search can miss the right passage, or the model can misread it. Tell the model to say when the passages don't contain the answer, then test that it does.
+
+## Check yourself
+
+<details>
+<summary>A client wants a bot that answers "How many units of item 552 are in stock?" Is RAG over their documents the right choice?</summary>
+
+No. Stock changes all the time, so a document would soon be out of date. The bot should ask the inventory system.
+
+</details>
+
+## Sources
+
+* [Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401), the paper that introduced RAG
+* [Kalai et al., Why Language Models Hallucinate](https://arxiv.org/abs/2509.04664)
+* [Claude documentation: glossary](https://platform.claude.com/docs/en/resources/glossary), for a short definition of RAG

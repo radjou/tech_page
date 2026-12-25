@@ -36,6 +36,16 @@ The home page shows the note in src/daily-note.json. To publish a new note, repl
 
 `npm run build` checks these rules first and stops if the note breaks one.
 
+## Forward Deployed Engineering lessons
+
+The path at /learn/fde/ lists the lessons in src/fde-lessons.json, in that order. To publish a lesson, add its text as src/fde/<slug>.mdx with a Sources section, add its entry to the JSON file and merge the change to main.
+
+`npm run build` stops if a lesson has no source link, has a future date, or has a text file that isn't listed.
+
+A lesson can have a short animated video: add public/lessons/<slug>.mp4 and <slug>.jpg (the still shown before it plays, each up to 3 MB), and a `video` entry with its length in seconds and the same content in words. Set `voice` to true when the video has a voice-over. The build stops if a file is missing or belongs to no lesson.
+
+This repository is public, so keep unpublished lessons and plans out of it, including branches and pull requests.
+
 ## GitHub Pages
 
 The included workflow builds dist and deploys it to GitHub Pages on pushes to main. In repository Settings → Pages, select GitHub Actions as the source. The public/CNAME file contains radjou.in. Keep the custom domain configured in Pages and point DNS to GitHub Pages. The generated static paths support direct navigation and refresh on the custom domain. Do not publish source or local environment files as deployment artifacts.

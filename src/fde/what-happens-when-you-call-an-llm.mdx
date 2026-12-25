@@ -1,0 +1,50 @@
+import {Diagram} from '../Diagram'
+
+A language model does one thing at a time: it reads some text and predicts what comes next. Most of its odd behaviour in a real project traces back to that.
+
+## The idea
+
+**Tokens.** The model doesn't read words. Your text is split into tokens, which are whole words, parts of words or punctuation. You usually pay per token, and tokens set the limit on how much the model can take in.
+
+**Context window.** This is everything the model can see for one reply: your instructions, the conversation so far, any documents you added, and the reply itself. The model has no memory outside it. If a chatbot seems to remember you, the application sent the earlier messages again.
+
+**Temperature.** For each next token, the model gives every option a probability. Temperature changes how strongly it prefers the likely ones. Some newer models don't let you change it, so check the documentation for the one you use.
+
+<Diagram steps={['Split the text into tokens','Score every possible next token','Pick one','Add it and repeat']}/>
+
+## Worked example
+
+Suppose three possible next words have scores of 3, 2 and 1. Here is how temperature changes their chances:
+
+* **0.5:** 87%, 12% and 2%. The top word nearly always wins.
+* **1:** 67%, 24% and 9%.
+* **2:** 51%, 31% and 19%. The weaker words now appear often.
+
+The figures are rounded. The model's knowledge is the same in all three cases. Only the choice between words changes.
+
+## In a client project
+
+A client asks, "Can we just paste all our policies into the prompt?" Check three things first:
+
+* **Does it fit?** Count the tokens with the provider's own tool. A rough guess from word count can be well off.
+* **What does it cost?** You pay for that text on every request, although some providers charge less for repeated text.
+* **Does the model use it?** A 2023 study found that the models it tested often did worse when the key fact sat in the middle of a long input. Newer models may do better, so test with the client's own documents.
+
+## Common mistake
+
+Setting temperature to 0 doesn't guarantee the same answer every time, and it doesn't make an answer true. It mostly makes the model stick to its first choice, even when that choice is wrong.
+
+## Check yourself
+
+<details>
+<summary>A support bot forgets the customer's name after a long chat. What is the likely cause?</summary>
+
+The application probably dropped or shortened the earlier messages to stay within the context window. The model only sees what is sent with each request.
+
+</details>
+
+## Sources
+
+* [Claude documentation: glossary](https://platform.claude.com/docs/en/resources/glossary), for tokens, context window and temperature
+* [Liu et al., Lost in the Middle: How Language Models Use Long Contexts](https://arxiv.org/abs/2307.03172)
+* [Claude documentation: release notes](https://platform.claude.com/docs/en/release-notes/overview), October 2026, for a model that can reject temperature settings
