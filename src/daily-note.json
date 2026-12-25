@@ -1,13 +1,13 @@
 {
-  "date": "2026-11-30",
-  "topic": "Transformers",
-  "title": "Why does attention divide by √dₖ?",
-  "summary": "Large dot-product scores can push softmax into regions with small gradients.",
-  "body": "When query and key components are independent with unit variance, their dot product has variance dₖ. Dividing by √dₖ brings its scale closer to one before softmax, helping avoid saturation as the key dimension grows.",
+  "date": "2026-12-25",
+  "topic": "Retrieval",
+  "title": "Why does the order of retrieved passages matter?",
+  "summary": "Language models can miss a relevant passage when it sits in the middle of a long prompt.",
+  "body": "Liu et al. moved the passage containing the answer to different positions in the prompt. The models they tested often did best when it came first or last, and worse when it was in the middle. In the worst case, GPT-3.5-Turbo answered less accurately with 20 or 30 documents than with none. If you build a RAG system, the authors suggest two directions to explore: rerank so the most relevant passages come first, or retrieve fewer passages. Newer models may behave differently, so test positions with your own model.",
   "sources": [
     {
-      "title": "Attention Is All You Need · Vaswani et al.",
-      "url": "https://arxiv.org/abs/1706.03762"
+      "title": "Lost in the Middle: How Language Models Use Long Contexts · Liu et al.",
+      "url": "https://arxiv.org/abs/2307.03172"
     }
   ]
 }
