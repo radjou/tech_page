@@ -24,7 +24,6 @@
 .daily-card{border:1px solid var(--line);border-radius:20px;background:var(--cream);padding:24px;max-width:850px}
 .daily-card h3{font:400 clamp(30px,3vw,46px)/1.1 var(--serif);margin:10px 0}
 .daily-card p{margin:8px 0}.daily-sources a{display:inline-flex;align-items:center;gap:5px;color:var(--green);font-size:14px}
-.daily-loader{width:150px;background:#171c24;border-radius:8px}
 @media(max-width:800px){.hero .hero-copy h1{font-size:clamp(40px,13.5cqw,83px)}}
 .knowledge{padding:8px 0 28px;border-bottom:1px solid var(--line)}
 .knowledge-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
