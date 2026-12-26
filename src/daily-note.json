@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-25",
-  "topic": "Retrieval",
-  "title": "Why does the order of retrieved passages matter?",
-  "summary": "Language models can miss a relevant passage when it sits in the middle of a long prompt.",
-  "body": "Liu et al. moved the passage containing the answer to different positions in the prompt. The models they tested often did best when it came first or last, and worse when it was in the middle. In the worst case, GPT-3.5-Turbo answered less accurately with 20 or 30 documents than with none. If you build a RAG system, the authors suggest two directions to explore: rerank so the most relevant passages come first, or retrieve fewer passages. Newer models may behave differently, so test positions with your own model.",
+  "date": "2026-12-26",
+  "topic": "Fine-tuning",
+  "title": "What does LoRA actually train?",
+  "summary": "LoRA leaves the original weights frozen and trains two small matrices beside them.",
+  "body": "LoRA writes the change to a weight matrix as the product of two much smaller matrices, B and A. Only B and A are trained. B starts at zero, so training begins from the original model's behavior. For GPT-3 175B, the authors report a checkpoint of about 35 MB instead of 350 GB, using rank 4 on the query and value matrices. You can add BA into the original weights before deployment, so inference has no extra latency. The catch: once merged, serving different tasks in one batch is not straightforward.",
   "sources": [
     {
-      "title": "Lost in the Middle: How Language Models Use Long Contexts · Liu et al.",
-      "url": "https://arxiv.org/abs/2307.03172"
+      "title": "LoRA: Low-Rank Adaptation of Large Language Models · Hu et al.",
+      "url": "https://arxiv.org/abs/2106.09685"
     }
   ]
 }
