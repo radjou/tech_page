@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-26",
-  "topic": "Fine-tuning",
-  "title": "What does LoRA actually train?",
-  "summary": "LoRA leaves the original weights frozen and trains two small matrices beside them.",
-  "body": "LoRA writes the change to a weight matrix as the product of two much smaller matrices, B and A. Only B and A are trained. B starts at zero, so training begins from the original model's behavior. For GPT-3 175B, the authors report a checkpoint of about 35 MB instead of 350 GB, using rank 4 on the query and value matrices. You can add BA into the original weights before deployment, so inference has no extra latency. The catch: once merged, serving different tasks in one batch is not straightforward.",
+  "date": "2026-12-27",
+  "topic": "Inference",
+  "title": "How can a small model speed up a large one?",
+  "summary": "In speculative decoding, a small model guesses the next tokens and the large model checks them together.",
+  "body": "A large model normally generates one token per step. In speculative decoding, a small draft model proposes several tokens, and the large model checks them all in parallel. It keeps the accepted ones and corrects the first rejected one. The sampling rule keeps the output distribution the same as the large model alone. With T5-XXL, Leviathan et al. measured speedups from 1.4 to 3.4 times, depending on the draft model, task and sampling. Rejected guesses waste computation, so the method does not help when you have no spare compute. Measure it on your own setup.",
   "sources": [
     {
-      "title": "LoRA: Low-Rank Adaptation of Large Language Models · Hu et al.",
-      "url": "https://arxiv.org/abs/2106.09685"
+      "title": "Fast Inference from Transformers via Speculative Decoding · Leviathan et al.",
+      "url": "https://arxiv.org/abs/2211.17192"
     }
   ]
 }
