@@ -1,13 +1,13 @@
 {
   "date": "2026-12-28",
-  "topic": "Evaluation",
-  "title": "Can you trust a model to judge two answers?",
-  "summary": "A model acting as judge can change its verdict when you only swap the order of the answers.",
-  "body": "Teams often ask one language model to pick the better of two answers. Zheng et al. showed judges the same pair twice, with the order swapped. With the default prompt, GPT-4 gave a consistent verdict in 65% of cases, GPT-3.5 in 46.2% and Claude-v1 in 23.8%. Their simple remedy is to run the judge in both orders, count a win only when both verdicts agree, and call the rest ties. These are 2023 models, so current ones may behave differently. Run the swap test on your own judge before trusting its scores.",
+  "topic": "Evaluation case study",
+  "title": "How did swapping the order change the winner?",
+  "summary": "Researchers compared two chatbots with an AI judge, and the result flipped when the same answers changed places.",
+  "body": "The task: decide which chatbot is better, Vicuna-13B or ChatGPT, using 80 questions and ChatGPT as the judge. What happened: with its answers shown first, Vicuna won 2.5% of the questions. With the same answers shown second, it won 82.5%. The fix: the researchers had the judge explain its evidence before scoring, scored each pair in both orders and averaged the scores. Agreement with human reviewers rose from 44.4% to 58.7%, still far from perfect. Before you pick a prompt or model this way, swap the order and check some results yourself. Newer judges may behave differently.",
   "sources": [
     {
-      "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena · Zheng et al.",
-      "url": "https://arxiv.org/abs/2306.05685"
+      "title": "Large Language Models are not Fair Evaluators · Wang et al.",
+      "url": "https://arxiv.org/abs/2305.17926"
     }
   ]
 }
