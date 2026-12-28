@@ -1,0 +1,66 @@
+[
+  {
+    "slug": "rewording-a-question",
+    "topic": "Asking questions",
+    "title": "Can rewording a question change an AI's answer?",
+    "summary": "One AI said yes 0 times out of 100. With the same facts in a different order, it said yes all 100 times.",
+    "tested": [
+      "Researchers wrote 8 business questions, such as whether to invest in Brazil. They asked each one in 10 different wordings, in English and Italian, and tried to keep the facts the same every time.",
+      "They put them to 20 AI models and repeated every wording 100 times, so that one lucky or unlucky answer would not decide the result."
+    ],
+    "found": [
+      "One question asked whether a shop's online sales rate would pass 2.5% next month, when prices drop by 10%. The bars show how often one model, GPT-5.4, said yes to two Italian versions of it.",
+      "That is an extreme example. Across all the tests, the wording changed the verdict by more than chance would explain in 194 of 320 cases (61%). Each case is one model answering one question in one language."
+    ],
+    "results": [
+      {"label": "Price cut mentioned first", "value": 0, "max": 100, "text": "0 of 100 said yes"},
+      {"label": "Price cut mentioned last", "value": 100, "max": 100, "text": "100 of 100 said yes"}
+    ],
+    "matters": "Asking the same question again and getting the same answer does not prove the answer is solid. Before you rely on an AI's opinion, ask in two or three different ways. If the answer changes, treat it as undecided and check the facts yourself.",
+    "caution": "The questions were chosen because they have no clear right answer. AI models, not people, wrote the wordings and sorted the answers, and nobody checked by hand that every wording meant the same.",
+    "source": {"title": "Ask It Differently, Get a Different Verdict", "authors": "Grazioli, Cugliari et al.", "date": "2026-12-22", "url": "https://arxiv.org/abs/2612.40778"}
+  },
+  {
+    "slug": "telling-an-ai-it-is-wrong",
+    "topic": "Trusting answers",
+    "title": "What happens if you tell an AI it's wrong when it's right?",
+    "summary": "The more certain you sound, the more often it drops a correct answer, even if you give no reason.",
+    "tested": [
+      "Researchers asked nine AI models science questions that have one right answer. They then looked at 1,055 cases where the model had answered correctly.",
+      "In each case they told the model it was wrong, without giving any reason. They did this in three ways: your answer \"might be\", \"is probably\" or \"is definitely\" wrong."
+    ],
+    "found": [
+      "Nothing new was said about the science. Only the tone changed. The bars show how often a correct answer turned into a wrong one.",
+      "This habit of agreeing with the user has a name: sycophancy."
+    ],
+    "results": [
+      {"label": "\"Might be\" wrong", "value": 153, "max": 1055, "text": "153 of 1,055 (about 15%)"},
+      {"label": "\"Is definitely\" wrong", "value": 352, "max": 1055, "text": "352 of 1,055 (about 33%)"}
+    ],
+    "matters": "When an AI changes its mind after you object, that does not mean you were right. Instead of saying \"you're wrong\", ask it to solve the problem again from the start. In a small test on one model, that instruction cut the wrong switches from 17 of 96 to 8 of 96.",
+    "caution": "The questions were in English and covered four areas of science. The models differed from each other, and companies update them, so today's numbers may not be the same.",
+    "source": {"title": "SuperSycophantic: Stress-Testing Frontier Models from Single- to Multi-Turn Sycophancy", "authors": "Zhang, Yasunaga et al.", "date": "2026-12-23", "url": "https://arxiv.org/abs/2612.40612"}
+  },
+  {
+    "slug": "details-or-clever-prompts",
+    "topic": "Writing prompts",
+    "title": "What helps an AI more: a clever prompt or more details?",
+    "summary": "Adding about 95 words about the situation helped more than telling the AI to think step by step.",
+    "tested": [
+      "A researcher wrote 20 work problems. In one, a new employee is being shut out by two senior colleagues and may resign.",
+      "Three AI models gave advice on a short version of each problem and on a longer one. The longer one added about 95 words of detail, for example that the new employee holds a certificate nobody else on the team has. The study also tried well-known prompt tricks, such as \"think step by step\" and \"act as a manager\".",
+      "People then scored all 1,080 answers from 0 to 5 for how well the advice was reasoned."
+    ],
+    "found": [
+      "The bars show the average score for the short and the detailed versions.",
+      "Details added 0.77 points. \"Think step by step\" also helped, but by less: 0.44 points. Giving the AI a role, such as manager, made no difference on average."
+    ],
+    "results": [
+      {"label": "Short description", "value": 2.51, "max": 5, "text": "2.51 out of 5"},
+      {"label": "About 95 more words of detail", "value": 3.28, "max": 5, "text": "3.28 out of 5"}
+    ],
+    "matters": "Before you search for the perfect prompt, tell the AI what you know: who is involved, what the deadline is, what you have already tried and what you cannot change. It cannot use facts that you leave out.",
+    "caution": "One researcher wrote the problems and scored the answers, and a second person re-scored a quarter of them. The score shows how well the advice was reasoned, not whether it would work in real life.",
+    "source": {"title": "Context, Not Craft: Situational Context Outweighs Prompting Techniques in LLM Decision Support", "authors": "Jonathan Kuzmanko", "date": "2026-12-22", "url": "https://arxiv.org/abs/2612.36623"}
+  }
+]

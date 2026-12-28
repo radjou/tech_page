@@ -13,6 +13,7 @@ import {KnowledgeGallery} from './KnowledgeGallery'
 import {CourseLesson} from './CourseLesson'
 import {FdePath,FdeLesson} from './FdeSeries'
 import fdeLessons from './fde-lessons.json'
+import {LatestResearch,Research} from './Research'
 import {ConceptDiagram} from './ConceptDiagram'
 import {VideoShelf} from './VideoShelf'
 import {History} from './History'
@@ -27,7 +28,7 @@ const Attention=lazy(()=>import('./chapters/attention.mdx'))
 const Celebration=lazy(()=>import('./Celebration').then(m=>({default:m.Celebration})))
 const Foundations=lazy(()=>import('./chapters/foundations.mdx'))
 const Analytics=lazy(()=>import('./Analytics'))
-const nav=[['Learn','/learn/'],['Roadmaps','/roadmap/'],['Projects','/projects/'],['Fieldnotes','/fieldnotes/'],['About','/about/']]
+const nav=[['Learn','/learn/'],['Roadmaps','/roadmap/'],['Projects','/projects/'],['Fieldnotes','/fieldnotes/'],['Research','/research/'],['About','/about/']]
 const path=decodeURIComponent(window.location.pathname).replace(/\/+$/,'')+'/'
 function readStore<T>(key:string,fallback:T):T {try{return JSON.parse(localStorage.getItem(key)||'null')??fallback}catch{return fallback}}
 function save(key:string,value:unknown){try{localStorage.setItem(key,JSON.stringify(value))}catch{}}
@@ -88,6 +89,7 @@ function LatestLessons(){
 }
 function Home(){return <><Hero/><section className="section shell home-lessons"><LatestLessons/></section><KnowledgeGallery/><section id="featured" className="section shell" data-reveal><SectionHead kicker="THE READING ROOM" title="Understand more. Read less." description="Clear explanations for curious minds and working engineers." link="/fieldnotes/" label="All fieldnotes"/><div className="article-grid">{articles.map((a,i)=><ArticleCard key={a.slug} article={a} index={i}/>)}</div></section>
  <section className="section tinted"><div className="shell" data-reveal><SectionHead kicker="LEARNING PATHS" title="Build your AI foundations." description="Follow a structured path, one concept at a time." link="/learn/" label="Explore all paths"/><div className="path-grid">{[paths[1],paths[6],paths[7]].map((p,i)=><PathCard key={p.slug} item={p} index={i}/>)}</div></div></section>
+ <section className="section shell" data-reveal><SectionHead kicker="RECENT RESEARCH" title="New findings, in plain words." description="What researchers tested, what they found and why it matters to you." link="/research/" label="Read the findings"/><LatestResearch/></section>
  <section className="section shell" data-reveal><SectionHead kicker="DAILY FIELDNOTE" title="One idea, made clearer." description="A concise, cited technical note."/><Daily/></section>
  <section className="section shell" data-reveal><SectionHead kicker="INTERACTIVE LAB" title="See the idea in action." description="Explore guided, preset demonstrations of core AI concepts."/><Playground/></section><section className="section shell"><VideoShelf/></section></>}
 function Library(){
@@ -142,6 +144,7 @@ function App(){
  else if(path==='/fieldnotes/')page=<Library/>
  else if(path.startsWith('/fieldnotes/'))page=<Article/>
  else if(path.startsWith('/projects/'))page=<Projects/>
+ else if(path==='/research/')page=<Research/>
  else if(path==='/about/')page=<About/>
  else if(path==='/playground/')page=<section className="section shell inner"><SectionHead kicker="INTERACTIVE LAB" title="AI playground."/><Playground/></section>
  else page=<NotFound/>
