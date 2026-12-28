@@ -1,13 +1,17 @@
 {
   "date": "2026-12-28",
   "topic": "Evaluation case study",
-  "title": "How did swapping the order change the winner?",
-  "summary": "Researchers compared two chatbots with an AI judge, and the result flipped when the same answers changed places.",
-  "body": "The task: decide which chatbot is better, Vicuna-13B or ChatGPT, using 80 questions and ChatGPT as the judge. What happened: with its answers shown first, Vicuna won 2.5% of the questions. With the same answers shown second, it won 82.5%. The fix: the researchers had the judge explain its evidence before scoring, scored each pair in both orders and averaged the scores. Agreement with human reviewers rose from 44.4% to 58.7%, still far from perfect. Before you pick a prompt or model this way, swap the order and check some results yourself. Newer judges may behave differently.",
+  "title": "Why did the AI judge change its mind?",
+  "summary": "When an AI picks the better of two answers, the order it reads them in can decide the winner.",
+  "body": "Imagine you have two chatbots and want to know which one answers better. Reading hundreds of replies yourself is slow. So you can ask another AI model to read both replies and pick the better one. That model is called an AI judge.\n\nResearchers tested how fair such a judge is. They gave two chatbots, Vicuna and ChatGPT, the same 80 questions, and used ChatGPT as the judge. With Vicuna's answer shown first, Vicuna won only 2 of the 80. Then they swapped the order and showed the judge the same answers again. This time Vicuna won 66.\n\nThe answers were the same. Only their position had changed. This judge tended to favor the answer it read second, a problem called position bias. Other judges can favor the first.\n\nWhat to do: ask the judge twice, once in each order. If the same answer wins both times, count it as a win. If the winner changes, call it a tie. Then read a few results yourself. These tests are from 2023, so newer judges may behave differently.",
   "sources": [
     {
-      "title": "Large Language Models are not Fair Evaluators · Wang et al.",
+      "title": "The 80-question test · Wang et al.",
       "url": "https://arxiv.org/abs/2305.17926"
+    },
+    {
+      "title": "The two-order check · Zheng et al.",
+      "url": "https://arxiv.org/abs/2306.05685"
     }
   ]
 }

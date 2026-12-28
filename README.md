@@ -31,7 +31,7 @@ Progress and reading history are stored in the current browser only. Playground 
 The home page shows the note in src/daily-note.json. To publish a new note, replace the values in that file and merge the change to main; the deployment builds it into the site. Earlier notes stay in the file's Git history.
 
 - date: the publication date in IST, as YYYY-MM-DD. It cannot be in the future.
-- topic, title, summary and body: plain text.
+- topic, title, summary and body: plain text. A blank line (`\n\n`) in body starts a new paragraph.
 - sources: at least one primary source, each with a title and an https:// address.
 
 `npm run build` checks these rules first and stops if the note breaks one.
