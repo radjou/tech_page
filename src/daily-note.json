@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-27",
-  "topic": "Inference",
-  "title": "How can a small model speed up a large one?",
-  "summary": "In speculative decoding, a small model guesses the next tokens and the large model checks them together.",
-  "body": "A large model normally generates one token per step. In speculative decoding, a small draft model proposes several tokens, and the large model checks them all in parallel. It keeps the accepted ones and corrects the first rejected one. The sampling rule keeps the output distribution the same as the large model alone. With T5-XXL, Leviathan et al. measured speedups from 1.4 to 3.4 times, depending on the draft model, task and sampling. Rejected guesses waste computation, so the method does not help when you have no spare compute. Measure it on your own setup.",
+  "date": "2026-12-28",
+  "topic": "Evaluation",
+  "title": "Can you trust a model to judge two answers?",
+  "summary": "A model acting as judge can change its verdict when you only swap the order of the answers.",
+  "body": "Teams often ask one language model to pick the better of two answers. Zheng et al. showed judges the same pair twice, with the order swapped. With the default prompt, GPT-4 gave a consistent verdict in 65% of cases, GPT-3.5 in 46.2% and Claude-v1 in 23.8%. Their simple remedy is to run the judge in both orders, count a win only when both verdicts agree, and call the rest ties. These are 2023 models, so current ones may behave differently. Run the swap test on your own judge before trusting its scores.",
   "sources": [
     {
-      "title": "Fast Inference from Transformers via Speculative Decoding · Leviathan et al.",
-      "url": "https://arxiv.org/abs/2211.17192"
+      "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena · Zheng et al.",
+      "url": "https://arxiv.org/abs/2306.05685"
     }
   ]
 }
