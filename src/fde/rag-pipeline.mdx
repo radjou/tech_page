@@ -1,0 +1,62 @@
+import {Diagram} from '../Diagram'
+
+**The RAG pipeline is the set of steps that turns a pile of documents into an answer with sources.** It works like a library. First, someone sorts the books and builds a catalogue. Later, a reader asks a question, and the librarian finds the right pages.
+
+## The idea
+
+RAG stands for retrieval-augmented generation: find relevant text first, then let the model answer from it. The pipeline has two halves that run at different times.
+
+### Before anyone asks: prepare the documents
+
+1. **Load.** Pull the text out of PDFs, web pages and other files.
+2. **Chunk.** Cut it into short passages, usually no more than a few hundred tokens each.
+3. **Embed.** Turn each chunk into a list of numbers that stands for its meaning.
+4. **Store.** Save the numbers, the text and details such as the source and date in a vector database.
+
+### When someone asks: find and answer
+
+5. **Retrieve.** Embed the question and find the closest chunks.
+6. **Answer.** Give the model the question and those chunks, and ask it to answer only from them and name its sources.
+
+<Diagram steps={['Load','Chunk','Embed','Store','Retrieve','Answer']}/>
+
+## Worked example
+
+A made-up company has a 40-page travel policy. An employee asks, "Can I book a taxi from the airport at night?"
+
+<div className="table-wrap"><table><thead><tr><th>Step</th><th>What comes out</th></tr></thead><tbody><tr><td>Load</td><td>The text of all 40 pages</td></tr><tr><td>Chunk</td><td>120 passages, each with its section title</td></tr><tr><td>Embed and store</td><td>120 vectors, saved with page numbers</td></tr><tr><td>Retrieve</td><td>"Section 6.2, page 18: Taxis are allowed between 10 pm and 6 am. Keep the receipt."</td></tr><tr><td>Answer</td><td>"Yes, between 10 pm and 6 am. Keep the receipt. Source: section 6.2, page 18."</td></tr></tbody></table></div>
+
+The first three rows happen once, then again for any document that changes. The last two happen for every question.
+
+## When an answer is wrong
+
+Work backwards through the steps and look at what each one produced:
+
+* **Was the right chunk retrieved?** If it was, the problem is in the answer step. Look at the prompt or the model.
+* **Does the right chunk exist?** If it exists but wasn't retrieved, improve the search.
+* **Is the text correct in the chunk?** A table may have been scrambled when the PDF was loaded, or a rule cut in half between two chunks.
+
+## In a client project
+
+Ask how a changed document reaches the pipeline, and how quickly. Ask who is allowed to see each document too, and store that with every chunk. The search must apply those permissions before any text reaches the model.
+
+Check the size first. If all the documents fit comfortably in the model's context window, you may not need a pipeline at all.
+
+## Common mistake
+
+Teams often change the model first when answers are poor. If the right passage never reached the prompt, a better model can't use it. Read the retrieved chunks before you change anything.
+
+## Check yourself
+
+<details>
+<summary>The policy changed yesterday, but the bot still gives the old rule. Which half of the pipeline do you check?</summary>
+
+The first half. The new document probably hasn't been loaded, chunked, embedded and stored, or the old chunks were never removed.
+
+</details>
+
+## Sources
+
+* [Anthropic: contextual retrieval](https://www.anthropic.com/engineering/contextual-retrieval), for the pipeline steps, chunk sizes and when a small collection doesn't need RAG
+* [Lewis et al., the paper that introduced RAG](https://arxiv.org/abs/2005.11401)
+* [Claude documentation: search results](https://platform.claude.com/docs/en/build-with-claude/search-results), for giving a model passages it can cite
