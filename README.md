@@ -46,6 +46,12 @@ A lesson can have a short animated video: add public/lessons/<slug>.mp4 and <slu
 
 This repository is public, so keep unpublished lessons and plans out of it, including branches and pull requests.
 
+## Recent research
+
+The page at /research/ shows the findings in src/research.json, in that order, and the home page shows the first three. To publish a finding, add its entry at the top of the file and merge the change to main. Take every number from the paper itself, and use the paper's own date and link in `source`.
+
+`npm run build` stops if a finding has no source link, has a future date, or is missing a part.
+
 ## GitHub Pages
 
 The included workflow builds dist and deploys it to GitHub Pages on pushes to main. In repository Settings → Pages, select GitHub Actions as the source. The public/CNAME file contains radjou.in. Keep the custom domain configured in Pages and point DNS to GitHub Pages. The generated static paths support direct navigation and refresh on the custom domain. Do not publish source or local environment files as deployment artifacts.
