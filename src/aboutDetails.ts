@@ -30,5 +30,5 @@ export const sessions:Session[]=[
  {title:'Interview prep and tips',about:'Tips and common questions before your interview.',kind:'Video consultation, 30 min',price:'₹1,499',url:topmate+'1756232'},
  {title:'Mock interview',about:'A practice interview for your industry and role.',kind:'Video consultation, 60 min',price:'₹1,999',url:topmate+'1756233'},
  {title:'Career guidance',about:'Talk through obstacles, next steps and decisions.',kind:'Video consultation, 60 min',price:'₹2,999',url:topmate+'1756228'},
- {title:'Priority DM',about:'Send a question and get a written answer.',kind:'Written reply in 2 days',price:'₹499',url:topmate}
+ {title:'Priority DM',about:'Send a question and get a written answer.',kind:'Written reply in under 24 hours',price:'₹499',url:topmate}
 ]
