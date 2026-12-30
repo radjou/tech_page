@@ -1,0 +1,52 @@
+/* The quiz shows on every screen. Below 1000px everything else here is off and pages keep one column. */
+.quiz{border:1px solid #a5ad95;border-radius:18px;padding:16px 18px;margin-top:26px;background:#e9eddf;box-shadow:0 3px 0 #d1c5af}
+.quiz-head{display:flex;align-items:center;gap:14px}.quiz-head>div:last-child{flex:1;min-width:0}
+.quiz-head .mascot-figure{flex:0 0 56px;height:76px}
+.quiz.quiz h3{font:600 18px/1.35 var(--sans);letter-spacing:0;margin:5px 0 0;outline:0}
+.quiz .meta{white-space:nowrap;gap:5px}
+.quiz-options{display:grid;gap:8px;margin-top:12px}
+.quiz-options>*{display:flex;align-items:center;gap:11px;width:100%;text-align:left;border:1px solid #a5ad95;border-radius:12px;background:var(--canvas);padding:8px 12px;font-size:15px;line-height:1.35}
+.quiz .quiz-options p{color:inherit;margin:0}
+.quiz-options button{transition:transform .2s,background .2s,border-color .2s}
+.quiz-options button:hover{transform:translateX(4px);background:#fff;border-color:var(--green)}
+.quiz-options>*>span{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#dce8d3;color:#205d3e;font:600 12px var(--sans)}
+.quiz-options .right{background:#dce8d3;border-color:var(--green)}.quiz-options .right>span{background:var(--green);color:#fff}
+.quiz-options .wrong{background:#fbe6dc;border-color:#c07a5c}.quiz-options .wrong>span{background:#a84f2d;color:#fff}
+.quiz-why{display:flex;flex-direction:column;align-items:flex-start;gap:9px;margin-top:12px}.quiz .quiz-why p{margin:0;font-size:15px;line-height:1.5}
+.quiz-why .text-link{font-size:14px}
+.quiz-end{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:14px}.quiz-end .button{white-space:normal;text-align:left;font-size:14px}
+.quiz-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.reading-aside,.wide-only{display:none}
+.lesson-head{font-size:16px;line-height:1.6}.lesson-head .page-title{display:block}.lesson-head .lead{margin-top:0}
+.visual-switch{display:flex;gap:4px;width:max-content;max-width:100%;margin:0 auto 12px;padding:4px;border:1px solid #a5ad95;border-radius:99px;background:var(--canvas)}
+.visual-switch button{display:flex;align-items:center;gap:7px;border:0;border-radius:99px;background:none;padding:7px 14px;font-size:14px;font-weight:600;color:var(--muted)}.visual-switch button[aria-pressed=true]{background:var(--green);color:#fff}
+.lesson-visual{margin:22px 0 30px}.lesson-visual :is(.picture,.lesson-video){margin:0}.lesson-visual .lesson-video{max-width:none}
+.reading-aside .quiz{margin-top:0}
+@media(min-width:1000px){
+ .wide-layout.wide-layout{display:grid;grid-template-columns:minmax(0,760px) minmax(300px,1fr);gap:clamp(36px,4vw,64px);align-items:start}
+ .wide-layout>*{min-width:0}
+ .wide-layout .prose :is(h2,h3),.wide-layout .daily-card,.wide-layout .finding{scroll-margin-top:104px}
+ .wide-only{display:block}
+ .reading-aside{display:grid;gap:14px;position:sticky;top:96px;width:100%;max-width:540px;justify-self:end;max-height:calc(100vh - 108px);overflow-y:auto;overscroll-behavior:auto;padding:3px 3px 6px;scrollbar-width:thin}
+ .page-contents{border:1px solid var(--line);border-radius:18px;background:var(--cream);padding:16px 18px}
+ .page-contents ol{list-style:none;margin:8px 0 0;padding:0;columns:2;column-gap:18px}
+ .page-contents li{break-inside:avoid}
+ .page-contents a{display:block;padding:4px 0 4px 11px;border-left:3px solid var(--line);color:var(--muted);font-size:14px;line-height:1.35;transition:border-color .25s,color .25s}
+ .page-contents a:hover{color:var(--green)}.page-contents .read a{border-color:var(--sage)}
+ .page-contents a[aria-current]{border-color:var(--green);color:var(--green);font-weight:600}
+ .page-contents.one-column ol,.one-column .page-contents ol{columns:1}
+ .narrow-only.narrow-only{display:none}
+ .split-layout.split-layout{display:block}
+ /* Text on the left, its picture or video on the right. The picture stays in view while the text scrolls. */
+ .split.split{display:grid;grid-template-columns:minmax(0,760px) minmax(340px,1fr);column-gap:clamp(36px,4vw,64px);align-items:start;max-width:none}
+ .split>*{grid-column:1;min-width:0;margin-bottom:0!important;justify-self:stretch}
+ .split>:is(.button,.back){justify-self:start}.split>.quiz{margin-top:30px}
+ .split>.lesson-visual{grid-column:2;grid-row:1/span 80;position:sticky;top:100px;margin:0!important;max-height:calc(100vh - 112px);overflow-y:auto;scrollbar-width:thin}
+ .split>:first-child:not(.lesson-visual),.split>.lesson-visual:first-child+*{margin-top:0}.split>.button{margin-top:22px}div.split>:not(.lesson-visual,.quiz){margin-top:8px}.split h2{scroll-margin-top:104px}
+ .lesson-visual .picture svg{max-height:max(400px,calc(100vh - 176px))}
+ .lesson-visual .lesson-video video{width:auto;max-width:100%;margin:auto;max-height:max(300px,calc(100vh - 304px))}
+ .lesson-visual :is(.page-contents,.side-panel){margin-top:14px;position:static}
+ .lesson-page .page-title{font-size:clamp(44px,4.4vw,64px);margin:8px 0}.lesson-page .lead{margin-bottom:22px}
+ main .roadmap{max-width:none;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:1000px) and (max-width:1250px){.page-contents ol{columns:1}.page-contents a{padding-block:3px;font-size:13px}}
