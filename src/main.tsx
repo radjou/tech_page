@@ -1,12 +1,13 @@
 import React,{useEffect,useState,lazy,Suspense} from 'react'
 import {createRoot} from 'react-dom/client'
-import {ArrowDown,ArrowLeft,ArrowRight,BookOpen,Check,Lightbulb,Menu,Search,Sparkles,X,Layers3,Network,Share2} from 'lucide-react'
+import {ArrowDown,ArrowLeft,ArrowRight,BookOpen,Check,Lightbulb,Menu,Search,Sparkles,X,Share2} from 'lucide-react'
 import {motion,useReducedMotion} from 'motion/react'
 import gsap from 'gsap'
 import {ScrollTrigger} from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import {paths,articles,projects,demos} from './data'
 import {Diagram} from './Diagram'
+import {Cover} from './pictures/Cover'
 import {Code} from './Code'
 import {Daily,DailyNotes} from './Daily'
 import {KnowledgeGallery} from './KnowledgeGallery'
@@ -75,8 +76,8 @@ function Hero(){
 function SectionHead({kicker,title,description,link,label}:{kicker:string;title:string;description?:string;link?:string;label?:string}){
  return <div className="section-head"><div><div className="eyebrow"><span className="status-dot"/>{kicker}</div><h2>{title}</h2>{description&&<p>{description}</p>}</div>{link&&<a className="text-link" href={link}>{label} <ArrowRight size={17}/></a>}</div>
 }
-function ArticleCard({article,index=0}:{article:typeof articles[number];index?:number}){
- return <a className="article-card" href={'/fieldnotes/'+article.slug+'/'}><div className={'cover cover-'+index%3}><div className="cover-grid"/><span className="cover-label">FIELDNOTE / 0{index+1}</span>{index%2===0?<Network size={74} strokeWidth={1.1}/>:<Layers3 size={74} strokeWidth={1.1}/>}<span className="cover-mark">AI / FN</span></div><div className="card-body"><div className="meta">{article.topic} <span>·</span> {'date' in article?article.date:article.time+' min read'} <span>·</span> {article.level}</div><h3>{article.title}</h3><p>{article.description}</p><span className="text-link">Read fieldnote <ArrowRight size={16}/></span></div></a>
+function ArticleCard({article}:{article:typeof articles[number]}){
+ return <a className="article-card" href={'/fieldnotes/'+article.slug+'/'}><Cover id={article.slug}/><div className="card-body"><div className="meta">{article.topic} <span>·</span> {'date' in article?article.date:article.time+' min read'} <span>·</span> {article.level}</div><h3>{article.title}</h3><p>{article.description}</p><span className="text-link">Read fieldnote <ArrowRight size={16}/></span></div></a>
 }
 function PathCard({item,index}:{item:typeof paths[number];index:number}){
  const lessons=item.slug==='fde'?fdeLessons.length:item.topics.length
@@ -85,16 +86,16 @@ function PathCard({item,index}:{item:typeof paths[number];index:number}){
 }
 const latestLessons=[...fdeLessons].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3)
 function LatestLessons(){
- return <div className="latest-lessons"><SectionHead kicker="NEW LESSONS" title="Start with the latest lessons." description="Short technical lessons on building AI systems for real clients." link="/learn/fde/" label="All new lessons"/><div className="path-grid">{latestLessons.map(l=><a className="path-card" href={'/learn/fde/'+l.slug+'/'} key={l.slug}><div className="path-top"><span className="meta">{l.topic}</span><ArrowRight size={18}/></div><h3>{l.title}</h3><p>{l.summary}</p><div className="path-foot"><BookOpen size={15}/> {l.minutes} min read{'video' in l&&<> <span>·</span> with video</>}</div></a>)}</div></div>
+ return <div className="latest-lessons"><SectionHead kicker="NEW LESSONS" title="Start with the latest lessons." description="Short technical lessons on building AI systems for real clients." link="/learn/fde/" label="All new lessons"/><div className="path-grid">{latestLessons.map(l=><a className="path-card with-cover" href={'/learn/fde/'+l.slug+'/'} key={l.slug}><Cover id={l.slug}/><div className="path-top"><span className="meta">{l.topic}</span><ArrowRight size={18}/></div><h3>{l.title}</h3><p>{l.summary}</p><div className="path-foot"><BookOpen size={15}/> {l.minutes} min read{'video' in l&&<> <span>·</span> with video</>}</div></a>)}</div></div>
 }
-function Home(){return <><Hero/><section className="section shell home-lessons"><LatestLessons/></section><KnowledgeGallery/><section id="featured" className="section shell" data-reveal><SectionHead kicker="THE READING ROOM" title="Understand more. Read less." description="Clear explanations for curious minds and working engineers." link="/fieldnotes/" label="All fieldnotes"/><div className="article-grid">{articles.map((a,i)=><ArticleCard key={a.slug} article={a} index={i}/>)}</div></section>
+function Home(){return <><Hero/><section className="section shell home-lessons"><LatestLessons/></section><KnowledgeGallery/><section id="featured" className="section shell" data-reveal><SectionHead kicker="THE READING ROOM" title="Understand more. Read less." description="Clear explanations for curious minds and working engineers." link="/fieldnotes/" label="All fieldnotes"/><div className="article-grid">{articles.map(a=><ArticleCard key={a.slug} article={a}/>)}</div></section>
  <section className="section tinted"><div className="shell" data-reveal><SectionHead kicker="LEARNING PATHS" title="Build your AI foundations." description="Follow a structured path, one concept at a time." link="/learn/" label="Explore all paths"/><div className="path-grid">{[paths[1],paths[6],paths[7]].map((p,i)=><PathCard key={p.slug} item={p} index={i}/>)}</div></div></section>
  <section className="section shell" data-reveal><SectionHead kicker="RECENT RESEARCH" title="New findings, in plain words." description="What researchers tested, what they found and why it matters to you." link="/research/" label="Read the findings"/><LatestResearch/></section>
  <section className="section shell" data-reveal><SectionHead kicker="DAILY FIELDNOTE" title="One idea, made clearer." description="A concise, cited technical note." link="/daily/" label="The last 30 days"/><Daily/></section>
  <section className="section shell" data-reveal><SectionHead kicker="INTERACTIVE LAB" title="See the idea in action." description="Explore guided, preset demonstrations of core AI concepts."/><Playground/></section><section className="section shell"><VideoShelf/></section></>}
 function Library(){
  const [q,setQ]=useState(''),[topic,setTopic]=useState('All')
- return <section className="section shell inner"><SectionHead kicker="FIELDNOTES LIBRARY" title="The reading room." description="Short technical notes, organized for discovery."/><div className="filters"><label className="search"><Search size={18}/><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search fieldnotes" aria-label="Search fieldnotes"/></label>{['All',...new Set(articles.map(a=>a.topic))].map(t=><button className={'chip '+(topic===t?'chosen':'')} onClick={()=>setTopic(t)} key={t}>{t}</button>)}</div><div className="article-grid">{articles.filter(a=>(topic==='All'||a.topic===topic)&&(a.title+' '+a.description+' '+a.topic).toLowerCase().includes(q.toLowerCase())).map((a,i)=><ArticleCard key={a.slug} article={a} index={i}/>)}</div>{!articles.some(a=>(topic==='All'||a.topic===topic)&&(a.title+' '+a.description+' '+a.topic).toLowerCase().includes(q.toLowerCase()))&&<div className="mascot-aside"><Mascot emotion="puzzled" className="section-mascot"/><p>No matching fieldnotes. Try another search.</p></div>}</section>
+ return <section className="section shell inner"><SectionHead kicker="FIELDNOTES LIBRARY" title="The reading room." description="Short technical notes, organized for discovery."/><div className="filters"><label className="search"><Search size={18}/><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search fieldnotes" aria-label="Search fieldnotes"/></label>{['All',...new Set(articles.map(a=>a.topic))].map(t=><button className={'chip '+(topic===t?'chosen':'')} onClick={()=>setTopic(t)} key={t}>{t}</button>)}</div><div className="article-grid">{articles.filter(a=>(topic==='All'||a.topic===topic)&&(a.title+' '+a.description+' '+a.topic).toLowerCase().includes(q.toLowerCase())).map(a=><ArticleCard key={a.slug} article={a}/>)}</div>{!articles.some(a=>(topic==='All'||a.topic===topic)&&(a.title+' '+a.description+' '+a.topic).toLowerCase().includes(q.toLowerCase()))&&<div className="mascot-aside"><Mascot emotion="puzzled" className="section-mascot"/><p>No matching fieldnotes. Try another search.</p></div>}</section>
 }
 function Learn(){
  const [done]=useState<string[]>(()=>readStore('fn-lessons',[]))

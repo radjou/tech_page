@@ -1,6 +1,8 @@
-import {Diagram} from '../Diagram'
+import {WhyRagPicture} from '../pictures/WhyRag'
 
 Ask a model about your client's refund policy and it may give a confident answer it has never read. RAG gives the model the right page before it answers.
+
+<WhyRagPicture/>
 
 ## The idea
 
@@ -11,8 +13,6 @@ A model learns general patterns from its training data. That leaves three gaps i
 * **Confident guesses:** it can produce a fluent answer that is false, known as a hallucination. One 2025 paper argues that training and tests often reward guessing over saying "I don't know".
 
 **Retrieval-augmented generation (RAG)** searches a trusted set of documents for passages related to the question, then puts them in the prompt. The model answers from those passages and can point to them.
-
-<Diagram steps={['Receive the question','Find related passages','Add them to the prompt','Answer with sources']}/>
 
 ## Worked example
 

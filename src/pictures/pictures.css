@@ -1,0 +1,4 @@
+.picture{margin:28px 0 34px}.picture svg{display:block;width:100%;height:auto}.picture text{font-family:'Lexend',var(--sans)}
+.picture-flow{animation:picture-flow 1.1s linear infinite}@keyframes picture-flow{to{stroke-dashoffset:-40}}
+.picture-cover{border-bottom:2px solid #14161f}.picture-cover svg{display:block;width:100%;height:auto}.picture-cover text{font-family:'Lexend',var(--sans)}
+.path-card.with-cover{padding-top:0}.with-cover .picture-cover{margin:0 -22px 18px}.with-cover .path-top{margin-bottom:10px}
