@@ -25,7 +25,7 @@ export function animateAbout(root:HTMLElement){
   if(calm)return
   const p=clamp(-hero.getBoundingClientRect().top/H)
   l1.style.transform=`translateX(${-p*62}vw)`;l2.style.transform=`translateX(${p*62}vw)`
-  me.style.transform=`translateX(-50%) scale(${1+p*.45})`;disc.style.transform=`scale(${1+p*2.2})`
+  me.style.transform=`translateX(-50%) scale(${.69+p*.31})`;disc.style.transform=`scale(${1+p*2.2})`
   hint.style.opacity=go.style.opacity=String(clamp(1-p*3));go.style.visibility=p>.33?'hidden':''
   if(p<1)specks.forEach((s,i)=>{const d=(i%5+1)/5;s.style.transform=`translate(${x*d*34}px,${y*d*34-p*H*d*.5}px)`})
   const b=big.getBoundingClientRect(),read=(H*.82-b.top)/(b.height+H*.28)
