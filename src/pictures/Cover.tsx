@@ -26,7 +26,8 @@ const covers:Record<string,[string,ReactNode]>={
 }
 /** Lessons without their own drawing yet get a plain card with the language model sign. */
 const fallback:[string,ReactNode]=['#c9b2ff',<Brain x={400} y={200} s={2.6}/>]
-export function Cover({id}:{id:string}){
+/** Pass a description when the picture explains something on its own page, not on a card. */
+export function Cover({id,description}:{id:string;description?:string}){
  const [background,art]=covers[id]||fallback
- return <div className="picture-cover" style={{background}}><svg viewBox="0 0 800 400" aria-hidden="true">{art}</svg></div>
+ return <div className={description?'picture concept-picture':'picture-cover'} style={{background}}><svg viewBox="0 0 800 400" {...description?{role:'img','aria-label':description}:{'aria-hidden':true}}>{art}</svg></div>
 }
