@@ -28,3 +28,14 @@ export async function recordEvent(kind:'sign_in'|'page_view',path:string){
   const {error}=await supabase.rpc('record_site_event',{p_kind:kind,p_path:clean,p_session:id})
   if(error)console.warn('Analytics event could not be recorded.')
 }
+/** Adds one to today's anonymous totals. Nothing that identifies the visitor is sent or stored. */
+export async function recordVisit(path:string){
+  if(!supabase||navigator.webdriver||/bot|crawl|spider/i.test(navigator.userAgent))return
+  let first=false
+  try{
+    first=!sessionStorage.getItem('fn-visited')
+    if(first)sessionStorage.setItem('fn-visited','1')
+  }catch{}
+  const {error}=await supabase.rpc('record_visit',{p_path:path.slice(0,240),p_new_visit:first})
+  if(error)console.warn('Visit could not be counted.')
+}

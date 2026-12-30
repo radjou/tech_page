@@ -20,7 +20,8 @@ import {ConceptDiagram} from './ConceptDiagram'
 import {VideoShelf} from './VideoShelf'
 import {History} from './History'
 import {projectDetails} from './projectDetails'
-import {AuthGate,AccountPanel,Privacy,authConfigured} from './AuthGate'
+import {AuthGate,AccountLink,AccountPanel,Privacy} from './AuthGate'
+import {ContactForm} from './ContactForm'
 import {Mascot,MascotHero} from './Mascot'
 import 'katex/dist/katex.min.css'
 import './style.css'
@@ -30,6 +31,7 @@ const Attention=lazy(()=>import('./chapters/attention.mdx'))
 const Celebration=lazy(()=>import('./Celebration').then(m=>({default:m.Celebration})))
 const Foundations=lazy(()=>import('./chapters/foundations.mdx'))
 const Analytics=lazy(()=>import('./Analytics'))
+const Insights=lazy(()=>import('./Insights'))
 const nav=[['Learn','/learn/'],['Roadmaps','/roadmap/'],['Projects','/projects/'],['Fieldnotes','/fieldnotes/'],['Research','/research/'],['About','/about/']]
 const path=decodeURIComponent(window.location.pathname).replace(/\/+$/,'')+'/'
 function readStore<T>(key:string,fallback:T):T {try{return JSON.parse(localStorage.getItem(key)||'null')??fallback}catch{return fallback}}
@@ -37,7 +39,7 @@ function save(key:string,value:unknown){try{localStorage.setItem(key,JSON.string
 function Logo(){return <a className="logo" href="/" aria-label="AI Fieldnotes home"><img src="/brand/primary.svg" alt=""/><span><strong>Radjou S</strong><small>AI · FIELDNOTES</small></span></a>}
 function Header(){
  const [open,setOpen]=useState(false)
- return <header className="header"><div className="header-inner"><Logo/><nav className={'nav '+(open?'open':'')} aria-label="Main navigation">{nav.map(([label,url])=><a key={url} className={path.startsWith(url)?'active':''} href={url}>{label}</a>)}</nav><div className="header-actions">{authConfigured&&<a className="account-link" href="/account/">Account</a>}<a className="button primary header-cta" href="/learn/">Start Learning <ArrowRight size={16}/></a></div><button className="menu-toggle" onClick={()=>setOpen(!open)} aria-label={open?'Close menu':'Open menu'} aria-expanded={open}>{open?<X/>:<Menu/>}</button></div></header>
+ return <header className="header"><div className="header-inner"><Logo/><nav className={'nav '+(open?'open':'')} aria-label="Main navigation">{nav.map(([label,url])=><a key={url} className={path.startsWith(url)?'active':''} href={url}>{label}</a>)}</nav><div className="header-actions"><AccountLink className="account-link"/><a className="button primary header-cta" href="/learn/">Start Learning <ArrowRight size={16}/></a></div><button className="menu-toggle" onClick={()=>setOpen(!open)} aria-label={open?'Close menu':'Open menu'} aria-expanded={open}>{open?<X/>:<Menu/>}</button></div></header>
 }
 function Intro(){
  const [show,setShow]=useState(()=>{try{return path==='/'&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('fieldnotes-intro')}catch{return false}})
@@ -131,11 +133,12 @@ function Projects(){
  if(slug&&!p)return <NotFound/>
  return <section className="section shell inner"><SectionHead kicker="PROJECT LAB" title={p?p.title:'From concepts to systems.'} description={p?p.description:'Proposed project briefs for hands-on exploration. Implementation links will be added when available.'}/>{p?<><div className="mascot-aside"><Mascot emotion="scientist" className="section-mascot"/><p>Explore the proposed architecture and implementation steps.</p></div><div className="meta">PROPOSED ARCHITECTURE</div><Concept id={p.slug}/><p>{p.steps.join(' · ')}</p><h3>Implementation walkthrough</h3><p className="meta">{projectDetails[p.slug].stack}</p><ol>{projectDetails[p.slug].walkthrough.map(s=><li key={s}>{s}</li>)}</ol><div className="side-panel"><div className="meta">LEARNING OUTCOME</div><p>{projectDetails[p.slug].outcome}</p></div><a className="back" href="/projects/"><ArrowLeft size={16}/> All projects</a></>:<div className="path-grid">{projects.map((x,i)=><a className="path-card" href={'/projects/'+x.slug+'/'} key={x.slug}><div className="path-top"><span className="path-number">0{i+1}</span><ArrowRight size={18}/></div><div className="meta">PROPOSED PROJECT</div><h3>{x.title}</h3><p>{x.description}</p></a>)}</div>}</section>
 }
-function About(){return <section className="section shell inner"><SectionHead kicker="ABOUT THE PLATFORM" title="Radjou S · AI Fieldnotes" description="Learn. Engineer. Build."/><div className="side-panel"><h3>Complex technology. Simple explanations.</h3><p>AI Fieldnotes is a learning platform for AI, machine learning and engineering. More personal details, Topmate and video links will be added as they become available.</p><a className="text-link" href="https://www.linkedin.com/in/radjou-s/" target="_blank" rel="noreferrer">LinkedIn <ArrowRight size={16}/></a></div><a className="button primary" href="/learn/">Explore learning paths <ArrowRight size={16}/></a></section>}
+function About(){return <section className="section shell inner"><SectionHead kicker="ABOUT THE PLATFORM" title="Radjou S · AI Fieldnotes" description="Learn. Engineer. Build."/><div className="side-panel about-panel"><h3>Complex technology. Simple explanations.</h3><p>AI Fieldnotes is a learning platform for AI, machine learning and engineering. More personal details, Topmate and video links will be added as they become available.</p><a className="text-link" href="https://www.linkedin.com/in/radjou-s/" target="_blank" rel="noreferrer">LinkedIn <ArrowRight size={16}/></a></div><a className="button primary" href="/learn/">Explore learning paths <ArrowRight size={16}/></a><ContactForm/></section>}
 function NotFound(){return <section className="section shell inner"><h1 className="page-title">Page not found.</h1><a className="button primary" href="/">Return home</a></section>}
 function App(){
  let page:React.ReactNode
  if(path==='/account/')page=<AccountPanel/>
+ else if(path==='/insights/')page=<Suspense fallback={null}><Insights/></Suspense>
  else if(path==='/privacy/')page=<Privacy/>
  else if(path==='/')page=<Home/>
  else if(path==='/learn/')page=<Learn/>
@@ -152,6 +155,6 @@ function App(){
  else if(path==='/about/')page=<About/>
  else if(path==='/playground/')page=<section className="section shell inner"><SectionHead kicker="INTERACTIVE LAB" title="AI playground."/><Playground/></section>
  else page=<NotFound/>
- return <><a href="#main" className="skip">Skip to content</a><Intro/><Header/><main id="main">{page}</main><footer><div className="shell footer-inner"><Logo/><span>Learn. Engineer. Build.</span><div><a href="/playground/">Playground</a><a href="/about/">About</a><a href="/privacy/">Privacy</a>{authConfigured&&<a href="/account/">Account</a>}</div></div></footer><MotionSystem/></>
+ return <><a href="#main" className="skip">Skip to content</a><Intro/><Header/><main id="main">{page}</main><footer><div className="shell footer-inner"><Logo/><span>Learn. Engineer. Build.</span><div><a href="/playground/">Playground</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><AccountLink/></div></div></footer><MotionSystem/></>
 }
 createRoot(document.getElementById('root')!).render(<AuthGate><App/></AuthGate>)
