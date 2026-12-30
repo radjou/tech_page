@@ -1,6 +1,8 @@
-import {Diagram} from '../Diagram'
+import {VectorSearchPicture} from '../pictures/VectorSearch'
 
 **Vector search finds the stored texts whose meaning is closest to a question.** Doing it quickly is like finding a house in a new city. You don't knock on every door. You take the highway to the right area, then the small streets.
+
+<VectorSearchPicture/>
 
 ## The idea
 
@@ -15,8 +17,6 @@ Each text is stored as an embedding, a list of numbers that stands for its meani
 **HNSW** links each vector to some of its near neighbours, like roads between houses. The top layer has a few vectors and long links. The bottom layer has every vector and short links. The search starts at the top, keeps moving to whichever neighbour is closer to the question, then drops down a layer and repeats.
 
 **IVF** sorts vectors into groups. The search finds the groups nearest to the question and looks only inside those.
-
-<Diagram steps={['Start in the top layer','Move to a closer neighbour','Drop to the next layer','Return the nearest ones']}/>
 
 HNSW usually gives a better balance of speed and recall. IVF builds faster and uses less memory.
 

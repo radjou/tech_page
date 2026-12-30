@@ -1,6 +1,8 @@
-import {Diagram} from '../Diagram'
+import {LlmCallPicture} from '../pictures/LlmCall'
 
 A language model does one thing at a time: it reads some text and predicts what comes next. Most of its odd behaviour in a real project traces back to that.
+
+<LlmCallPicture/>
 
 ## The idea
 
@@ -9,8 +11,6 @@ A language model does one thing at a time: it reads some text and predicts what 
 **Context window.** This is everything the model can see for one reply: your instructions, the conversation so far, any documents you added, and the reply itself. The model has no memory outside it. If a chatbot seems to remember you, the application sent the earlier messages again.
 
 **Temperature.** For each next token, the model gives every option a probability. Temperature changes how strongly it prefers the likely ones. Some newer models don't let you change it, so check the documentation for the one you use.
-
-<Diagram steps={['Split the text into tokens','Score every possible next token','Pick one','Add it and repeat']}/>
 
 ## Worked example
 

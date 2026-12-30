@@ -1,7 +1,9 @@
 import {Code} from '../Code'
-import {Diagram} from '../Diagram'
+import {EmbeddingsPicture} from '../pictures/Embeddings'
 
 **An embedding is a list of numbers that stands for the meaning of a text.** Think of a city map. Two cafés on the same street have similar coordinates. In the same way, two texts with similar meanings get similar numbers.
+
+<EmbeddingsPicture/>
 
 ## The idea
 
@@ -10,8 +12,6 @@ A customer types "I want my money back". Your help page is called "Refund policy
 An **embedding model** reads each text and returns a list of numbers, called a **vector**. It is trained so that texts with related meanings get vectors that sit close together. "Money back" and "refund" end up near each other.
 
 A map needs two numbers for each place. Embeddings use many more, often around a thousand. Each number is one **dimension**. You usually can't say what a single dimension means. What matters is how close two whole vectors are.
-
-<Diagram steps={['Take a text','Embedding model reads it','Get a list of numbers','Compare with other lists']}/>
 
 ## How closeness is measured
 

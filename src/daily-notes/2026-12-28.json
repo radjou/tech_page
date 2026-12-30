@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-28",
+  "topic": "Evaluation case study",
+  "title": "Why did the AI judge change its mind?",
+  "summary": "When an AI picks the better of two answers, the order it reads them in can decide the winner.",
+  "body": "What is an AI judge? Say you have two chatbots and want to know which one answers better. Reading hundreds of answers yourself takes too long. So you ask another AI, \"Here are two answers. Which is better?\" That AI is the judge.\n\nWhat did the researchers test? They collected answers to 80 questions from two chatbots, Vicuna and ChatGPT. ChatGPT also acted as the judge.\n\nWhat went wrong? They ran the test twice with exactly the same answers and changed only the order. With Vicuna's answer shown first, Vicuna won 2 of 80. Shown second, it won 66 of 80. It is like an exam where your marks depend on where your paper sits in the pile. This is called position bias.\n\nWhat is the fix? Ask the judge twice, once in each order. If the same answer wins both times, count it as a win. If not, call it a tie. Check some answers yourself too.\n\nWhy care? If you never swap the order, you could choose the wrong chatbot or prompt. These tests are from 2023, so newer judges may behave differently.",
+  "sources": [
+    {
+      "title": "The 80-question test · Wang et al.",
+      "url": "https://arxiv.org/abs/2305.17926"
+    },
+    {
+      "title": "The two-order check · Zheng et al.",
+      "url": "https://arxiv.org/abs/2306.05685"
+    }
+  ]
+}

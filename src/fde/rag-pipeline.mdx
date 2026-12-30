@@ -1,6 +1,8 @@
-import {Diagram} from '../Diagram'
+import {RagPipelinePicture} from '../pictures/RagPipeline'
 
 **The RAG pipeline is the set of steps that turns a pile of documents into an answer with sources.** It works like a library. First, someone sorts the books and builds a catalogue. Later, a reader asks a question, and the librarian finds the right pages.
+
+<RagPipelinePicture/>
 
 ## The idea
 
@@ -17,8 +19,6 @@ RAG stands for retrieval-augmented generation: find relevant text first, then le
 
 5. **Retrieve.** Embed the question and find the closest chunks.
 6. **Answer.** Give the model the question and those chunks, and ask it to answer only from them and name its sources.
-
-<Diagram steps={['Load','Chunk','Embed','Store','Retrieve','Answer']}/>
 
 ## Worked example
 
