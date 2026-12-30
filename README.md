@@ -24,7 +24,7 @@ npm run preview
 
 Edit src/data.ts for learning paths, project proposals and fieldnote metadata. Technical chapters live in src/chapters as MDX. Add a chapter component and route mapping in src/main.tsx when adding an article. The build generates static route entry points, article metadata and sitemap. No client secrets are needed.
 
-Progress and reading history are stored in the current browser only. Playground responses and project briefs are educational presets and proposals. Add verified project, video, Topmate and profile links when available.
+Reading history is stored in the current browser only. Finished lessons are too, until a visitor signs in: then src/progress.ts also saves them to the visitor's account. Playground responses and project briefs are educational presets and proposals. Add verified project, video, Topmate and profile links when available.
 
 ## Daily fieldnote
 

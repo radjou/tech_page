@@ -18,3 +18,4 @@
 .insight-message{margin:14px 0}.insight-message p{white-space:pre-wrap;overflow-wrap:anywhere}
 .insight-tiles .side-panel,.side-panel.insight-message{position:static}
 .insight-block{margin-top:40px}.insight-block h2{font-size:32px;margin-bottom:12px}.insight-block .chart{width:100%;max-width:none}
+.progress-link{color:var(--green);text-decoration:underline}
