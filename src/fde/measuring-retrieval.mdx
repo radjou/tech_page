@@ -1,0 +1,58 @@
+import {MeasuringRetrievalPicture} from '../pictures/MeasuringRetrieval'
+
+**RAG evaluation means testing a RAG system with numbers instead of opinions. The first thing to measure is the search: did it find the right chunk, and how high up?** It's like marking an open-book exam. Before you mark the answer, check that the student opened the right page.
+
+<MeasuringRetrievalPicture/>
+
+## The idea
+
+A RAG system has two parts that can fail. The search can bring the wrong chunks, or the model can misuse the right ones. Test them separately, or you won't know which one to fix. This lesson covers the search.
+
+You need a list of real questions, and for each one, the chunk that holds the answer. Run the search and compare.
+
+## The numbers to know
+
+The "k" is how many results you look at, such as the top 5.
+
+* **Hit rate at k:** for how many questions was a right chunk in the top k?
+* **Recall at k:** of all the right chunks for a question, how many were found? This matters when an answer needs several chunks.
+* **Precision at k:** of the k results, how many were right? Low precision means the model gets a lot of noise.
+* **MRR (mean reciprocal rank):** how high was the first right chunk? First place scores 1, second scores 1/2, third scores 1/3, and not found scores 0. Then take the average.
+
+Another one, **nDCG**, is for when some chunks are more useful than others. It gives more credit when the most useful ones are near the top.
+
+## Worked example
+
+Four questions, looking at the top 5 results. Each question has one right chunk.
+
+<div className="table-wrap"><table><thead><tr><th>Question</th><th>Found at place</th><th>Score for MRR</th></tr></thead><tbody><tr><td>Taxi at night?</td><td>1</td><td>1</td></tr><tr><td>Hotel limit?</td><td>3</td><td>0.33</td></tr><tr><td>Lost receipt?</td><td>2</td><td>0.5</td></tr><tr><td>Visa fees?</td><td>not found</td><td>0</td></tr></tbody></table></div>
+
+* Hit rate at 5 is 3 out of 4, or **75%**.
+* MRR is (1 + 0.33 + 0.5 + 0) divided by 4, which is **0.46**.
+
+Now you know what to do. "Visa fees" was never found, so check whether that page was loaded and how it was cut. "Hotel limit" was found but sits low, so reranking may help.
+
+## In a client project
+
+* **Ask the people who do the work.** They know the real questions and which page has the answer.
+* **Start small.** Even 30 to 50 good questions show more than a demo does. Add every failure you find later.
+* **Change one thing at a time.** Run the same questions before and after, and keep the results.
+
+## Common mistake
+
+Teams measure only the final answers. The score drops, and nobody can say whether the search or the model caused it. Look at recall first. If the right chunk never arrived, no prompt can fix the answer.
+
+## Check yourself
+
+<details>
+<summary>Recall is high, but the answers are still wrong. Where do you look?</summary>
+
+The right chunks are arriving, so look at what happens next. Check whether they're buried among irrelevant ones, whether the prompt tells the model to use them, and whether the answer matches what they say.
+
+</details>
+
+## Sources
+
+* [Manning, Raghavan and Schütze: precision and recall](https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-of-unranked-retrieval-sets-1.html), from the Stanford information retrieval book
+* [ir-measures: definitions](https://ir-measur.es/en/latest/measures.html), for hit rate (called Success there), reciprocal rank and nDCG
+* [Ragas: the paper on evaluating RAG](https://arxiv.org/abs/2309.15217), on judging the search and the answer as separate parts
