@@ -5,6 +5,8 @@ import fdeLessons from './fde-lessons.json'
 import {Cover} from './pictures/Cover'
 import {yearsInData,current,linkedInFollowers,sessions,topmate,experience,education,tools,linkedIn,type Entry} from './aboutDetails'
 import {animateAbout} from './aboutMotion'
+import {contactConfigured} from './contact'
+import {ConnectForm} from './ConnectForm'
 import './about.css'
 
 const offers=[
@@ -28,7 +30,7 @@ function Columns({children}:{children:ReactNode[]}){
 }
 /** Used at the end of the About page and at the bottom of the home page. */
 export function Connect(){
- return <section className="ab-connect ab-wrap" id="connect"><div className="ab-hello"><h2>Let’s connect</h2><p>Have a question, an idea or some work in mind? Send a note.</p><a className="button ab-linkedin" href={linkedIn} target="_blank" rel="noreferrer">Connect on LinkedIn <ArrowRight size={16}/></a></div><div className="ab-crop"><img src="/mascots/joyful.webp" alt="" loading="lazy"/></div></section>
+ return <section className={'ab-connect ab-wrap'+(contactConfigured?' with-form':'')} id="connect"><div className="ab-hello"><h2>Let’s connect</h2><p>Have a question, an idea or some work in mind? Send a note.</p><a className="button ab-linkedin" href={linkedIn} target="_blank" rel="noreferrer">Connect on LinkedIn <ArrowRight size={16}/></a></div><ConnectForm/><div className="ab-crop"><img src="/mascots/joyful.webp" alt="" loading="lazy"/></div></section>
 }
 /** The animated About page. */
 export function About(){

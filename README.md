@@ -1,6 +1,6 @@
 # AI Fieldnotes
 
-For Google sign-in and database-backed traffic analytics, follow [the Supabase setup guide](supabase/SETUP.md). The feature activates after the public Supabase configuration is supplied.
+Optional Google sign-in, visitor numbers and the Let's Connect form use Supabase. Follow [the setup guide](supabase/SETUP.md). They stay off until the public Supabase configuration is supplied.
 
 A static React and TypeScript learning platform by Radjou S. The supplied mascot is displayed as a single image with restrained motion. The approved brand SVGs remain in public/brand.
 

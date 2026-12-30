@@ -21,7 +21,7 @@ import {ConceptDiagram} from './ConceptDiagram'
 import {VideoShelf} from './VideoShelf'
 import {History} from './History'
 import {projectDetails} from './projectDetails'
-import {AuthGate,AccountPanel,Privacy,authConfigured} from './AuthGate'
+import {AuthGate,AccountLink,AccountPanel,Privacy} from './AuthGate'
 import {Mascot,MascotHero} from './Mascot'
 import 'katex/dist/katex.min.css'
 import './style.css'
@@ -31,6 +31,7 @@ const Attention=lazy(()=>import('./chapters/attention.mdx'))
 const Celebration=lazy(()=>import('./Celebration').then(m=>({default:m.Celebration})))
 const Foundations=lazy(()=>import('./chapters/foundations.mdx'))
 const Analytics=lazy(()=>import('./Analytics'))
+const Insights=lazy(()=>import('./Insights'))
 const nav=[['Learn','/learn/'],['Roadmaps','/roadmap/'],['Projects','/projects/'],['Fieldnotes','/fieldnotes/'],['Research','/research/'],['About','/about/']]
 const path=decodeURIComponent(window.location.pathname).replace(/\/+$/,'')+'/'
 function readStore<T>(key:string,fallback:T):T {try{return JSON.parse(localStorage.getItem(key)||'null')??fallback}catch{return fallback}}
@@ -38,7 +39,7 @@ function save(key:string,value:unknown){try{localStorage.setItem(key,JSON.string
 function Logo(){return <a className="logo" href="/" aria-label="AI Fieldnotes home"><img src="/brand/primary.svg" alt=""/><span><strong>Radjou S</strong><small>AI · FIELDNOTES</small></span></a>}
 function Header(){
  const [open,setOpen]=useState(false)
- return <header className="header"><div className="header-inner"><Logo/><nav className={'nav '+(open?'open':'')} aria-label="Main navigation">{nav.map(([label,url])=><a key={url} className={path.startsWith(url)?'active':''} href={url}>{label}</a>)}</nav><div className="header-actions">{authConfigured&&<a className="account-link" href="/account/">Account</a>}<a className="button primary header-cta" href="/learn/">Start Learning <ArrowRight size={16}/></a></div><button className="menu-toggle" onClick={()=>setOpen(!open)} aria-label={open?'Close menu':'Open menu'} aria-expanded={open}>{open?<X/>:<Menu/>}</button></div></header>
+ return <header className="header"><div className="header-inner"><Logo/><nav className={'nav '+(open?'open':'')} aria-label="Main navigation">{nav.map(([label,url])=><a key={url} className={path.startsWith(url)?'active':''} href={url}>{label}</a>)}</nav><div className="header-actions"><AccountLink className="account-link"/><a className="button primary header-cta" href="/learn/">Start Learning <ArrowRight size={16}/></a></div><button className="menu-toggle" onClick={()=>setOpen(!open)} aria-label={open?'Close menu':'Open menu'} aria-expanded={open}>{open?<X/>:<Menu/>}</button></div></header>
 }
 function Intro(){
  const [show,setShow]=useState(()=>{try{return path==='/'&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('fieldnotes-intro')}catch{return false}})
@@ -136,6 +137,7 @@ function NotFound(){return <section className="section shell inner"><h1 classNam
 function App(){
  let page:React.ReactNode
  if(path==='/account/')page=<AccountPanel/>
+ else if(path==='/insights/')page=<Suspense fallback={null}><Insights/></Suspense>
  else if(path==='/privacy/')page=<Privacy/>
  else if(path==='/')page=<Home/>
  else if(path==='/learn/')page=<Learn/>
@@ -152,6 +154,6 @@ function App(){
  else if(path==='/about/')page=<About/>
  else if(path==='/playground/')page=<section className="section shell inner"><SectionHead kicker="INTERACTIVE LAB" title="AI playground."/><Playground/></section>
  else page=<NotFound/>
- return <><a href="#main" className="skip">Skip to content</a><Intro/><Header/><main id="main">{page}</main><footer><div className="shell footer-inner"><Logo/><span>Learn. Engineer. Build.</span><div><a href="/playground/">Playground</a><a href="/about/">About</a><a href="/privacy/">Privacy</a>{authConfigured&&<a href="/account/">Account</a>}</div></div></footer><MotionSystem/></>
+ return <><a href="#main" className="skip">Skip to content</a><Intro/><Header/><main id="main">{page}</main><footer><div className="shell footer-inner"><Logo/><span>Learn. Engineer. Build.</span><div><a href="/playground/">Playground</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><AccountLink/></div></div></footer><MotionSystem/></>
 }
 createRoot(document.getElementById('root')!).render(<AuthGate><App/></AuthGate>)
