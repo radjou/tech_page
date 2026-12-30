@@ -1,0 +1,59 @@
+import {QueryRewritingPicture} from '../pictures/QueryRewriting'
+
+**Query rewriting means turning what a person typed into a better question for the search.** A good librarian does this. You say, "that book about the boy wizard", and they look up the real title.
+
+<QueryRewritingPicture/>
+
+## The idea
+
+People don't type for search engines. They write short, vague messages, and they refer to things they said earlier. The search sees only the words it is given, so a weak question brings back weak chunks.
+
+The fix is one extra step. Before searching, a language model rewrites the question. The search uses the new version, and the final answer still replies to the original one.
+
+## Four ways to do it
+
+* **Complete it.** Add what's missing from the chat. "What about at night?" becomes "Can I claim a taxi at night?"
+* **Ask it several ways (multi-query).** Write three or four versions, search with each, and combine the results.
+* **Split it (decomposition).** "Compare the hotel limits for Pune and Delhi" becomes two searches, one for each city.
+* **Imagine the answer (HyDE).** The model writes a made-up answer, and you search for chunks that look like it. The invented facts are thrown away, and only the real chunks are used.
+
+## Worked example
+
+A chat so far:
+
+> **Employee:** Can I claim a taxi?<br/>
+> **Assistant:** Yes, for client visits.<br/>
+> **Employee:** What about at night?
+
+The words "What about at night?" contain no taxi and no claim.
+
+<div className="table-wrap"><table><thead><tr><th>The search receives</th><th>It could return</th></tr></thead><tbody><tr><td>What about at night?</td><td>Night shifts</td></tr><tr><td>Can I claim a taxi at night?</td><td>Taxi rule: allowed from 10 pm to 6 am</td></tr></tbody></table></div>
+
+The instruction to the model can be short:
+
+> Rewrite the last message as one complete question, using the chat. Do not answer it. Keep names, codes and dates exactly as written.
+
+## In a client project
+
+* **Start with completing.** Any assistant that takes follow-up questions needs it. Add the others only if tests show a gain.
+* **Log both versions.** When an answer is wrong, you need to see whether the rewrite changed the meaning.
+* **Count the cost.** Each rewrite adds a model call and a wait before the search starts.
+
+## Common mistake
+
+Teams let the model rewrite freely, and it drifts. "Error E-204" turns into "payment problems", and the exact code is lost. One published test of multi-query search found the same risk: some answers went off topic when the new questions strayed from the original. Search with the original question as well, and combine the results.
+
+## Check yourself
+
+<details>
+<summary>HyDE searches with an answer that may be wrong. Why can that still work?</summary>
+
+The made-up answer is used only to find similar text. It sounds like the real document, so it can land closer to it than a short question does. The final answer comes from the real chunks.
+
+</details>
+
+## Sources
+
+* [Ma and others: Query Rewriting for Retrieval-Augmented Large Language Models](https://arxiv.org/abs/2305.14283)
+* [Gao and others: the paper that introduced HyDE](https://arxiv.org/abs/2212.10496)
+* [Rackauckas: RAG-Fusion](https://arxiv.org/abs/2402.03367), on searching with several questions, and on answers that went off topic

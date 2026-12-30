@@ -1,0 +1,50 @@
+import {RerankingPicture} from '../pictures/Reranking'
+
+**Reranking means checking the search results a second time, more carefully, and putting the best ones first.** Think of hiring. You skim 100 CVs quickly to get a shortlist, then read the shortlist properly.
+
+<RerankingPicture/>
+
+## The idea
+
+The first search has to be fast, because it looks through every chunk. So it takes a shortcut. It turns each chunk into numbers ahead of time, and turns your question into numbers when you ask. It never reads the two side by side. A model that works this way is called a **bi-encoder**.
+
+A reranker does read them side by side. It takes the question and one chunk together, and gives that pair a score. This kind of model is a **cross-encoder**. It's usually more accurate, but it's too slow to run on every chunk you have.
+
+So you use both:
+
+1. **Retrieve many.** The quick search returns perhaps 100 chunks.
+2. **Rerank.** The reranker scores each of the 100 against the question.
+3. **Keep few.** Only the best 5 to 20 go to the language model.
+
+## Worked example
+
+Someone asks, "Can I take a taxi at night?" The scores below are made up to show the method.
+
+<div className="table-wrap"><table><thead><tr><th>Chunk</th><th>Quick search</th><th>Reranker score</th><th>New place</th></tr></thead><tbody><tr><td>Airport taxis</td><td>1</td><td>0.41</td><td>2</td></tr><tr><td>Night shifts</td><td>2</td><td>0.08</td><td>4</td></tr><tr><td>Taxi receipts</td><td>3</td><td>0.22</td><td>3</td></tr><tr><td>Taxi rule: allowed from 10 pm to 6 am</td><td>4</td><td>0.96</td><td>1</td></tr><tr><td>Car hire</td><td>5</td><td>0.03</td><td>5</td></tr></tbody></table></div>
+
+If you send only the top two chunks to the model, the quick search alone would leave out the taxi rule. After reranking, it comes first.
+
+## In a client project
+
+* **Check that the first search finds the answer at all.** A reranker can only reorder what it receives. If the right chunk isn't in the 100, fix the search first.
+* **Test how many to rerank.** More candidates can improve the answer, but they add time and cost.
+* **Measure with and without it.** In Anthropic's tests, reranking 150 chunks and keeping 20 cut failed searches from 2.9% to 1.9%. Your documents will give different figures.
+
+## Common mistake
+
+Teams add a reranker because answers are wrong, without looking at why. If the right chunk was already first, reranking changes nothing. The problem is in the prompt or the model.
+
+## Check yourself
+
+<details>
+<summary>Why not skip the quick search and run the reranker on every chunk?</summary>
+
+It has to read the question with every chunk, again for each new question. With 100,000 chunks, that is 100,000 model readings for one answer. The quick search cuts that to a short list first.
+
+</details>
+
+## Sources
+
+* [Sentence Transformers: retrieve and re-rank](https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html), on bi-encoders, cross-encoders and the list of about 100
+* [Nogueira and Cho: Passage Re-ranking with BERT](https://arxiv.org/abs/1901.04085), an early paper on reranking with a language model
+* [Anthropic: contextual retrieval](https://www.anthropic.com/engineering/contextual-retrieval), for the test figures
