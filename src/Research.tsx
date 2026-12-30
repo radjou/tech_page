@@ -5,7 +5,7 @@ import {Contents,Quiz,SidePanel} from './SidePanel'
 type Finding=typeof research[number]
 const formatDate=(date:string)=>new Date(date+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})
 export function LatestResearch(){
- return <div className="path-grid research-cards">{research.slice(0,3).map(f=><a className="path-card" href={'/research/#'+f.slug} key={f.slug}><div className="path-top"><span className="meta">{f.topic}</span><ArrowRight size={18}/></div><h3>{f.title}</h3><p>{f.summary}</p><div className="path-foot">Paper from {formatDate(f.source.date)}</div></a>)}</div>
+ return <div className="path-grid research-cards swipe">{research.slice(0,3).map(f=><a className="path-card" href={'/research/#'+f.slug} key={f.slug}><div className="path-top"><span className="meta">{f.topic}</span><ArrowRight size={18}/></div><h3>{f.title}</h3><p>{f.summary}</p><div className="path-foot">Paper from {formatDate(f.source.date)}</div></a>)}</div>
 }
 function Results({results}:{results:Finding['results']}){
  return <dl className="research-results">{results.map(r=><div key={r.label}><dt>{r.label}</dt><dd><span className="research-bar" aria-hidden="true"><span style={{width:r.value/r.max*100+'%'}}/></span><strong>{r.text}</strong></dd></div>)}</dl>

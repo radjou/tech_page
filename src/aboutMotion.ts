@@ -2,6 +2,8 @@ const clamp=(x:number)=>Math.max(0,Math.min(1,x))
 /** Scroll effects for the About section. Without them, or with reduced motion, everything is simply visible. */
 export function animateAbout(root:HTMLElement){
  const all=(s:string,from:Element=root)=>[...from.querySelectorAll<HTMLElement>(s)],one=(s:string)=>root.querySelector<HTMLElement>(s)!
+ // On phones the picture sits above the cards, so a card reaches its place lower on the screen.
+ const switchAt=matchMedia('(max-width:760px)').matches?.66:.55
  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches
  const cards=all('.ab-stack article'),poses=all('.ab-stage img'),words=all('.ab-big span'),specks=all('.ab-specks b'),lines=all('.ab-line')
  const hero=one('.ab-hero'),me=one('.ab-me'),l1=one('.ab-l1'),l2=one('.ab-l2'),disc=one('.ab-disc'),hint=one('.ab-hint'),go=one('.ab-go'),big=one('.ab-big'),run=one('.ab-run'),runText=one('.ab-run div'),band=root.querySelector<HTMLElement>('.ab-band')
@@ -21,7 +23,7 @@ export function animateAbout(root:HTMLElement){
   const H=innerHeight,box=root.getBoundingClientRect()
   if(box.top>H||box.bottom<0)return
   const tops=cards.map(c=>c.getBoundingClientRect().top)
-  let on=0;tops.forEach((t,i)=>{if(t<H*.55)on=i});poses.forEach((p,i)=>p.classList.toggle('on',i===on))
+  let on=0;tops.forEach((t,i)=>{if(t<H*switchAt)on=i});poses.forEach((p,i)=>p.classList.toggle('on',i===on))
   if(calm)return
   const p=clamp(-hero.getBoundingClientRect().top/H)
   l1.style.transform=`translateX(${-p*62}vw)`;l2.style.transform=`translateX(${p*62}vw)`

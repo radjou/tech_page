@@ -24,11 +24,11 @@ export const topmate='https://topmate.io/radjou/'
 export type Session={title:string;about:string;kind:string;price:string;url:string}
 /** Copied from Topmate on 30 December 2026. Topmate always shows the current price. */
 export const sessions:Session[]=[
- {title:'Quick chat',about:'A short call for one question.',kind:'Video call, 30 min',price:'₹299',url:topmate+'2495036'},
- {title:'Resume review',about:'Go through your resume and fit it to the role you want.',kind:'Video call, 30 min',price:'₹999',url:topmate+'1756230'},
- {title:'1:1 mentorship',about:'Personal guidance on your goals.',kind:'Video call, 30 min',price:'₹1,499',url:topmate+'1754442'},
- {title:'Interview prep and tips',about:'Tips and common questions before your interview.',kind:'Video call, 30 min',price:'₹1,499',url:topmate+'1756232'},
- {title:'Mock interview',about:'A practice interview for your industry and role.',kind:'Video call, 60 min',price:'₹1,999',url:topmate+'1756233'},
- {title:'Career guidance',about:'Talk through obstacles, next steps and decisions.',kind:'Video call, 60 min',price:'₹2,999',url:topmate+'1756228'},
- {title:'Priority DM',about:'Send a question and get a written answer.',kind:'Reply in 2 days',price:'₹499',url:topmate}
+ {title:'Quick chat',about:'A short chat about one question.',kind:'1:1 chat, 30 min',price:'₹299',url:topmate+'2495036'},
+ {title:'Resume review',about:'Go through your resume and fit it to the role you want.',kind:'Video consultation, 30 min',price:'₹999',url:topmate+'1756230'},
+ {title:'1:1 mentorship',about:'Personal guidance on your goals.',kind:'Video consultation, 30 min',price:'₹1,499',url:topmate+'1754442'},
+ {title:'Interview prep and tips',about:'Tips and common questions before your interview.',kind:'Video consultation, 30 min',price:'₹1,499',url:topmate+'1756232'},
+ {title:'Mock interview',about:'A practice interview for your industry and role.',kind:'Video consultation, 60 min',price:'₹1,999',url:topmate+'1756233'},
+ {title:'Career guidance',about:'Talk through obstacles, next steps and decisions.',kind:'Video consultation, 60 min',price:'₹2,999',url:topmate+'1756228'},
+ {title:'Priority DM',about:'Send a question and get a written answer.',kind:'Written reply in 2 days',price:'₹499',url:topmate}
 ]
