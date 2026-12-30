@@ -21,8 +21,8 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.intro{display:none}}
 .hero-copy{container-type:inline-size}
 .hero .hero-copy h1{font-size:clamp(40px,13.5cqw,105px)}
-.daily-card{border:1px solid var(--line);border-radius:20px;background:var(--cream);padding:24px;max-width:850px}
-.daily-card h3{font:400 clamp(30px,3vw,46px)/1.1 var(--serif);margin:10px 0}
+.daily-card{border:1px solid var(--line);border-radius:20px;background:var(--cream);padding:24px;max-width:850px;scroll-margin-top:90px}
+.daily-list{display:grid;gap:22px}.daily-card :is(h2,h3){font:400 clamp(30px,3vw,46px)/1.1 var(--serif);margin:10px 0}
 .daily-card p{margin:8px 0}.daily-sources{display:flex;flex-wrap:wrap;gap:4px 20px}.daily-sources a{display:inline-flex;align-items:center;gap:5px;color:var(--green);font-size:14px}
 @media(max-width:800px){.hero .hero-copy h1{font-size:clamp(40px,13.5cqw,83px)}}
 .knowledge{padding:8px 0 28px;border-bottom:1px solid var(--line)}
