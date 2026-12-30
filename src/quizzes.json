@@ -1,0 +1,420 @@
+{
+ "what-happens-when-you-call-an-llm": [
+  {
+   "question": "A chatbot remembers your name from ten messages ago. How?",
+   "options": [
+    "The model stored it in its memory",
+    "The app sent the earlier messages again",
+    "The model was retrained on your chat"
+   ],
+   "answer": 1,
+   "why": "The model sees only what is sent with each request."
+  },
+  {
+   "question": "What do you usually pay for when you call a model?",
+   "options": [
+    "Tokens",
+    "Words",
+    "Minutes"
+   ],
+   "answer": 0,
+   "why": "Text is split into tokens, and price is usually set per token."
+  },
+  {
+   "question": "You set temperature to 0. What do you get?",
+   "options": [
+    "Answers that are always true",
+    "The same answer, guaranteed",
+    "A model that mostly sticks to its first choice"
+   ],
+   "answer": 2,
+   "why": "It favours the likeliest token, even when that choice is wrong."
+  }
+ ],
+ "transformer": [
+  {
+   "question": "What does attention let each token do?",
+   "options": [
+    "Look up facts in a table",
+    "Take in more from the useful tokens",
+    "Skip the slow layers"
+   ],
+   "answer": 1,
+   "why": "Each token scores the others, then takes in more from the useful ones."
+  },
+  {
+   "question": "Why does a transformer need position information?",
+   "options": [
+    "To tell “dog bites man” from “man bites dog”",
+    "To count the tokens for billing",
+    "To choose the language"
+   ],
+   "answer": 0,
+   "why": "Both sentences use the same words. Only the order differs."
+  },
+  {
+   "question": "What does softmax do to the scores?",
+   "options": [
+    "Sorts them from high to low",
+    "Removes the small ones",
+    "Turns them into shares that add up to 100%"
+   ],
+   "answer": 2,
+   "why": "In the lesson, a score of 3 became a 79% share of attention."
+  }
+ ],
+ "embeddings": [
+  {
+   "question": "“Money back” and “refund policy” share no words. Why does the search match them?",
+   "options": [
+    "Their vectors are close together",
+    "A synonym list links them",
+    "They have the same length"
+   ],
+   "answer": 0,
+   "why": "Texts with related meanings get vectors that sit close together."
+  },
+  {
+   "question": "What does a cosine similarity of 1 mean?",
+   "options": [
+    "The texts are both true",
+    "The vectors have one number each",
+    "The vectors point in the same direction"
+   ],
+   "answer": 2,
+   "why": "It compares direction. It says nothing about which text is correct."
+  },
+  {
+   "question": "You switch to a different embedding model. What must you do?",
+   "options": [
+    "Nothing, vectors are universal",
+    "Embed every document again",
+    "Only embed new documents"
+   ],
+   "answer": 1,
+   "why": "Vectors from different models usually can't be compared."
+  }
+ ],
+ "chunking": [
+  {
+   "question": "What is the risk of cutting every 10 words?",
+   "options": [
+    "The rule and its exception get separated",
+    "The search stops working",
+    "The text gets translated"
+   ],
+   "answer": 0,
+   "why": "A model that sees only half of the rule can give a wrong answer."
+  },
+  {
+   "question": "What does overlap do?",
+   "options": [
+    "Removes repeated text",
+    "Repeats a little text between neighbouring chunks",
+    "Joins two documents"
+   ],
+   "answer": 1,
+   "why": "A sentence near a cut then appears in both chunks."
+  },
+  {
+   "question": "How do “parent and child” chunks work?",
+   "options": [
+    "Search large, answer from small",
+    "Search old, answer from new",
+    "Search small, answer from the larger section"
+   ],
+   "answer": 2,
+   "why": "Small chunks are easier to find. The larger section makes sense alone."
+  }
+ ],
+ "vector-search": [
+  {
+   "question": "What does recall measure in vector search?",
+   "options": [
+    "How fast the search is",
+    "The share of true matches it finds",
+    "How much memory it uses"
+   ],
+   "answer": 1,
+   "why": "Approximate search is fast, but it may miss some true matches."
+  },
+  {
+   "question": "When is exact search a good choice?",
+   "options": [
+    "When the collection is small",
+    "When there are millions of vectors",
+    "Never"
+   ],
+   "answer": 0,
+   "why": "It has nothing to tune and misses nothing."
+  },
+  {
+   "question": "How does HNSW skip most of the work?",
+   "options": [
+    "It deletes old vectors",
+    "It shortens each vector",
+    "It follows links between near neighbours"
+   ],
+   "answer": 2,
+   "why": "It starts with a few long links, then moves down to short ones."
+  }
+ ],
+ "why-rag-exists": [
+  {
+   "question": "The refund policy changes. What do you update in a RAG system?",
+   "options": [
+    "The model's training",
+    "The document and its search index",
+    "The temperature"
+   ],
+   "answer": 1,
+   "why": "The model reads the new passage at answer time, so it needs no retraining."
+  },
+  {
+   "question": "“How many units are in stock right now?” What should the bot use?",
+   "options": [
+    "The inventory system",
+    "RAG over old reports",
+    "The model's own knowledge"
+   ],
+   "answer": 0,
+   "why": "A live number belongs to the system that holds it."
+  },
+  {
+   "question": "What can RAG not promise?",
+   "options": [
+    "Answers that point to a source",
+    "Use of private documents",
+    "That every answer is right"
+   ],
+   "answer": 2,
+   "why": "The search can miss a passage, or the model can misread it."
+  }
+ ],
+ "rag-pipeline": [
+  {
+   "question": "Which step happens every time someone asks?",
+   "options": [
+    "Chunk",
+    "Load",
+    "Retrieve"
+   ],
+   "answer": 2,
+   "why": "Loading and chunking happen earlier, then again when a document changes."
+  },
+  {
+   "question": "The answer is wrong. What do you check first?",
+   "options": [
+    "Whether the right chunk was retrieved",
+    "Whether a bigger model helps",
+    "Whether the font is readable"
+   ],
+   "answer": 0,
+   "why": "If the passage never reached the prompt, a better model can't use it."
+  },
+  {
+   "question": "All the documents fit easily in the context window. What then?",
+   "options": [
+    "Use smaller chunks",
+    "You may not need a pipeline",
+    "Buy a vector database"
+   ],
+   "answer": 1,
+   "why": "Check the size first. A small collection can go straight in the prompt."
+  }
+ ],
+ "hybrid-search": [
+  {
+   "question": "Which search is better at finding “E-204”?",
+   "options": [
+    "Meaning search",
+    "Keyword search",
+    "Both are equal"
+   ],
+   "answer": 1,
+   "why": "To an embedding, “E-204” and “E-205” can look almost the same."
+  },
+  {
+   "question": "What does RRF use to combine two lists?",
+   "options": [
+    "The scores",
+    "The length of each page",
+    "The positions"
+   ],
+   "answer": 2,
+   "why": "The two searches score on different scales, so RRF uses only the ranks."
+  },
+  {
+   "question": "Which word counts for more in BM25?",
+   "options": [
+    "A rare word",
+    "A common word",
+    "The first word"
+   ],
+   "answer": 0,
+   "why": "A match on “E-204” says more than a match on “error”."
+  }
+ ],
+ "reranking": [
+  {
+   "question": "Why does a reranker judge better than the first search?",
+   "options": [
+    "It uses more documents",
+    "It reads the question and chunk together",
+    "It remembers old questions"
+   ],
+   "answer": 1,
+   "why": "The first search never reads the two side by side."
+  },
+  {
+   "question": "The right chunk isn't in the first 100 results. Can a reranker help?",
+   "options": [
+    "Yes, it searches again",
+    "Yes, if you run it twice",
+    "No, it only reorders what it receives"
+   ],
+   "answer": 2,
+   "why": "Fix the first search before you add a reranker."
+  },
+  {
+   "question": "Why not rerank every chunk you have?",
+   "options": [
+    "It would be far too slow",
+    "The scores would be negative",
+    "The chunks would change"
+   ],
+   "answer": 0,
+   "why": "With 100,000 chunks, that is 100,000 model readings for one question."
+  }
+ ],
+ "query-rewriting": [
+  {
+   "question": "“What about at night?” is a weak search. What fixes it?",
+   "options": [
+    "Adding the missing words from the chat",
+    "Searching for “night” twice",
+    "Raising the temperature"
+   ],
+   "answer": 0,
+   "why": "It becomes “Can I claim a taxi at night?”, which the search can match."
+  },
+  {
+   "question": "In HyDE, what happens to the made-up answer?",
+   "options": [
+    "It is shown to the user",
+    "It is saved as a document",
+    "It is used only to find similar chunks"
+   ],
+   "answer": 2,
+   "why": "The final answer comes from the real chunks."
+  },
+  {
+   "question": "What can go wrong when a model rewrites freely?",
+   "options": [
+    "The chat gets deleted",
+    "An exact code such as “E-204” is lost",
+    "The index gets rebuilt"
+   ],
+   "answer": 1,
+   "why": "Search with the original question as well, and combine the results."
+  }
+ ],
+ "measuring-retrieval": [
+  {
+   "question": "The first right chunk is in second place. What is its MRR score?",
+   "options": [
+    "2",
+    "1/2",
+    "0"
+   ],
+   "answer": 1,
+   "why": "First place scores 1, second scores 1/2 and third scores 1/3."
+  },
+  {
+   "question": "3 of 4 questions have a right chunk in the top 5. What is the hit rate at 5?",
+   "options": [
+    "75%",
+    "60%",
+    "46%"
+   ],
+   "answer": 0,
+   "why": "Three out of four questions were hits."
+  },
+  {
+   "question": "Why measure the search apart from the answer?",
+   "options": [
+    "It makes the model faster",
+    "It removes the need for test questions",
+    "It shows which part to fix"
+   ],
+   "answer": 2,
+   "why": "One final score can't say whether the search or the model failed."
+  }
+ ],
+ "rag-from-first-principles": [
+  {
+   "question": "When does RAG give the model its evidence?",
+   "options": [
+    "During training",
+    "When the question is asked",
+    "After the answer"
+   ],
+   "answer": 1,
+   "why": "It searches the collection and supplies passages at answer time."
+  },
+  {
+   "question": "No passage contains the answer. What should the system do?",
+   "options": [
+    "Say the evidence is insufficient",
+    "Guess politely",
+    "Repeat the question"
+   ],
+   "answer": 0,
+   "why": "Allow the system to say when it doesn't have enough evidence."
+  }
+ ],
+ "attention-scaling": [
+  {
+   "question": "The dot product has d_k parts, each with variance one. What is its variance?",
+   "options": [
+    "One",
+    "Zero",
+    "d_k"
+   ],
+   "answer": 2,
+   "why": "The variances of independent parts add up, so it grows with the size."
+  },
+  {
+   "question": "What happens when the scores going into softmax are very large?",
+   "options": [
+    "Almost all the weight goes to the biggest",
+    "Every word gets equal weight",
+    "Softmax returns zero"
+   ],
+   "answer": 0,
+   "why": "The gradients then become small, which slows learning."
+  }
+ ],
+ "ai-engineering-foundations": [
+  {
+   "question": "Which data should give the final performance estimate?",
+   "options": [
+    "The training set",
+    "A held-out test set",
+    "The validation set"
+   ],
+   "answer": 1,
+   "why": "The model never saw it, and no settings were chosen with it."
+  },
+  {
+   "question": "The errors are 1 and 3. What is the mean squared error?",
+   "options": [
+    "5",
+    "2",
+    "4"
+   ],
+   "answer": 0,
+   "why": "Square them to get 1 and 9, then take the average: 10 ÷ 2 = 5."
+  }
+ ]
+}

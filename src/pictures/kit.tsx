@@ -1,12 +1,16 @@
-import type {ReactNode} from 'react'
+import {createContext,useContext,type ReactNode} from 'react'
 import '@fontsource/lexend/latin-500.css'
 import '@fontsource/lexend/latin-700.css'
 import './pictures.css'
 // Shared drawing parts. Every picture is 800 units wide, so text of 25 units or more stays readable on a phone.
 export const ink='#14161f'
 export const colour={paper:'#ffffff',yellow:'#ffe14d',pink:'#ff9fc4',mint:'#7ff0b2',sky:'#bfe0ff',violet:'#c9b2ff',orange:'#ffab6b',red:'#e8274b'}
+/** A lesson uses this to place its picture beside the text, together with its video. */
+export const PictureFrame=createContext<((picture:ReactNode)=>ReactNode)|null>(null)
 export function Picture({title,description,background,height,children}:{title:string;description:string;background:string;height:number;children:ReactNode}){
- return <figure className="picture"><svg viewBox={'0 0 800 '+height} role="img" aria-label={title+'. '+description}><rect x="2" y="2" width="796" height={height-4} rx="40" fill={background} stroke={ink} strokeWidth="3"/>{children}</svg></figure>
+ const frame=useContext(PictureFrame)
+ const picture=<figure className="picture"><svg viewBox={'0 0 800 '+height} role="img" aria-label={title+'. '+description}><rect x="2" y="2" width="796" height={height-4} rx="40" fill={background} stroke={ink} strokeWidth="3"/>{children}</svg></figure>
+ return <>{frame?frame(picture):picture}</>
 }
 export function Text({x,y,size=27,bold,anchor='middle',fill=ink,children}:{x:number;y:number;size?:number;bold?:boolean;anchor?:'start'|'middle'|'end';fill?:string;children:ReactNode}){
  return <text x={x} y={y} fontSize={size} fontWeight={bold?700:500} textAnchor={anchor} fill={fill}>{children}</text>

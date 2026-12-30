@@ -36,5 +36,17 @@ for(const l of lessons) if(l.video){
  }
 }
 for(const f of media) if(!wanted.has(f)) errors.push('public/lessons/'+f+' does not belong to a published lesson. Keep unpublished videos out of this public repository.')
+// The question panel beside the text on wide screens. A lesson without questions simply has no quiz.
+const quizzes=JSON.parse(await readFile('src/quizzes.json','utf8'))
+const articles=await readFile('src/data.ts','utf8')
+for(const [slug,questions] of Object.entries(quizzes)){
+ if(!slugs.has(slug)&&!articles.includes("slug:'"+slug+"'")) errors.push('src/quizzes.json: '+slug+' is not a published lesson or article')
+ for(const [i,q] of questions.entries()){
+  const name='src/quizzes.json: '+slug+' question '+(i+1)
+  if([q.question,q.why].some(t=>typeof t!=='string'||!t.trim())) errors.push(name+' needs a question and a why')
+  if(!Array.isArray(q.options)||q.options.length!==3||new Set(q.options).size!==3) errors.push(name+' needs three different options')
+  if(![0,1,2].includes(q.answer)) errors.push(name+': answer must be 0, 1 or 2')
+ }
+}
 if(errors.length){console.error('The lessons are not ready to publish:\n- '+errors.join('\n- '));process.exit(1)}
 console.log(lessons.length+' published lessons are valid.')

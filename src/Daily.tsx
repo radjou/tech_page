@@ -1,6 +1,7 @@
 import {useEffect} from 'react'
 import {ArrowRight,ArrowUpRight} from 'lucide-react'
 import {Concept,hasPicture} from './pictures/Concept'
+import {Contents,Quiz,SidePanel} from './SidePanel'
 type Note={date:string;topic:string;title:string;summary:string;body:string;sources:{title:string;url:string}[]}
 const notes=Object.values(import.meta.glob<Note>('./daily-notes/*.json',{eager:true,import:'default'})).sort((a,b)=>b.date.localeCompare(a.date))
 const day=24*60*60*1000
@@ -12,5 +13,5 @@ function NoteCard({note,heading:Heading,picture}:{note:Note;heading:'h2'|'h3';pi
 export function Daily(){return <NoteCard note={notes[0]} heading="h3"/>}
 export function DailyNotes(){
  useEffect(()=>{document.getElementById(location.hash.slice(1))?.scrollIntoView()},[])
- return <section className="section shell inner"><div className="section-head"><div><div className="eyebrow"><span className="status-dot"/>DAILY FIELDNOTES</div><h1 className="page-title">The last 30 days.</h1><p>One idea a day, explained simply, with its source.</p></div></div><div className="daily-list">{recent.map((n,i)=><NoteCard key={n.date} note={n} heading="h2" picture={i?'closed':'open'}/>)}</div></section>
+ return <section className="section shell inner"><div className="section-head"><div><div className="eyebrow"><span className="status-dot"/>DAILY FIELDNOTES</div><h1 className="page-title">The last 30 days.</h1><p>One idea a day, explained simply, with its source.</p></div></div><div className="wide-layout"><div className="daily-list">{recent.map((n,i)=><NoteCard key={n.date} note={n} heading="h2" picture={i?'closed':'open'}/>)}</div><SidePanel className="one-column"><Contents target=".daily-card h2" label="DAILY NOTES"/><Quiz/></SidePanel></div></section>
 }
