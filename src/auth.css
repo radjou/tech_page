@@ -12,13 +12,9 @@
 .consent-label input{accent-color:var(--green);width:18px;height:18px;flex-shrink:0;margin-top:3px}
 .auth-small,.auth-warning{font-size:13px}.auth-small a{color:var(--green);text-decoration:underline}.auth-warning{color:#8a4529}
 @media(max-width:520px){.header-actions{gap:8px}.header-actions .header-cta{display:none}.menu-toggle{margin-left:0}}
-.contact-form{margin-top:32px;max-width:640px}
-.contact-form label{display:grid;gap:6px;margin:14px 0;font-size:14px;font-weight:600}
-.contact-form input,.contact-form select,.contact-form textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;color:inherit;font:inherit;font-weight:400}
-.contact-form .contact-decoy{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .insight-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:14px;margin:24px 0 10px}
 .insight-tiles dt{font-size:14px;color:var(--muted)}.insight-tiles dd{margin:6px 0 0;font-size:34px;font-weight:600}
 .insight-pages{padding:0;list-style:none}.insight-pages li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 .insight-message{margin:14px 0}.insight-message p{white-space:pre-wrap;overflow-wrap:anywhere}
-.side-panel.about-panel,.side-panel.contact-form,.insight-tiles .side-panel,.side-panel.insight-message{position:static}
+.insight-tiles .side-panel,.side-panel.insight-message{position:static}
 .insight-block{margin-top:40px}.insight-block h2{font-size:32px;margin-bottom:12px}.insight-block .chart{width:100%;max-width:none}

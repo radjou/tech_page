@@ -16,12 +16,12 @@ import {CourseLesson} from './CourseLesson'
 import {FdePath,FdeLesson} from './FdeSeries'
 import fdeLessons from './fde-lessons.json'
 import {LatestResearch,Research} from './Research'
+import {About,Connect} from './About'
 import {ConceptDiagram} from './ConceptDiagram'
 import {VideoShelf} from './VideoShelf'
 import {History} from './History'
 import {projectDetails} from './projectDetails'
 import {AuthGate,AccountLink,AccountPanel,Privacy} from './AuthGate'
-import {ContactForm} from './ContactForm'
 import {Mascot,MascotHero} from './Mascot'
 import 'katex/dist/katex.min.css'
 import './style.css'
@@ -95,7 +95,7 @@ function Home(){return <><Hero/><section className="section shell home-lessons">
  <section className="section tinted"><div className="shell" data-reveal><SectionHead kicker="LEARNING PATHS" title="Build your AI foundations." description="Follow a structured path, one concept at a time." link="/learn/" label="Explore all paths"/><div className="path-grid">{[paths[1],paths[6],paths[7]].map((p,i)=><PathCard key={p.slug} item={p} index={i}/>)}</div></div></section>
  <section className="section shell" data-reveal><SectionHead kicker="RECENT RESEARCH" title="New findings, in plain words." description="What researchers tested, what they found and why it matters to you." link="/research/" label="Read the findings"/><LatestResearch/></section>
  <section className="section shell" data-reveal><SectionHead kicker="DAILY FIELDNOTE" title="One idea, made clearer." description="A concise, cited technical note." link="/daily/" label="The last 30 days"/><Daily/></section>
- <section className="section shell" data-reveal><SectionHead kicker="INTERACTIVE LAB" title="See the idea in action." description="Explore guided, preset demonstrations of core AI concepts."/><Playground/></section><section className="section shell"><VideoShelf/></section></>}
+ <section className="section shell" data-reveal><SectionHead kicker="INTERACTIVE LAB" title="See the idea in action." description="Explore guided, preset demonstrations of core AI concepts."/><Playground/></section><section className="section shell"><VideoShelf/></section><div className="ab ab-home"><Connect/></div></>}
 function Library(){
  const [q,setQ]=useState(''),[topic,setTopic]=useState('All')
  return <section className="section shell inner"><SectionHead kicker="FIELDNOTES LIBRARY" title="The reading room." description="Short technical notes, organized for discovery."/><div className="filters"><label className="search"><Search size={18}/><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search fieldnotes" aria-label="Search fieldnotes"/></label>{['All',...new Set(articles.map(a=>a.topic))].map(t=><button className={'chip '+(topic===t?'chosen':'')} onClick={()=>setTopic(t)} key={t}>{t}</button>)}</div><div className="article-grid">{articles.filter(a=>(topic==='All'||a.topic===topic)&&(a.title+' '+a.description+' '+a.topic).toLowerCase().includes(q.toLowerCase())).map(a=><ArticleCard key={a.slug} article={a} picture/>)}</div>{!articles.some(a=>(topic==='All'||a.topic===topic)&&(a.title+' '+a.description+' '+a.topic).toLowerCase().includes(q.toLowerCase()))&&<div className="mascot-aside"><Mascot emotion="puzzled" className="section-mascot"/><p>No matching fieldnotes. Try another search.</p></div>}</section>
@@ -133,7 +133,6 @@ function Projects(){
  if(slug&&!p)return <NotFound/>
  return <section className="section shell inner"><SectionHead kicker="PROJECT LAB" title={p?p.title:'From concepts to systems.'} description={p?p.description:'Proposed project briefs for hands-on exploration. Implementation links will be added when available.'}/>{p?<><div className="mascot-aside"><Mascot emotion="scientist" className="section-mascot"/><p>Explore the proposed architecture and implementation steps.</p></div><div className="meta">PROPOSED ARCHITECTURE</div><Concept id={p.slug}/><p>{p.steps.join(' · ')}</p><h3>Implementation walkthrough</h3><p className="meta">{projectDetails[p.slug].stack}</p><ol>{projectDetails[p.slug].walkthrough.map(s=><li key={s}>{s}</li>)}</ol><div className="side-panel"><div className="meta">LEARNING OUTCOME</div><p>{projectDetails[p.slug].outcome}</p></div><a className="back" href="/projects/"><ArrowLeft size={16}/> All projects</a></>:<div className="path-grid">{projects.map((x,i)=><a className="path-card" href={'/projects/'+x.slug+'/'} key={x.slug}><div className="path-top"><span className="path-number">0{i+1}</span><ArrowRight size={18}/></div><div className="meta">PROPOSED PROJECT</div><h3>{x.title}</h3><p>{x.description}</p></a>)}</div>}</section>
 }
-function About(){return <section className="section shell inner"><SectionHead kicker="ABOUT THE PLATFORM" title="Radjou S · AI Fieldnotes" description="Learn. Engineer. Build."/><div className="side-panel about-panel"><h3>Complex technology. Simple explanations.</h3><p>AI Fieldnotes is a learning platform for AI, machine learning and engineering. More personal details, Topmate and video links will be added as they become available.</p><a className="text-link" href="https://www.linkedin.com/in/radjou-s/" target="_blank" rel="noreferrer">LinkedIn <ArrowRight size={16}/></a></div><a className="button primary" href="/learn/">Explore learning paths <ArrowRight size={16}/></a><ContactForm/></section>}
 function NotFound(){return <section className="section shell inner"><h1 className="page-title">Page not found.</h1><a className="button primary" href="/">Return home</a></section>}
 function App(){
  let page:React.ReactNode
