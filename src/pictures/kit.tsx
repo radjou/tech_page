@@ -53,3 +53,13 @@ export function Lens({x,y,s=1}:{x:number;y:number;s?:number}){
 export function Person({x,y,s=1}:{x:number;y:number;s?:number}){
  return <g transform={`translate(${x} ${y}) scale(${s})`} stroke={ink} strokeWidth="3" strokeLinejoin="round" strokeLinecap="round"><path d="M-46 70C-46 38 -28 26 0 26S46 38 46 70Z" fill="#2fb873"/><path d="M-13 14V30Q0 42 13 30V14Z" fill="#c98256"/><path d="M-26 -14C-26 8 -14 22 0 22S26 8 26 -14C26 -34 -26 -34 -26 -14Z" fill="#dd9a6c"/><path d="M-29 -8C-36 -42 -12 -50 4 -47C26 -48 35 -28 29 -8C26 -20 18 -25 6 -24C-8 -20 -22 -24 -29 -8Z" fill="#2a2130"/><g fill="none"><circle cx="-11" cy="-5" r="8" fill="#fff"/><circle cx="11" cy="-5" r="8" fill="#fff"/><path d="M-3 -5H3M-7 10Q0 16 7 10"/></g><circle cx="-10" cy="-5" r="1.5" fill={ink}/><circle cx="12" cy="-5" r="1.5" fill={ink}/></g>
 }
+export function Scissors({x,y,s=1,turn=0}:{x:number;y:number;s?:number;turn?:number}){
+ return <g transform={`translate(${x} ${y}) rotate(${turn}) scale(${s})`} stroke={ink} strokeWidth="3" strokeLinejoin="round">{[1,-1].map(m=><g key={m} transform={`scale(1 ${m})`}><path d="M-6 -3L58 16Q66 20 58 22L-10 6Z" fill="#e9eef7"/><path d="M-6 6L-22 -8" strokeWidth="9" strokeLinecap="round"/><circle cx="-32" cy="-17" r="14" fill="none" strokeWidth="14"/><circle cx="-32" cy="-17" r="14" fill="none" stroke={colour.red} strokeWidth="8"/></g>)}<circle r="4.5" fill={ink}/></g>
+}
+export function Mark({x,y,ok}:{x:number;y:number;ok:boolean}){
+ return <g fill="none" strokeLinecap="round" strokeLinejoin="round"><circle cx={x} cy={y} r="30" fill={ok?'#12864f':colour.red} stroke={ink} strokeWidth="3"/><path d={ok?`M${x-13} ${y+1}l9 10l17 -20`:`M${x-10} ${y-10}l20 20m0 -20l-20 20`} stroke="#fff" strokeWidth="7"/></g>
+}
+/** A black label that sits on the edge of a panel. */
+export function Tab({x,y,w,children}:{x:number;y:number;w:number;children:ReactNode}){
+ return <g><rect x={x-w/2} y={y} width={w} height="48" rx="24" fill={ink}/><Text x={x} y={y+33} size={27} bold fill="#fff">{children}</Text></g>
+}

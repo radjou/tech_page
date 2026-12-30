@@ -22,6 +22,8 @@ for(const slug of slugs) if(files.has(slug)){
  const [,sources='']=(await readFile('src/fde/'+slug+'.mdx','utf8')).split('\n## Sources\n')
  if(!sources.includes('](https://')) errors.push(slug+' needs a Sources section with at least one https:// link')
 }
+const covers=await readFile('src/pictures/Cover.tsx','utf8')
+for(const slug of slugs) if(!covers.includes("'"+slug+"':[")) errors.push(slug+' needs a card picture in src/pictures/Cover.tsx')
 const media=new Set(await readdir('public/lessons').catch(()=>[])),wanted=new Set()
 for(const l of lessons) if(l.video){
  if(!Number.isInteger(l.video.seconds)||l.video.seconds<1) errors.push(l.slug+': video seconds must be a whole number')

@@ -5,10 +5,16 @@ import {TextToVector} from './Embeddings'
 import {Layers} from './VectorSearch'
 import {Chances} from './LlmCall'
 import {PolicyPage} from './WhyRag'
+import {Attention} from './Transformer'
+import {CutPage} from './Chunking'
+import {TwoLists} from './HybridSearch'
 // Card pictures. Each is 800 by 400 and reuses the lesson's own drawing where there is one.
 const slab=(y:number,fill:string,side:string,label:string)=><g key={label} stroke={ink} strokeWidth="3" strokeLinejoin="round"><path d={`M70 ${y+44}v26l190 44l190 -44v-26l-190 44z`} fill={side}/><path d={`M70 ${y+44}L260 ${y}L450 ${y+44}L260 ${y+88}Z`} fill={fill}/><path d={`M450 ${y+57}h54`} fill="none"/><rect x="504" y={y+28} width="236" height="58" rx="12" fill={fill}/><g stroke="none"><Text x={622} y={y+68} size={31} bold>{label}</Text></g></g>
 const bars=(x:number,title:string,values:number[])=><g><Box x={x} y={40} w={320} h={320} fill={colour.paper}/><Text x={x+160} y={88} size={31} bold>{title}</Text>{values.map((v,i)=><g key={i}><rect x={x+40+i*84} y={312-v*1.7} width="72" height={Math.max(v*1.7,3)} fill={i===2?colour.yellow:colour.sky} stroke={ink} strokeWidth="3"/><Text x={x+76+i*84} y={300-v*1.7} size={25} bold>{v}%</Text></g>)}<path d={`M${x+28} 312h264`} stroke={ink} strokeWidth="4"/></g>
 const covers:Record<string,[string,ReactNode]>={
+ 'transformer':['#5cc8ff',<Attention y={22}/>],
+ 'chunking':['#93a4ff',<CutPage/>],
+ 'hybrid-search':['#ffc83d',<TwoLists/>],
  'rag-pipeline':['#93a4ff',<g transform="translate(0 -148)"><Prepare/></g>],
  'embeddings':['#ffc83d',<g transform="translate(0 -70)"><TextToVector/></g>],
  'vector-search':['#ffc83d',<g transform="translate(24 -88) scale(.94)"><Layers top={[-300,136,338]}/></g>],
