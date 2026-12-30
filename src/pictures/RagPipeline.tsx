@@ -1,10 +1,7 @@
 import {Arrow,Box,Brain,Cells,colour,Cylinder,Lens,Lines,Page,Person,Picture,Step,Text} from './kit'
-export function RagPipelinePicture(){
- return <Picture title="How RAG works" background="#93a4ff" height={1090} description="Prepared once: documents are cut into chunks, chunks become vectors, and vectors go into a vector store. For every question: the search takes the closest chunk from the store, and the language model reads that chunk with the question and writes the answer. The example follows one chunk, the taxi rule on page 18 of a travel policy.">
-  <Text x={400} y={88} size={62} bold>How RAG Works</Text>
-
-  <rect x="28" y="142" width="744" height="352" rx="24" fill="#7488f5" stroke="#14161f" strokeWidth="2" strokeDasharray="9 8"/>
-  <Box x={56} y={120} w={232} h={46} fill="#14161f" r={23}/><Text x={172} y={152} size={26} bold fill="#fff">Prepare once</Text>
+/** Documents become chunks, vectors and a store. The yellow chunk is the one to follow. */
+export function Prepare(){
+ return <g>
   <Page x={88} y={210}/><Page x={76} y={222}/><Page x={64} y={234}><Lines x={78} y={274} widths={[44,62,62]}/><rect x="74" y="313" width="72" height="17" rx="4" fill={colour.yellow} stroke="#14161f" strokeWidth="2"/><Lines x={78} y={340} widths={[40]}/></Page>
   <Arrow points={[[192,300],[236,300]]}/>
   {[0,1,2].map(r=>[0,1].map(c=>{const hot=r===1&&c===1;return <g key={r+'-'+c}><Box x={246+c*70} y={222+r*52} w={60} h={42} r={7} fill={hot?colour.yellow:colour.paper}/><Lines x={257+c*70} y={237+r*52} widths={[38,24]} gap={12}/></g>}))}
@@ -13,6 +10,15 @@ export function RagPipelinePicture(){
   <Arrow points={[[584,300],[626,300]]}/>
   <Cylinder x={634} y={214} w={114} h={152} fill={colour.orange} band={colour.yellow}/>
   {([[122,1,'Documents'],[311,2,'Chunks'],[507,3,'Vectors'],[691,4,'Store']] as const).map(([x,n,t])=><g key={t}><Step x={x} y={418} n={n}/><Text x={x} y={468} size={27} bold>{t}</Text></g>)}
+ </g>
+}
+export function RagPipelinePicture(){
+ return <Picture title="How RAG works" background="#93a4ff" height={1090} description="Prepared once: documents are cut into chunks, chunks become vectors, and vectors go into a vector store. For every question: the search takes the closest chunk from the store, and the language model reads that chunk with the question and writes the answer. The example follows one chunk, the taxi rule on page 18 of a travel policy.">
+  <Text x={400} y={88} size={62} bold>How RAG Works</Text>
+
+  <rect x="28" y="142" width="744" height="352" rx="24" fill="#7488f5" stroke="#14161f" strokeWidth="2" strokeDasharray="9 8"/>
+  <Box x={56} y={120} w={232} h={46} fill="#14161f" r={23}/><Text x={172} y={152} size={26} bold fill="#fff">Prepare once</Text>
+  <Prepare/>
 
   <rect x="28" y="566" width="744" height="494" rx="24" fill="#7488f5" stroke="#14161f" strokeWidth="2" strokeDasharray="9 8"/>
   <Box x={56} y={544} w={268} h={46} fill="#14161f" r={23}/><Text x={190} y={576} size={26} bold fill="#fff">Every question</Text>

@@ -3,10 +3,8 @@ import {Arrow,Box,Cells,colour,ink,Picture,Step,Text} from './kit'
 const O:[number,number]=[400,1026]
 const at=(deg:number,r:number):[number,number]=>[O[0]+r*Math.cos(deg*Math.PI/180),O[1]-r*Math.sin(deg*Math.PI/180)]
 const wedge=(a:number,b:number,r:number)=>`M${O.join(' ')}L${at(a,r).join(' ')}A${r} ${r} 0 0 1 ${at(b,r).join(' ')}Z`
-export function EmbeddingsPicture(){
- return <Picture title="What is an embedding?" background="#ffc83d" height={1090} description="The text “I want my money back” goes into an embedding model, which returns a list of numbers called a vector. Drawn as arrows, the question points almost the same way as the Refund policy page, similarity 0.99. Delivery times and Reset a password point far away, similarity 0.34 each.">
-  <Text x={400} y={88} size={54} bold>What Is an Embedding?</Text>
-
+export function TextToVector(){
+ return <g>
   <path d="M62 150h196a16 16 0 0 1 16 16v96a16 16 0 0 1 -16 16h-140l-24 26v-26h-32a16 16 0 0 1 -16 -16v-96a16 16 0 0 1 16 -16z" fill={colour.pink} stroke={ink} strokeWidth="3" strokeLinejoin="round"/>
   <Text x={160} y={205} size={29} bold>I want my</Text><Text x={160} y={243} size={29} bold>money back</Text>
   <Arrow points={[[278,214],[318,214]]}/>
@@ -15,6 +13,13 @@ export function EmbeddingsPicture(){
   <Arrow points={[[488,214],[528,214]]}/>
   <Cells x={540} y={182} values={['0.9','0.1','0.2']} w={72} h={64} size={29} fill={colour.sky}/>
   {([[160,1,'Text'],[400,2,'Embedding model'],[648,3,'Vector']] as const).map(([x,n,t])=><g key={t}><Step x={x} y={334} n={n}/><Text x={x} y={384} size={27} bold>{t}</Text></g>)}
+ </g>
+}
+export function EmbeddingsPicture(){
+ return <Picture title="What is an embedding?" background="#ffc83d" height={1090} description="The text “I want my money back” goes into an embedding model, which returns a list of numbers called a vector. Drawn as arrows, the question points almost the same way as the Refund policy page, similarity 0.99. Delivery times and Reset a password point far away, similarity 0.34 each.">
+  <Text x={400} y={88} size={54} bold>What Is an Embedding?</Text>
+
+  <TextToVector/>
 
   <rect x="28" y="430" width="744" height="630" rx="24" fill="#fff6d8" stroke={ink} strokeWidth="3"/>
   <clipPath id="embedding-map"><rect x="30" y="432" width="740" height="626" rx="22"/></clipPath>
