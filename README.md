@@ -28,13 +28,13 @@ Progress and reading history are stored in the current browser only. Playground 
 
 ## Daily fieldnote
 
-The home page shows the note in src/daily-note.json. To publish a new note, replace the values in that file and merge the change to main; the deployment builds it into the site. Earlier notes stay in the file's Git history.
+Each note is one file in src/daily-notes, named after its date, such as 2026-12-28.json. The home page shows the newest note, and /daily/ shows the notes from the 30 days up to the newest one. To publish a note, add its file and merge the change to main. Keep older files: they leave the page after 30 days but stay in the repository for reuse, for example in a newsletter.
 
 - date: the publication date in IST, as YYYY-MM-DD. It cannot be in the future.
 - topic, title, summary and body: plain text. A blank line (`\n\n`) in body starts a new paragraph.
 - sources: at least one primary source, each with a title and an https:// address.
 
-`npm run build` checks these rules first and stops if the note breaks one.
+`npm run build` checks these rules first and stops if a note breaks one.
 
 ## Forward Deployed Engineering lessons
 

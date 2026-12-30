@@ -8,7 +8,7 @@ import Lenis from 'lenis'
 import {paths,articles,projects,demos} from './data'
 import {Diagram} from './Diagram'
 import {Code} from './Code'
-import {Daily} from './Daily'
+import {Daily,DailyNotes} from './Daily'
 import {KnowledgeGallery} from './KnowledgeGallery'
 import {CourseLesson} from './CourseLesson'
 import {FdePath,FdeLesson} from './FdeSeries'
@@ -90,7 +90,7 @@ function LatestLessons(){
 function Home(){return <><Hero/><section className="section shell home-lessons"><LatestLessons/></section><KnowledgeGallery/><section id="featured" className="section shell" data-reveal><SectionHead kicker="THE READING ROOM" title="Understand more. Read less." description="Clear explanations for curious minds and working engineers." link="/fieldnotes/" label="All fieldnotes"/><div className="article-grid">{articles.map((a,i)=><ArticleCard key={a.slug} article={a} index={i}/>)}</div></section>
  <section className="section tinted"><div className="shell" data-reveal><SectionHead kicker="LEARNING PATHS" title="Build your AI foundations." description="Follow a structured path, one concept at a time." link="/learn/" label="Explore all paths"/><div className="path-grid">{[paths[1],paths[6],paths[7]].map((p,i)=><PathCard key={p.slug} item={p} index={i}/>)}</div></div></section>
  <section className="section shell" data-reveal><SectionHead kicker="RECENT RESEARCH" title="New findings, in plain words." description="What researchers tested, what they found and why it matters to you." link="/research/" label="Read the findings"/><LatestResearch/></section>
- <section className="section shell" data-reveal><SectionHead kicker="DAILY FIELDNOTE" title="One idea, made clearer." description="A concise, cited technical note."/><Daily/></section>
+ <section className="section shell" data-reveal><SectionHead kicker="DAILY FIELDNOTE" title="One idea, made clearer." description="A concise, cited technical note." link="/daily/" label="The last 30 days"/><Daily/></section>
  <section className="section shell" data-reveal><SectionHead kicker="INTERACTIVE LAB" title="See the idea in action." description="Explore guided, preset demonstrations of core AI concepts."/><Playground/></section><section className="section shell"><VideoShelf/></section></>}
 function Library(){
  const [q,setQ]=useState(''),[topic,setTopic]=useState('All')
@@ -144,6 +144,7 @@ function App(){
  else if(path==='/fieldnotes/')page=<Library/>
  else if(path.startsWith('/fieldnotes/'))page=<Article/>
  else if(path.startsWith('/projects/'))page=<Projects/>
+ else if(path==='/daily/')page=<DailyNotes/>
  else if(path==='/research/')page=<Research/>
  else if(path==='/about/')page=<About/>
  else if(path==='/playground/')page=<section className="section shell inner"><SectionHead kicker="INTERACTIVE LAB" title="AI playground."/><Playground/></section>
