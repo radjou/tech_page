@@ -13,7 +13,7 @@ export function animateAbout(root:HTMLElement){
   const el=e.target as HTMLElement;seen.unobserve(el);el.classList.add('in')
   const number=el.querySelector<HTMLElement>('[data-n]');if(number)count(number)
   if(el.parentElement?.classList.contains('ab-chips'))decode(el,[...el.parentElement.children].indexOf(el))
-  const dates=el.querySelector<HTMLElement>('small');if(dates)decode(dates,0)
+  const dates=el.querySelector<HTMLElement>('.ab-line small,.ab-sessions small');if(dates)decode(dates,0)
  }),{threshold:.15})
  if(!calm){root.classList.add('ab-moving');all('.ab-rise').forEach(el=>seen.observe(el))}
  const draw=()=>{

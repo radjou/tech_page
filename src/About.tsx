@@ -3,7 +3,7 @@ import {ArrowDown,ArrowRight} from 'lucide-react'
 import {paths,articles} from './data'
 import fdeLessons from './fde-lessons.json'
 import {Cover} from './pictures/Cover'
-import {experience,education,tools,linkedIn,type Entry} from './aboutDetails'
+import {yearsInData,current,linkedInFollowers,sessions,topmate,experience,education,tools,linkedIn,type Entry} from './aboutDetails'
 import {animateAbout} from './aboutMotion'
 import './about.css'
 
@@ -15,7 +15,7 @@ const offers=[
 ]
 const topics=['Large language models','Retrieval (RAG)','Embeddings','Vector search','Transformers','Agentic AI','AI system design','Machine learning','Deep learning','Python for AI']
 const intro='I write AI Fieldnotes, a place to learn AI, machine learning and engineering. I take one idea at a time, draw it, and follow one example all the way through until it makes sense.'
-const stats:[number,string][]=[[fdeLessons.length,'Lessons with worked examples'],[paths.length,'Learning paths'],[articles.length,'Fieldnotes articles']]
+const stats:[number,string][]=[[fdeLessons.length,'Lessons with worked examples'],[paths.length,'Learning paths'],[articles.length,'Fieldnotes articles'],[yearsInData,'Years in data analysis']]
 const work=['transformer','vector-search','rag-pipeline'].flatMap(slug=>fdeLessons.filter(l=>l.slug===slug))
 const nth=(i:number)=>({'--i':i}) as CSSProperties
 
@@ -41,13 +41,15 @@ export function About(){
    <p className="ab-hint">Radjou S writes AI Fieldnotes: short lessons on AI, machine learning and engineering.</p><a className="button primary ab-go" href="#about-me">About me <ArrowDown size={16}/></a>
   </div></section>
   <section className="ab-intro ab-wrap" id="about-me"><h2>Hi, I’m Radjou.</h2><p className="ab-big">{intro.split(' ').map((w,i)=><span key={i}>{w} </span>)}</p>
-   <dl>{stats.map(([n,label],i)=><div className="ab-rise" style={nth(i)} key={label}><dt>{label}</dt><dd data-n={n}>{n}</dd></div>)}</dl></section>
+   <a className="ab-now ab-rise" href={linkedIn} target="_blank" rel="noreferrer"><span><small>{current.label}</small><strong>{current.title}</strong>{current.place}</span><span><b>{linkedInFollowers}</b>followers on LinkedIn <ArrowRight size={16}/></span></a>
+   <dl>{stats.map(([n,label],i)=><div className="ab-rise" style={nth(i)} key={label}><dt>{label}</dt><dd><span data-n={n}>{n}</span>{label.startsWith('Years')&&'+'}</dd></div>)}</dl></section>
   <div className="ab-run" aria-hidden="true"><div>Learn. Engineer. Build. Learn. Engineer. Build.</div></div>
   <section className="ab-offer ab-wrap"><div className="ab-side"><h2>What I make</h2><div className="ab-stage" aria-hidden="true">{offers.map((o,i)=><img key={o.pose} src={'/mascots/'+o.pose+'.webp'} alt="" loading="lazy" className={i?'':'on'}/>)}</div></div>
    <div className="ab-stack">{offers.map((o,i)=><article key={o.title} style={{background:o.colour,top:110+i*16}}><h3>{o.title}</h3><p>{o.text}</p><ul>{o.points.map(p=><li key={p}>{p}</li>)}</ul></article>)}</div></section>
   <section className="ab-work ab-wrap"><h2>Recent work</h2><div className="ab-cards">{work.map((l,i)=><a className="ab-rise" style={nth(i)} href={'/learn/fde/'+l.slug+'/'} key={l.slug}><Cover id={l.slug}/><div className="ab-card-text"><h3>{l.title}</h3><p>{l.summary}</p></div></a>)}</div></section>
   {(experience.length>0||education.length>0)&&<section className="ab-band"><Columns>{[experience.length>0&&<Timeline key="work" title="Work experience" entries={experience}/>,education.length>0&&<Timeline key="study" title="Education" entries={education}/>]}</Columns></section>}
   <section className="ab-skills"><Columns>{[<div key="topics"><h2>Topics I write about</h2><ul className="ab-chips ab-topics">{topics.map((t,i)=><li className="ab-rise" style={nth(i)} key={t} aria-label={t}>{t}</li>)}</ul></div>,tools.length>0&&<div key="tools"><h2>Tech skills</h2><ul className="ab-chips ab-tools">{tools.map((t,i)=><li className="ab-rise" style={nth(i)} key={t} aria-label={t}>{t}</li>)}</ul></div>]}</Columns></section>
+  {sessions.length>0&&<section className="ab-book ab-wrap" id="book"><h2>Book a session</h2><p>Pick what you need. Booking and payment happen on Topmate, which shows the current price.</p><div className="ab-sessions">{sessions.map((s,i)=><a className="ab-rise" style={nth(i%4)} href={s.url} target="_blank" rel="noreferrer" key={s.title}><small>{s.kind}</small><h3>{s.title}</h3><p>{s.about}</p><div><b>{s.price}</b><span>Book <ArrowRight size={16}/></span></div></a>)}<a className="ab-rise ab-all" style={nth(3)} href={topmate} target="_blank" rel="noreferrer"><h3>See everything on Topmate</h3><div><span>Open Topmate <ArrowRight size={16}/></span></div></a></div></section>}
   <Connect/>
  </div>
 }
