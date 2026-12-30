@@ -16,7 +16,7 @@ import {CourseLesson} from './CourseLesson'
 import {FdePath,FdeLesson} from './FdeSeries'
 import fdeLessons from './fde-lessons.json'
 import {LatestResearch,Research} from './Research'
-import {About} from './About'
+import {About,Connect} from './About'
 import {ConceptDiagram} from './ConceptDiagram'
 import {VideoShelf} from './VideoShelf'
 import {History} from './History'
@@ -94,7 +94,7 @@ function Home(){return <><Hero/><section className="section shell home-lessons">
  <section className="section tinted"><div className="shell" data-reveal><SectionHead kicker="LEARNING PATHS" title="Build your AI foundations." description="Follow a structured path, one concept at a time." link="/learn/" label="Explore all paths"/><div className="path-grid">{[paths[1],paths[6],paths[7]].map((p,i)=><PathCard key={p.slug} item={p} index={i}/>)}</div></div></section>
  <section className="section shell" data-reveal><SectionHead kicker="RECENT RESEARCH" title="New findings, in plain words." description="What researchers tested, what they found and why it matters to you." link="/research/" label="Read the findings"/><LatestResearch/></section>
  <section className="section shell" data-reveal><SectionHead kicker="DAILY FIELDNOTE" title="One idea, made clearer." description="A concise, cited technical note." link="/daily/" label="The last 30 days"/><Daily/></section>
- <section className="section shell" data-reveal><SectionHead kicker="INTERACTIVE LAB" title="See the idea in action." description="Explore guided, preset demonstrations of core AI concepts."/><Playground/></section><section className="section shell"><VideoShelf/></section><About onHome/></>}
+ <section className="section shell" data-reveal><SectionHead kicker="INTERACTIVE LAB" title="See the idea in action." description="Explore guided, preset demonstrations of core AI concepts."/><Playground/></section><section className="section shell"><VideoShelf/></section><div className="ab ab-home"><Connect/></div></>}
 function Library(){
  const [q,setQ]=useState(''),[topic,setTopic]=useState('All')
  return <section className="section shell inner"><SectionHead kicker="FIELDNOTES LIBRARY" title="The reading room." description="Short technical notes, organized for discovery."/><div className="filters"><label className="search"><Search size={18}/><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search fieldnotes" aria-label="Search fieldnotes"/></label>{['All',...new Set(articles.map(a=>a.topic))].map(t=><button className={'chip '+(topic===t?'chosen':'')} onClick={()=>setTopic(t)} key={t}>{t}</button>)}</div><div className="article-grid">{articles.filter(a=>(topic==='All'||a.topic===topic)&&(a.title+' '+a.description+' '+a.topic).toLowerCase().includes(q.toLowerCase())).map(a=><ArticleCard key={a.slug} article={a} picture/>)}</div>{!articles.some(a=>(topic==='All'||a.topic===topic)&&(a.title+' '+a.description+' '+a.topic).toLowerCase().includes(q.toLowerCase()))&&<div className="mascot-aside"><Mascot emotion="puzzled" className="section-mascot"/><p>No matching fieldnotes. Try another search.</p></div>}</section>

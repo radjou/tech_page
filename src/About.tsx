@@ -26,15 +26,18 @@ function Columns({children}:{children:ReactNode[]}){
  const shown=children.filter(Boolean)
  return <div className={'ab-wrap '+(shown.length>1?'ab-two':'')}>{shown}</div>
 }
-/** The animated introduction. It is the whole About page, and it closes the home page. */
-export function About({onHome=false}:{onHome?:boolean}){
+/** Used at the end of the About page and at the bottom of the home page. */
+export function Connect(){
+ return <section className="ab-connect ab-wrap" id="connect"><div className="ab-hello"><h2>Let’s connect</h2><p>Have a question, an idea or some work in mind? Send a note.</p><a className="button ab-linkedin" href={linkedIn} target="_blank" rel="noreferrer">Connect on LinkedIn <ArrowRight size={16}/></a></div><div className="ab-crop"><img src="/mascots/joyful.webp" alt="" loading="lazy"/></div></section>
+}
+/** The animated About page. */
+export function About(){
  const root=useRef<HTMLDivElement>(null)
  useEffect(()=>root.current?animateAbout(root.current):undefined,[])
- const Title=onHome?'h2':'h1',loading=onHome?'lazy':'eager'
- return <div className={'ab '+(onHome?'ab-home':'ab-page')} id="about" ref={root}>
+ return <div className="ab ab-page" ref={root}>
   <section className="ab-hero"><div className="ab-pin"><div className="ab-disc"/><div className="ab-specks" aria-hidden="true">{Array.from({length:26},(_,i)=>{const s=5+i*7%13;return <b key={i} style={{left:i*37%100+'%',top:i*53%96+'%',width:s,height:s}}/>})}</div>
-   <Title className="ab-title"><span className="ab-l1">Complex tech, </span><span className="ab-l2">made <u/>simple.</span></Title>
-   <div className="ab-me"><img src="/mascots/waving.webp" alt="Radjou’s illustrated character, waving" loading={loading}/></div>
+   <h1 className="ab-title"><span className="ab-l1">Complex tech, </span><span className="ab-l2">made <u/>simple.</span></h1>
+   <div className="ab-me"><img src="/mascots/waving.webp" alt="Radjou’s illustrated character, waving"/></div>
    <p className="ab-hint">Radjou S writes AI Fieldnotes: short lessons on AI, machine learning and engineering.</p><a className="button primary ab-go" href="#about-me">About me <ArrowDown size={16}/></a>
   </div></section>
   <section className="ab-intro ab-wrap" id="about-me"><h2>Hi, I’m Radjou.</h2><p className="ab-big">{intro.split(' ').map((w,i)=><span key={i}>{w} </span>)}</p>
@@ -42,9 +45,9 @@ export function About({onHome=false}:{onHome?:boolean}){
   <div className="ab-run" aria-hidden="true"><div>Learn. Engineer. Build. Learn. Engineer. Build.</div></div>
   <section className="ab-offer ab-wrap"><div className="ab-side"><h2>What I make</h2><div className="ab-stage" aria-hidden="true">{offers.map((o,i)=><img key={o.pose} src={'/mascots/'+o.pose+'.webp'} alt="" loading="lazy" className={i?'':'on'}/>)}</div></div>
    <div className="ab-stack">{offers.map((o,i)=><article key={o.title} style={{background:o.colour,top:110+i*16}}><h3>{o.title}</h3><p>{o.text}</p><ul>{o.points.map(p=><li key={p}>{p}</li>)}</ul></article>)}</div></section>
-  {!onHome&&<section className="ab-work ab-wrap"><h2>Recent work</h2><div className="ab-cards">{work.map((l,i)=><a className="ab-rise" style={nth(i)} href={'/learn/fde/'+l.slug+'/'} key={l.slug}><Cover id={l.slug}/><div className="ab-card-text"><h3>{l.title}</h3><p>{l.summary}</p></div></a>)}</div></section>}
-  {(experience.length>0||education.length>0)&&<section className="ab-band"><Columns>{[experience.length>0&&<Timeline key="work" title="Experience" entries={experience}/>,education.length>0&&<Timeline key="study" title="Education" entries={education}/>]}</Columns></section>}
-  <section className="ab-skills"><Columns>{[<div key="topics"><h2>Topics I write about</h2><ul className="ab-chips ab-topics">{topics.map((t,i)=><li className="ab-rise" style={nth(i)} key={t}>{t}</li>)}</ul></div>,tools.length>0&&<div key="tools"><h2>Tools I work with</h2><ul className="ab-chips ab-tools">{tools.map((t,i)=><li className="ab-rise" style={nth(i)} key={t} aria-label={t}>{t}</li>)}</ul></div>]}</Columns></section>
-  <section className="ab-connect ab-wrap" id="connect"><div className="ab-hello"><h2>Let’s connect</h2><p>Have a question, an idea or some work in mind? Send a note.</p><a className="button ab-linkedin" href={linkedIn} target="_blank" rel="noreferrer">Connect on LinkedIn <ArrowRight size={16}/></a></div><div className="ab-crop"><img src="/mascots/joyful.webp" alt="" loading="lazy"/></div></section>
+  <section className="ab-work ab-wrap"><h2>Recent work</h2><div className="ab-cards">{work.map((l,i)=><a className="ab-rise" style={nth(i)} href={'/learn/fde/'+l.slug+'/'} key={l.slug}><Cover id={l.slug}/><div className="ab-card-text"><h3>{l.title}</h3><p>{l.summary}</p></div></a>)}</div></section>
+  {(experience.length>0||education.length>0)&&<section className="ab-band"><Columns>{[experience.length>0&&<Timeline key="work" title="Work experience" entries={experience}/>,education.length>0&&<Timeline key="study" title="Education" entries={education}/>]}</Columns></section>}
+  <section className="ab-skills"><Columns>{[<div key="topics"><h2>Topics I write about</h2><ul className="ab-chips ab-topics">{topics.map((t,i)=><li className="ab-rise" style={nth(i)} key={t} aria-label={t}>{t}</li>)}</ul></div>,tools.length>0&&<div key="tools"><h2>Tech skills</h2><ul className="ab-chips ab-tools">{tools.map((t,i)=><li className="ab-rise" style={nth(i)} key={t} aria-label={t}>{t}</li>)}</ul></div>]}</Columns></section>
+  <Connect/>
  </div>
 }

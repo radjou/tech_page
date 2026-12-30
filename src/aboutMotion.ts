@@ -7,12 +7,13 @@ export function animateAbout(root:HTMLElement){
  const hero=one('.ab-hero'),me=one('.ab-me'),l1=one('.ab-l1'),l2=one('.ab-l2'),disc=one('.ab-disc'),hint=one('.ab-hint'),go=one('.ab-go'),big=one('.ab-big'),run=one('.ab-run'),runText=one('.ab-run div'),band=root.querySelector<HTMLElement>('.ab-band')
  let x=0,y=0,frame=0,stopped=false
  const count=(el:HTMLElement)=>{const n=Number(el.dataset.n),start=performance.now();const tick=(now:number)=>{const p=clamp((now-start)/900);el.textContent=String(stopped?n:Math.round(n*(1-(1-p)**3)));if(p<1&&!stopped)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
- const decode=(el:HTMLElement,i:number)=>{const text=el.textContent||'',signs='<>/{}[]=+*#_',start=performance.now()+300+i*160;el.style.minWidth=el.offsetWidth+'px';const tick=(now:number)=>{const k=stopped?text.length:Math.floor(clamp((now-start)/700)*text.length);el.textContent=text.slice(0,k)+[...text.slice(k)].map(c=>c===' '?c:signs[Math.floor(Math.random()*signs.length)]).join('');if(k<text.length)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+ const decode=(el:HTMLElement,i:number)=>{const text=el.textContent||'',signs='<>/{}[]=+*#_',start=performance.now()+300+i*160;el.style.width=Math.ceil(el.getBoundingClientRect().width)+'px';const tick=(now:number)=>{const k=stopped?text.length:Math.floor(clamp((now-start)/700)*text.length);el.textContent=text.slice(0,k)+[...text.slice(k)].map(c=>c===' '?c:signs[Math.floor(Math.random()*signs.length)]).join('');if(k<text.length)requestAnimationFrame(tick);else el.style.width=''};requestAnimationFrame(tick)}
  const seen=new IntersectionObserver(entries=>entries.forEach(e=>{
   if(!e.isIntersecting)return
   const el=e.target as HTMLElement;seen.unobserve(el);el.classList.add('in')
   const number=el.querySelector<HTMLElement>('[data-n]');if(number)count(number)
-  if(el.parentElement?.classList.contains('ab-tools'))decode(el,[...el.parentElement.children].indexOf(el))
+  if(el.parentElement?.classList.contains('ab-chips'))decode(el,[...el.parentElement.children].indexOf(el))
+  const dates=el.querySelector<HTMLElement>('small');if(dates)decode(dates,0)
  }),{threshold:.15})
  if(!calm){root.classList.add('ab-moving');all('.ab-rise').forEach(el=>seen.observe(el))}
  const draw=()=>{
