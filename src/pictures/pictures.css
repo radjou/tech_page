@@ -1,0 +1,2 @@
+.picture{margin:28px 0 34px}.picture svg{display:block;width:100%;height:auto}.picture text{font-family:'Lexend',var(--sans)}
+.picture-flow{animation:picture-flow 1.1s linear infinite}@keyframes picture-flow{to{stroke-dashoffset:-40}}
