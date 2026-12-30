@@ -1,0 +1,63 @@
+import {Diagram} from '../Diagram'
+
+**Chunking means cutting documents into short passages, so a search can return the right passage instead of a whole file.** Think of a recipe book. You want the one recipe, complete, and not half of it or the entire book.
+
+## The idea
+
+In a RAG system, the search finds chunks and the model answers from them. So a chunk has to do two jobs:
+
+* **Be easy to find.** A chunk about one subject gives a clear match. A chunk about ten subjects matches everything weakly.
+* **Make sense alone.** The model may see only that chunk. If the rule is in one chunk and its exception is in another, the answer can be wrong.
+
+Small chunks help with the first job and large chunks with the second. Chunking is about finding the balance.
+
+## Four ways to cut
+
+* **Fixed size:** cut every so many tokens. It's simple, but it can cut a sentence in half.
+* **By structure:** cut at headings, paragraphs or clauses. This is often a good first choice for policies and manuals.
+* **By meaning:** compare neighbouring sentences and cut where the subject changes. It takes more work and isn't always better.
+* **Parent and child:** search small chunks, then give the model the larger section around the match.
+
+**Overlap** repeats a little text between neighbouring chunks, so a sentence near a cut appears in both. It also stores and returns the same text twice.
+
+<Diagram steps={['Read the structure','Cut into chunks','Add title and source','Test with real questions']}/>
+
+## Worked example
+
+A made-up policy says:
+
+> Returns: Unopened items can be returned within 14 days of delivery. This does not apply to medical supplies.
+
+A customer asks, "Can I return an unopened box of gloves?"
+
+<div className="table-wrap"><table><thead><tr><th>Method</th><th>What the search can return</th></tr></thead><tbody><tr><td>Fixed size, 10 words</td><td>Chunk 1: "Returns: Unopened items can be returned within 14 days of"<br/>Chunk 2: "delivery. This does not apply to medical supplies."</td></tr><tr><td>By structure</td><td>One chunk: the whole Returns rule, with its exception</td></tr></tbody></table></div>
+
+With fixed size, the search may return only chunk 1, and the bot says yes. That is wrong. Chunk 2 has the exception, but on its own it doesn't say what "this" is.
+
+## What size should you use?
+
+There is no single best size. One 2024 study by Chroma, which makes a vector database, compared several methods. Chunks of about 200 tokens without overlap did well across its measures. The choice of method changed recall, the share of relevant text found, by up to 9%. Use that as a starting point and test on your own documents.
+
+## In a client project
+
+* **Look at the documents first.** Contracts, chat logs and price tables need different cuts. Keep a table row together with its column names.
+* **Add context to every chunk.** Store the document title, section, date and source with it. "Revenue grew by 3%" is useless if nobody knows which company or year.
+* **Keep a set of test questions.** Run them again whenever you change the chunking.
+
+## Common mistake
+
+Teams choose a size once, from a tutorial, and never read the result. Print 20 chunks and read them. If you can't understand one without opening the document, the model can't either.
+
+## Check yourself
+
+<details>
+<summary>A bot gives the general rule but keeps missing the exceptions. What would you check first?</summary>
+
+Check whether the rule and its exceptions are in different chunks. If they are, cut by section, or return the whole section around each match.
+
+</details>
+
+## Sources
+
+* [Chroma: Evaluating Chunking Strategies for Retrieval](https://www.trychroma.com/research/evaluating-chunking), for the size and method comparison
+* [Anthropic: contextual retrieval](https://www.anthropic.com/engineering/contextual-retrieval), on chunks that lose their context, with the revenue example

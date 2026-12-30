@@ -1,0 +1,61 @@
+import {Diagram} from '../Diagram'
+
+**Hybrid search runs a keyword search and a meaning search together, then combines the two lists.** It's like asking two librarians. One remembers exact titles and codes. The other understands what you're trying to say.
+
+## The idea
+
+Each kind of search misses something the other finds:
+
+* **Keyword search** matches the words themselves. It's good at names, product codes and error numbers. It misses a page that says the same thing in different words. **BM25** is a widely used way to score these matches.
+* **Semantic search** uses embeddings to match meaning. It connects "money back" with "refund". It can miss an exact code, because "E-204" and "E-205" can look almost the same to it.
+
+Hybrid search uses both, so one can cover for the other.
+
+## How BM25 scores a page
+
+It asks three questions about each word you typed:
+
+* **Is the word rare?** A match on "E-204" counts for more than a match on "error".
+* **How often does it appear?** More is better, but each repeat adds less.
+* **How long is the page?** A match in a short page counts for more than one in a very long page.
+
+## How to combine two lists
+
+The scores can't simply be added, because the two searches use different scales. A common answer is **reciprocal rank fusion (RRF)**. It ignores the scores and uses only the positions. In each list, a page gets 1 divided by (60 + its position). Add the results, and the highest total wins.
+
+<Diagram steps={['Take the question','Search by keyword and by meaning','Combine the positions','Return the best pages']}/>
+
+## Worked example
+
+Someone types "Payment failed with error E-204". A small help centre has four pages. The keyword positions come from running BM25 on the titles. The semantic positions are made up to show the method.
+
+<div className="table-wrap"><table><thead><tr><th>Page</th><th>Keyword</th><th>Semantic</th><th>RRF total</th></tr></thead><tbody><tr><td>Error E-204: card declined by the bank</td><td>1</td><td>2</td><td>0.0325</td></tr><tr><td>Payment errors: where to start</td><td>2</td><td>3</td><td>0.0320</td></tr><tr><td>Why a transaction may not go through</td><td>none</td><td>1</td><td>0.0164</td></tr><tr><td>Error log settings</td><td>3</td><td>none</td><td>0.0159</td></tr></tbody></table></div>
+
+For the first page, that is 1/61 + 1/62 = 0.0325. It wins because both searches rate it highly. The third page shares no words with the question, so keyword search alone would never show it.
+
+## In a client project
+
+* **Collect real searches first.** If people type part numbers, invoice numbers or staff names, you probably need the keyword half.
+* **Check that codes survive.** Some tools split "E-204" into "E" and "204" before searching. Test it with the client's own codes.
+* **Measure all three.** Compare keyword only, semantic only and hybrid on the same test questions. Keep the simplest one that works.
+
+In Anthropic's published tests, adding BM25 to embeddings cut failed searches further than embeddings alone. Both had short explanations added to each chunk. Your figures will differ.
+
+## Common mistake
+
+Teams replace an old keyword search with embeddings and call it an upgrade. Then staff can't find a document by its number, which worked before. Add semantic search next to the old one, and compare them before you remove anything.
+
+## Check yourself
+
+<details>
+<summary>Why not add the BM25 score and the similarity score together?</summary>
+
+They're on different scales. A similarity score usually stays between 0 and 1, while a BM25 score can be 2 or 20. The larger numbers would decide the result. RRF avoids this by using only positions.
+
+</details>
+
+## Sources
+
+* [Cormack, Clarke and Büttcher, the paper that introduced reciprocal rank fusion](https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf)
+* [Robertson and Zaragoza, on BM25](https://www.staff.city.ac.uk/~sbrp622/papers/foundations_bm25_review.pdf)
+* [Anthropic: contextual retrieval](https://www.anthropic.com/engineering/contextual-retrieval), for codes that embeddings miss and the test results
