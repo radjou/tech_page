@@ -8,7 +8,7 @@ import {Mascot} from './Mascot'
 
 const AuthContext=createContext<{session:Session|null;ready:boolean}>({session:null,ready:false})
 const uncounted=['/auth/callback/','/welcome/','/account/','/insights/']
-const currentPath=window.location.pathname.replace(/\/+$/,'')+'/'
+const currentPath=location.pathname.replace(/\/+$/,'')+'/'
 
 function Welcome(){
  const [consent,setConsent]=useState(false)

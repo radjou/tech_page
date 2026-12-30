@@ -22,7 +22,9 @@ export function SidePanel({children,className=''}:{children:ReactNode;className?
  return <aside className={'reading-aside '+className} data-lenis-prevent>{children}</aside>
 }
 export function Quiz({slug,next}:{slug?:string;next?:{title:string;url:string}}){
- const [questions]=useState(()=>slug?bank[slug]??[]:questionsOfTheDay())
+ const [questions,setQuestions]=useState(()=>slug?bank[slug]??[]:[])
+ // Today's questions depend on the visitor's date, not on the day the page was built.
+ useEffect(()=>{if(!slug)setQuestions(questionsOfTheDay())},[slug])
  const [at,setAt]=useState(0),[picked,setPicked]=useState<number|null>(null),[score,setScore]=useState(0)
  const heading=useRef<HTMLHeadingElement>(null),moved=useRef(false)
  // The button that was pressed is gone, so keep keyboard and screen reader users in the quiz.

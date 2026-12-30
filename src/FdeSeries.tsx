@@ -1,11 +1,12 @@
-import {lazy,Suspense,useState,type ComponentType,type ReactNode} from 'react'
+import {useState,type ComponentType,type ReactNode} from 'react'
 import {ArrowLeft,ArrowRight,Check,Image,Play} from 'lucide-react'
 import lessons from './fde-lessons.json'
 import {paths} from './data'
+import {part} from './parts'
 import {toggleLesson,useProgress} from './progress'
 import {PictureFrame} from './pictures/kit'
 import {Quiz} from './SidePanel'
-const chapters=Object.fromEntries(Object.entries(import.meta.glob<{default:ComponentType}>('./fde/*.mdx')).map(([file,load])=>[file.slice('./fde/'.length,-'.mdx'.length),lazy(load)]))
+const chapters=Object.fromEntries(Object.entries(import.meta.glob<{default:ComponentType}>('./fde/*.mdx')).map(([file,load])=>[file.slice('./fde/'.length,-'.mdx'.length),part('fde-'+file.slice('./fde/'.length,-'.mdx'.length),load,<p>Loading lesson…</p>)]))
 type Lesson={slug:string;title:string;summary:string;topic:string;minutes:number;date:string;video?:{seconds:number;voice?:boolean;text:string[]}}
 const all:Lesson[]=lessons
 const base='/learn/fde/'
@@ -33,5 +34,5 @@ export function FdeLesson(){
  const slug=location.pathname.split('/')[3],i=lessons.findIndex(l=>l.slug===slug),lesson=all[i],Chapter=chapters[slug]
  if(!lesson||!Chapter)return <section className="section shell inner"><h1 className="page-title">Lesson not found.</h1><a className="button primary" href={base}>All lessons</a></section>
  const id=idOf(slug),complete=done.includes(id),previous=lessons[i-1],next=lessons[i+1]
- return <section className="section shell inner lesson-page"><article className="prose series-lesson split"><header className="lesson-head"><a className="back" href={base}><ArrowLeft size={16}/> Forward Deployed Engineering</a><div className="eyebrow"><span className="status-dot"/> {lesson.topic} · {lesson.minutes} MIN READ</div><h1 className="page-title">{lesson.title}</h1><p className="lead">{lesson.summary}</p><p className="meta">{formatDate(lesson.date)}</p></header><PictureFrame.Provider value={picture=><LessonVisual lesson={lesson} picture={picture}/>}><Suspense fallback={<p>Loading lesson…</p>}><Chapter/></Suspense></PictureFrame.Provider><Quiz slug={slug} next={next&&{title:next.title,url:base+next.slug+'/'}}/><button className="button primary" onClick={()=>toggleLesson(id)}><Check size={16}/> {complete?'Completed · undo':'Mark lesson complete'}</button><div className="article-end">{previous&&<a className="text-link" href={base+previous.slug+'/'}><ArrowLeft size={16}/> {previous.title}</a>}{next&&<a className="text-link" href={base+next.slug+'/'}>{next.title} <ArrowRight size={16}/></a>}</div></article></section>
+ return <section className="section shell inner lesson-page"><article className="prose series-lesson split"><header className="lesson-head"><a className="back" href={base}><ArrowLeft size={16}/> Forward Deployed Engineering</a><div className="eyebrow"><span className="status-dot"/> {lesson.topic} · {lesson.minutes} MIN READ</div><h1 className="page-title">{lesson.title}</h1><p className="lead">{lesson.summary}</p><p className="meta">{formatDate(lesson.date)}</p></header><PictureFrame.Provider value={picture=><LessonVisual lesson={lesson} picture={picture}/>}><Chapter/></PictureFrame.Provider><Quiz slug={slug} next={next&&{title:next.title,url:base+next.slug+'/'}}/><button className="button primary" onClick={()=>toggleLesson(id)}><Check size={16}/> {complete?'Completed · undo':'Mark lesson complete'}</button><div className="article-end">{previous&&<a className="text-link" href={base+previous.slug+'/'}><ArrowLeft size={16}/> {previous.title}</a>}{next&&<a className="text-link" href={base+next.slug+'/'}>{next.title} <ArrowRight size={16}/></a>}</div></article></section>
 }
