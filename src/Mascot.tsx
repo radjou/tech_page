@@ -1,8 +1,9 @@
 import {useEffect,useRef,useState} from 'react'
 import {Code2,Network,RotateCcw,Sigma} from 'lucide-react'
+import {avatar,type Pose} from './avatar'
 import './mascot.css'
 
-export type Emotion='joyful'|'curious'|'puzzled'|'reader'|'scientist'|'artist'|'celebrating'|'helper'|'waving'
+export type Emotion=Pose
 
 export function Mascot({emotion,className='',label,replay=false}:{emotion:Emotion;className?:string;label?:string;replay?:boolean}){
  const ref=useRef<HTMLDivElement>(null)
@@ -31,7 +32,7 @@ export function Mascot({emotion,className='',label,replay=false}:{emotion:Emotio
   return()=>{observer.disconnect();introObserver?.disconnect()}
  },[emotion])
  return <div className={'mascot-figure '+className} ref={ref}>
-  <img key={run} className={'mascot-pose pose-'+emotion+(playing?' pose-playing':'')} src={'/mascots/'+emotion+'.webp'} alt={label||''} loading={className.includes('hero-mascot')?'eager':'lazy'} onAnimationEnd={()=>setPlaying(false)}/>
+  <img key={run} className={'mascot-pose pose-'+emotion+(playing?' pose-playing':'')} {...avatar(emotion,className.includes('hero-mascot')?'420px':'120px')} alt={label||''} loading={className.includes('hero-mascot')?'eager':'lazy'} onAnimationEnd={()=>setPlaying(false)}/>
   {replay&&<button className="mascot-replay" aria-label="Replay mascot animation" title="Replay mascot animation" onClick={()=>{setPlaying(true);setRun(n=>n+1)}}><RotateCcw size={15}/></button>}
  </div>
 }

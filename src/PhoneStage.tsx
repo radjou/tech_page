@@ -1,3 +1,4 @@
+import {avatar} from './avatar'
 import {useCallback,useEffect,useState} from 'react'
 
 /* One picture for each line of the home page headline. */
@@ -5,7 +6,7 @@ const poses=[
  {pose:'reader',label:'One idea at a time',colour:'#FFC83D'},
  {pose:'artist',label:'Drawn, not just told',colour:'#FF9478'},
  {pose:'joyful',label:'Now it clicks!',colour:'#7BE3B4'}
-]
+] as const
 const last=poses.length-1
 
 /** Plays the poses once, after the opening animation, and stops on the last one. */
@@ -27,7 +28,7 @@ export function usePoses(reduced:boolean){
 export function PhoneStage({pose,play}:{pose:number;play:()=>void}){
  return <button type="button" className="phone-stage" onClick={play} aria-label="Play the character animation again">
   <span className="phone-disc" style={{background:poses[pose].colour}}/>
-  {poses.map((p,i)=><img key={p.pose} src={'/mascots/hd/'+p.pose+'.webp'} alt="" loading="lazy" className={i===pose?'on':''}/>)}
+  {poses.map((p,i)=><img key={p.pose} {...avatar(p.pose,'max(90vh,440px)')} alt="" loading="lazy" className={i===pose?'on':''}/>)}
   <span className="phone-label" key={pose}>{poses[pose].label}</span>
  </button>
 }
