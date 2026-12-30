@@ -25,8 +25,10 @@ import {ProgressNote} from './ProgressNote'
 import {projectDetails} from './projectDetails'
 import {AuthGate,AccountLink,AccountPanel,Privacy} from './AuthGate'
 import {Mascot,MascotHero} from './Mascot'
+import {PhoneStage,usePoses} from './PhoneStage'
 import 'katex/dist/katex.min.css'
 import './style.css'
+import './phone.css'
 gsap.registerPlugin(ScrollTrigger)
 const Rag=lazy(()=>import('./chapters/rag.mdx'))
 const Attention=lazy(()=>import('./chapters/attention.mdx'))
@@ -45,7 +47,7 @@ function Header(){
 }
 function Intro(){
  const [show,setShow]=useState(()=>{try{return path==='/'&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('fieldnotes-intro')}catch{return false}})
- useEffect(()=>{if(!show)return; const timer=setTimeout(()=>{setShow(false);try{sessionStorage.setItem('fieldnotes-intro','1')}catch{}},3000);return()=>clearTimeout(timer)},[show])
+ useEffect(()=>{if(!show)return; const timer=setTimeout(()=>{setShow(false);try{sessionStorage.setItem('fieldnotes-intro','1')}catch{}},matchMedia('(max-width:760px)').matches?1600:3000);return()=>clearTimeout(timer)},[show])
  return show?<div className="intro" aria-label="Loading AI Fieldnotes"><img className="intro-wave" src="/brand/loader-wave.svg" alt="Loading"/></div>:null
 }
 function MotionSystem(){
@@ -65,13 +67,15 @@ function MotionSystem(){
 function Hero(){
  const reduced=useReducedMotion()
  const [offset,setOffset]=useState({x:0,y:0})
+ const {pose,play}=usePoses(Boolean(reduced))
  return <section className="hero shell"><div className="hero-copy">
   <motion.div className="eyebrow" initial={reduced?false:{opacity:0,y:8}} animate={{opacity:1,y:0}}><span className="status-dot"/> AI FIELDNOTES <span className="eyebrow-line"/> LEARNING STUDIO</motion.div>
-  <h1>{['Big ideas.','Simple explanations.','Real understanding.'].map((line,i)=><span className="headline-mask" key={line}><motion.span initial={reduced?false:{y:'100%'}} animate={{y:0}} transition={{duration:.65,delay:.12+i*.11,ease:[.22,1,.36,1]}} className={i===2?'accent':''}>{line}</motion.span></span>)}</h1>
+  <h1>{['Big ideas.','Simple explanations.','Real understanding.'].map((line,i)=><span className="headline-mask" key={line}><motion.span initial={reduced?false:{y:'100%'}} animate={{y:0}} transition={{duration:.65,delay:.12+i*.11,ease:[.22,1,.36,1]}} className={(i===2?'accent':'')+(i===pose?' marked':'')}>{line}</motion.span></span>)}</h1>
   <p className="hero-description">Explore AI, machine learning and engineering through short, crisp fieldnotes that make complex concepts click.</p>
   <div className="actions"><a className="button primary" href="/learn/">Start Learning <ArrowRight size={18}/></a><a className="button secondary" href="/fieldnotes/"><BookOpen size={17}/> Explore Fieldnotes</a></div>
   <div className="hero-index"><span>01 / 04</span><span className="index-rule"/><a href="#featured">Discover the library <ArrowDown size={14}/></a></div>
  </div>
+ <PhoneStage pose={pose} play={play}/>
  <div className="hero-art" onPointerMove={e=>{if(reduced||e.pointerType!=='mouse')return;const r=e.currentTarget.getBoundingClientRect();setOffset({x:(e.clientX-r.left-r.width/2)/45,y:(e.clientY-r.top-r.height/2)/45})}} onPointerLeave={()=>setOffset({x:0,y:0})}>
    <motion.div className="art-frame" initial={reduced?false:{opacity:0,y:22}} animate={{opacity:1,y:0}} transition={{duration:.8,delay:.2}}><MascotHero/></motion.div>
    <span className="floating-tag" style={{transform:'translate('+offset.x+'px,'+offset.y+'px)'}}><Sparkles size={14}/> Short reads. Big insights.</span>
@@ -91,13 +95,13 @@ function PathCard({item,index}:{item:typeof paths[number];index:number}){
 }
 const latestLessons=[...fdeLessons].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3)
 function LatestLessons(){
- return <div className="latest-lessons"><SectionHead kicker="NEW LESSONS" title="Start with the latest lessons." description="Short technical lessons on building AI systems for real clients." link="/learn/fde/" label="All new lessons"/><div className="path-grid">{latestLessons.map(l=><a className="path-card with-cover" href={'/learn/fde/'+l.slug+'/'} key={l.slug}><Cover id={l.slug}/><div className="path-top"><span className="meta">{l.topic}</span><ArrowRight size={18}/></div><h3>{l.title}</h3><p>{l.summary}</p><div className="path-foot"><BookOpen size={15}/> {l.minutes} min read{'video' in l&&<> <span>·</span> with video</>}</div></a>)}</div></div>
+ return <div className="latest-lessons"><SectionHead kicker="NEW LESSONS" title="Start with the latest lessons." description="Short technical lessons on building AI systems for real clients." link="/learn/fde/" label="All new lessons"/><div className="path-grid">{latestLessons.map((l,i)=><a className="path-card with-cover" style={{'--i':i} as React.CSSProperties} href={'/learn/fde/'+l.slug+'/'} key={l.slug}><Cover id={l.slug}/><div className="path-top"><span className="meta">{l.topic}</span><ArrowRight size={18}/></div><h3>{l.title}</h3><p>{l.summary}</p><div className="path-foot"><BookOpen size={15}/> {l.minutes} min read{'video' in l&&<> <span>·</span> with video</>}</div></a>)}</div></div>
 }
-function Home(){return <><Hero/><section className="section shell home-lessons"><LatestLessons/></section><KnowledgeGallery/><section id="featured" className="section shell" data-reveal><SectionHead kicker="THE READING ROOM" title="Understand more. Read less." description="Clear explanations for curious minds and working engineers." link="/fieldnotes/" label="All fieldnotes"/><div className="article-grid">{articles.map(a=><ArticleCard key={a.slug} article={a}/>)}</div></section>
- <section className="section tinted"><div className="shell" data-reveal><SectionHead kicker="LEARNING PATHS" title="Build your AI foundations." description="Follow a structured path, one concept at a time." link="/learn/" label="Explore all paths"/><div className="path-grid">{[paths[1],paths[6],paths[7]].map((p,i)=><PathCard key={p.slug} item={p} index={i}/>)}</div></div></section>
+function Home(){return <><Hero/><section className="section shell home-lessons"><LatestLessons/></section><KnowledgeGallery/><section id="featured" className="section shell" data-reveal><SectionHead kicker="THE READING ROOM" title="Understand more. Read less." description="Clear explanations for curious minds and working engineers." link="/fieldnotes/" label="All fieldnotes"/><div className="article-grid swipe">{articles.map(a=><ArticleCard key={a.slug} article={a}/>)}</div></section>
+ <section className="section tinted"><div className="shell" data-reveal><SectionHead kicker="LEARNING PATHS" title="Build your AI foundations." description="Follow a structured path, one concept at a time." link="/learn/" label="Explore all paths"/><div className="path-grid swipe">{[paths[1],paths[6],paths[7]].map((p,i)=><PathCard key={p.slug} item={p} index={i}/>)}</div></div></section>
  <section className="section shell" data-reveal><SectionHead kicker="RECENT RESEARCH" title="New findings, in plain words." description="What researchers tested, what they found and why it matters to you." link="/research/" label="Read the findings"/><LatestResearch/></section>
- <section className="section shell" data-reveal><SectionHead kicker="DAILY FIELDNOTE" title="One idea, made clearer." description="A concise, cited technical note." link="/daily/" label="The last 30 days"/><Daily/></section>
- <section className="section shell" data-reveal><SectionHead kicker="INTERACTIVE LAB" title="See the idea in action." description="Explore guided, preset demonstrations of core AI concepts."/><Playground/></section><section className="section shell"><VideoShelf/></section><div className="ab ab-home"><Connect/></div></>}
+ <section className="section shell" data-reveal><SectionHead kicker="DAILY FIELDNOTE" title="One idea, made clearer." description="A concise, cited technical note." link="/daily/" label="The last 30 days"/><div className="daily-brief"><Daily/></div></section>
+ <section className="section shell" data-reveal><SectionHead kicker="INTERACTIVE LAB" title="See the idea in action." description="Explore guided, preset demonstrations of core AI concepts."/><Playground/></section><section className="section shell video-section"><VideoShelf/></section><div className="ab ab-home"><Connect/></div></>}
 function Library(){
  const [q,setQ]=useState(''),[topic,setTopic]=useState('All')
  return <section className="section shell inner"><SectionHead kicker="FIELDNOTES LIBRARY" title="The reading room." description="Short technical notes, organized for discovery."/><div className="filters"><label className="search"><Search size={18}/><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search fieldnotes" aria-label="Search fieldnotes"/></label>{['All',...new Set(articles.map(a=>a.topic))].map(t=><button className={'chip '+(topic===t?'chosen':'')} onClick={()=>setTopic(t)} key={t}>{t}</button>)}</div><div className="article-grid">{articles.filter(a=>(topic==='All'||a.topic===topic)&&(a.title+' '+a.description+' '+a.topic).toLowerCase().includes(q.toLowerCase())).map(a=><ArticleCard key={a.slug} article={a} picture/>)}</div>{!articles.some(a=>(topic==='All'||a.topic===topic)&&(a.title+' '+a.description+' '+a.topic).toLowerCase().includes(q.toLowerCase()))&&<div className="mascot-aside"><Mascot emotion="puzzled" className="section-mascot"/><p>No matching fieldnotes. Try another search.</p></div>}</section>

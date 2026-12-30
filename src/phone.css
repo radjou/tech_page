@@ -1,0 +1,35 @@
+/* The phone version of the home page. Wider screens are not affected. */
+.phone-stage,.daily-more{display:none}
+@media(max-width:760px){
+/* First screen: headline, changing character and both buttons fit without scrolling */
+.hero{display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:calc(100vh - 68px);min-height:calc(100svh - 68px);padding:12px 0 0}
+.hero-copy{display:contents}.hero-art,.hero-index{display:none}
+.hero .hero-copy h1{font-size:min(12.6vw,76px);margin:14px 0 10px}
+.headline-mask span{width:max-content;padding-right:.12em;background:linear-gradient(#ffd97a,#ffd97a) 0 82%/0 26% no-repeat;transition:background-size .5s}.headline-mask .marked{background-size:100% 26%}
+.phone-stage{display:block;position:relative;order:1;flex:1 0 290px;margin:0 -18px;padding:0;border:0;background:none;overflow:hidden}
+.phone-disc{position:absolute;left:50%;top:9%;width:min(88vw,430px);aspect-ratio:1;border:2px solid #14161f;border-radius:50%;transform:translateX(-50%);transition:background .5s}
+.phone-stage img{position:absolute;left:50%;top:5%;height:max(150%,440px);max-width:none;transform:translate(-50%,45%) scale(.9);opacity:0;transition:transform .6s cubic-bezier(.2,.9,.2,1),opacity .25s}.phone-stage .on{transform:translate(-50%,0);opacity:1}
+.phone-label{position:absolute;right:16px;top:12px;padding:8px 14px;border:2px solid #14161f;border-radius:99px;background:#fff;color:#14161f;font-size:14px;font-weight:600;transform:rotate(3deg);animation:phone-pop .45s cubic-bezier(.2,1.5,.4,1)}@keyframes phone-pop{from{transform:scale(.6);opacity:0}}
+.hero .actions{order:2;position:relative;z-index:2;flex-wrap:nowrap;margin:-66px 0 0;padding-bottom:18px}.hero .actions .button{flex:1 1 auto;min-height:48px;padding-inline:12px;font-size:14px;gap:7px}
+.eyebrow{font-size:11px}
+
+/* Newest lessons slide up into a stack */
+.home-lessons{padding-top:44px}
+.home-lessons .path-grid{display:block}
+.home-lessons .path-card{position:sticky;top:calc(76px + var(--i)*12px);min-height:calc(50vw + 214px);margin-bottom:12vh;border:2px solid #14161f;border-radius:28px;box-shadow:0 -6px 22px #14161f1f}.home-lessons .path-card:last-child{margin-bottom:0}
+
+/* Rows to swipe; the next card always shows at the edge */
+.swipe.article-grid,.swipe.path-grid{display:flex;gap:14px;margin-inline:-18px;padding:4px 18px 10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;scrollbar-width:none}.swipe::-webkit-scrollbar{display:none}
+.swipe>*{flex:0 0 min(82%,340px);scroll-snap-align:start}
+.swipe .card-body{display:flex;flex-direction:column;height:100%}.swipe .card-body .text-link{margin-top:auto}
+
+/* The daily note opens on its own page */
+.daily-brief .daily-body,.daily-brief .daily-sources{display:none}.daily-brief .daily-more{display:inline-flex;padding:10px 0}
+.video-section{display:none}
+.knowledge-tile:last-child:nth-child(odd){grid-column:1/-1}
+.swipe .meta{flex-wrap:wrap;gap:0 6px}
+.section-head{gap:12px;margin-bottom:22px}.section-head .text-link{padding-block:8px}
+}
+/* Short phones: keep the character and the buttons on the first screen */
+@media(max-width:760px) and (max-height:600px){.hero .eyebrow{display:none}.hero{padding-top:0}.hero .hero-copy h1{margin-top:4px}.hero-description{font-size:15px;line-height:1.45}.phone-stage{flex-basis:225px}.phone-stage img{height:380px}}
+@media(max-width:350px){.hero .actions .button{padding-inline:8px;font-size:13px}.hero .actions svg{display:none}}
