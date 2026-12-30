@@ -1,6 +1,8 @@
-import {Diagram} from '../Diagram'
+import {ChunkingPicture} from '../pictures/Chunking'
 
 **Chunking means cutting documents into short passages, so a search can return the right passage instead of a whole file.** Think of a recipe book. You want the one recipe, complete, and not half of it or the entire book.
+
+<ChunkingPicture/>
 
 ## The idea
 
@@ -19,8 +21,6 @@ Small chunks help with the first job and large chunks with the second. Chunking 
 * **Parent and child:** search small chunks, then give the model the larger section around the match.
 
 **Overlap** repeats a little text between neighbouring chunks, so a sentence near a cut appears in both. It also stores and returns the same text twice.
-
-<Diagram steps={['Read the structure','Cut into chunks','Add title and source','Test with real questions']}/>
 
 ## Worked example
 

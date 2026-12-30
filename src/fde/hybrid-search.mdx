@@ -1,6 +1,8 @@
-import {Diagram} from '../Diagram'
+import {HybridSearchPicture} from '../pictures/HybridSearch'
 
 **Hybrid search runs a keyword search and a meaning search together, then combines the two lists.** It's like asking two librarians. One remembers exact titles and codes. The other understands what you're trying to say.
+
+<HybridSearchPicture/>
 
 ## The idea
 
@@ -22,8 +24,6 @@ It asks three questions about each word you typed:
 ## How to combine two lists
 
 The scores can't simply be added, because the two searches use different scales. A common answer is **reciprocal rank fusion (RRF)**. It ignores the scores and uses only the positions. In each list, a page gets 1 divided by (60 + its position). Add the results, and the highest total wins.
-
-<Diagram steps={['Take the question','Search by keyword and by meaning','Combine the positions','Return the best pages']}/>
 
 ## Worked example
 

@@ -1,7 +1,4 @@
-import {Arrow,Box,Brain,colour,ink,Lines,Page,Person,Picture,Text} from './kit'
-function Mark({x,y,ok}:{x:number;y:number;ok:boolean}){
- return <g fill="none" strokeLinecap="round" strokeLinejoin="round"><circle cx={x} cy={y} r="30" fill={ok?'#12864f':colour.red} stroke={ink} strokeWidth="3"/><path d={ok?`M${x-13} ${y+1}l9 10l17 -20`:`M${x-10} ${y-10}l20 20m0 -20l-20 20`} stroke="#fff" strokeWidth="7"/></g>
-}
+import {Arrow,Box,Brain,colour,ink,Lines,Mark,Page,Person,Picture,Text} from './kit'
 export function PolicyPage({x,y}:{x:number;y:number}){
  return <Page x={x} y={y} w={196} h={172}><Text x={x+18} y={y+36} size={25} bold anchor="start">Policy</Text><Lines x={x+20} y={y+58} widths={[130,150]}/><rect x={x+12} y={y+86} width="172" height="72" rx="8" fill={colour.yellow} stroke={ink} strokeWidth="2.5"/><Text x={x+98} y={y+116} size={25} bold>Opened:</Text><Text x={x+98} y={y+146} size={25} bold>no return</Text></Page>
 }

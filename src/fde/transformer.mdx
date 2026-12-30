@@ -1,6 +1,8 @@
-import {Diagram} from '../Diagram'
+import {TransformerPicture} from '../pictures/Transformer'
 
 **A transformer is the design inside almost every modern LLM. It works out what each word means by looking at the words around it.** You do this too. In "I sat on the bank of the river", the last word tells you which kind of bank it is.
+
+<TransformerPicture/>
 
 ## The idea
 
@@ -12,8 +14,6 @@ A transformer takes in tokens, which are words or parts of words, and predicts t
 4. **Repeat in layers.** Each layer has an attention step and a small network that works on every token separately. Large models stack many layers, and each one refines the numbers from the last.
 
 After the final layer, the model turns the result into a probability for every possible next token.
-
-<Diagram steps={['Tokens to numbers','Add the order','Attention','Repeat in layers','Predict the next token']}/>
 
 ## Worked example
 
