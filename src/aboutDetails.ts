@@ -13,9 +13,9 @@ export const experience:Entry[]=[
 ]
 export const education:Entry[]=[
  {dates:'In progress',title:'PGP in Forward Deployed Engineering',place:'FDE Academy, with IIT Madras'},
- {dates:'Completed',title:'M.Tech. in Artificial Intelligence and Data Science',place:'Indian Institute of Information Technology Kottayam'},
+ {dates:'2024 – 2026',title:'M.Tech. in Artificial Intelligence and Data Science',place:'Indian Institute of Information Technology Kottayam'},
  {dates:'2023',title:'Masters in Big Data Engineering',place:'TrendyTech, certification'},
- {dates:'2018',title:'B.Tech. in Information Technology',place:'Sri Manakula Vinayagar Engineering College, Puducherry',note:'University rank holder.'}
+ {dates:'2014 – 2018',title:'B.Tech. in Information Technology',place:'Sri Manakula Vinayagar Engineering College, Puducherry',note:'University rank holder.'}
 ]
 /** Shown as "Tech skills". */
 export const tools:string[]=['SQL (Presto)','Python','Pandas','NumPy','Tableau','Looker Studio','Excel','Hive','Spark SQL','Apache Airflow','Amazon S3','Amazon Athena','Amazon Redshift','A/B testing','Funnel analysis','Product analytics']
