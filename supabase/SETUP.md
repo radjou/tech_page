@@ -7,6 +7,7 @@ Until the two Supabase values below are set, the live site shows no sign-in link
 | Visit counts | Daily totals per page for everyone. No cookie, account, IP address or browser details are stored. |
 | Google sign-in | Optional. Supabase keeps the account's name, email and picture. |
 | Signed-in analytics | Optional and off by default. Records page visits of people who tick the box. |
+| Lesson progress | Saves the lessons a signed-in visitor marks as finished, so they appear on their other devices. |
 | Let's Connect form | Stores each message, then emails the owner through Resend. Works without signing in. |
 | /insights/ | The owner's private page: accounts, visits, top pages and messages. |
 
@@ -21,7 +22,7 @@ Until the two Supabase values below are set, the live site shows no sign-in link
 2. In the Google Cloud Console, create a project, open Google Auth Platform, and set the audience to External. Use only the `openid`, `email` and `profile` scopes. Set the privacy policy link to https://radjou.in/privacy/.
 3. Create an OAuth client of type Web application. Add `https://radjou.in` as an authorized JavaScript origin and the Supabase callback URL as an authorized redirect URI.
 4. Paste the client ID and client secret into the Google provider page in Supabase and enable it.
-5. Publish the app in Google Auth Platform → Audience. While it is in testing, only listed test users can sign in.
+5. Publish the app in Google Auth Platform → Audience. If the button is disabled, fill in the home page, privacy policy, authorized domain and developer contact on the Branding page first.
 6. In Supabase, open Authentication → URL Configuration. Set the Site URL to `https://radjou.in` and add `https://radjou.in/auth/callback/` to the redirect URLs.
 
 Google's sign-in screen shows the Supabase project address instead of radjou.in, unless the project has a paid custom domain.
@@ -70,4 +71,4 @@ Open https://radjou.in/insights/. The database refuses the report to every other
 - The free plan has no automatic backups.
 - GitHub Pages serves public files. Sign-in cannot hide published lessons.
 
-To delete a person's data, remove their account in Authentication → Users, which also deletes their analytics, and delete their rows in `contact_messages`.
+To delete a person's data, remove their account in Authentication → Users, which also deletes their analytics and lesson progress, and delete their rows in `contact_messages`.

@@ -205,4 +205,37 @@ revoke all on function public.owner_report() from public, anon;
 grant execute on function public.record_visit(text,boolean) to anon, authenticated;
 grant execute on function public.send_contact_message(text,text,text,text,text) to anon, authenticated;
 grant execute on function public.owner_report() to authenticated;
+
+-- Finished lessons of signed-in visitors, so progress follows them between devices.
+create table if not exists public.lesson_progress (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  lesson text not null check (lesson ~ '^[a-z0-9-]{1,80}:[a-z0-9-]{1,80}$'),
+  done boolean not null,
+  updated_at timestamptz not null default now(),
+  primary key (user_id, lesson)
+);
+alter table public.lesson_progress enable row level security;
+revoke all on public.lesson_progress from public, anon, authenticated;
+grant all on public.lesson_progress to service_role;
+
+-- Saves the caller's changes, such as {"rag:0": true}, and returns every lesson they have finished.
+create or replace function public.sync_lesson_progress(p_changes jsonb default '{}')
+returns text[] language plpgsql security definer set search_path = ''
+as $$
+declare uid uuid := auth.uid();
+begin
+  if uid is null then raise exception 'Authentication required'; end if;
+  if p_changes is null or jsonb_typeof(p_changes)<>'object' then raise exception 'Invalid progress'; end if;
+  if exists(select 1 from jsonb_each(p_changes) c
+    where jsonb_typeof(c.value)<>'boolean' or c.key !~ '^[a-z0-9-]{1,80}:[a-z0-9-]{1,80}$')
+  then raise exception 'Invalid progress'; end if;
+  insert into public.lesson_progress as l(user_id,lesson,done)
+    select uid,c.key,c.value::boolean from jsonb_each(p_changes) c
+    on conflict(user_id,lesson) do update set done=excluded.done,updated_at=now() where l.done<>excluded.done;
+  if (select count(*) from public.lesson_progress where user_id=uid)>2000 then raise exception 'Too many lessons'; end if;
+  return array(select lesson from public.lesson_progress where user_id=uid and done order by updated_at,lesson);
+end;
+$$;
+revoke all on function public.sync_lesson_progress(jsonb) from public, anon;
+grant execute on function public.sync_lesson_progress(jsonb) to authenticated;
 commit;
