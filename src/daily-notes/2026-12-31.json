@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-31",
+  "topic": "Prompting case study",
+  "title": "Why does a long chat with AI go wrong?",
+  "summary": "AI models did worse when the same details arrived bit by bit instead of all in one message.",
+  "body": "What is the problem? Say you ask an AI to plan a trip. You give your budget in one message, your dates in the next, and \"no flights\" later. The plan keeps getting worse, even though you told it everything.\n\nWhat was tested? In 2025, researchers gave 15 AI models the same tasks in two ways. One way put every detail in a single message. The other gave one detail per message. Another AI played the user.\n\nWhat went wrong? With everything in one message, the models scored 90 out of 100 on average. With one detail at a time, they scored 65. They often answered too early, guessed the missing details, and then leaned on their own wrong answers.\n\nWhat is the fix? When a chat goes wrong, ask the AI to list everything you have told it so far. Check the list, then paste it into a new chat.\n\nWhy care? Correcting a confused chat again and again may not rescue it. A fresh start might. Newer models may do better, so try both ways with yours.",
+  "sources": [
+    {
+      "title": "The 15-model test · Laban et al.",
+      "url": "https://arxiv.org/abs/2505.06120"
+    }
+  ]
+}
