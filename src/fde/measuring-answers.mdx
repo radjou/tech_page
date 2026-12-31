@@ -1,0 +1,60 @@
+import {MeasuringAnswersPicture} from '../pictures/MeasuringAnswers'
+
+**Measuring the answer means checking what the model wrote against the pages it was given.** A good editor does this with a news story: underline every fact, then ask, "Where did you get this?"
+
+<MeasuringAnswersPicture/>
+
+## The idea
+
+The search can bring the right page, and the answer can still be wrong. The model may add something, leave something out or miss the point. One overall score can't tell you which. So ask four separate questions:
+
+* **Faithfulness:** is every claim supported by the pages? This catches made-up facts.
+* **Relevance:** does it answer what was asked?
+* **Completeness:** is anything important missing?
+* **Citations:** does each source really say what the answer claims?
+
+An answer can pass one check and fail another. "Page 18 covers taxis" is faithful, but it doesn't help anyone.
+
+## Worked example
+
+Page 18 of a made-up policy says:
+
+> Taxis are allowed from 10 pm to 6 am. The limit is ₹800 a trip. Keep the receipt.
+
+To measure faithfulness, split the answer into single claims and look for each one on the page.
+
+<div className="table-wrap"><table><thead><tr><th>Claim in the answer</th><th>On the page?</th></tr></thead><tbody><tr><td>Taxis are allowed from 10 pm to 6 am</td><td>Yes</td></tr><tr><td>The limit is ₹800 a trip</td><td>Yes</td></tr><tr><td>Keep the receipt</td><td>Yes</td></tr><tr><td>Book through the travel desk</td><td>No</td></tr></tbody></table></div>
+
+Three of the four claims are supported, so faithfulness is 3 ÷ 4, or **75%**. The last claim sounds sensible, which is why a quick read would miss it.
+
+## Who does the checking?
+
+People give the most trusted answer, but they are slow. So teams often use an **LLM as a judge**: a second model gets the page, the answer and a clear question, such as "Is this claim supported?"
+
+A judge makes mistakes too. Research found that judges can prefer longer answers, the first answer they see, or their own writing. Have a person mark some answers as well, and compare. If they often disagree, fix the judge's instructions before you trust its scores.
+
+## In a client project
+
+* **Set the bar by risk.** One invented claim in a medical or legal answer may be too many. In an internal search tool, it may be acceptable.
+* **Read how your tool counts.** Two popular tools both report "faithfulness". Ragas counts a claim only if the page supports it. DeepEval's standard method counts it unless the page contradicts it. The travel desk claim fails the first and can pass the second.
+* **Keep the failed claims, not just the score.** They show you what to fix.
+
+## Common mistake
+
+Teams treat faithful as correct. Faithfulness only compares the answer with the page. If the page is out of date, a perfectly faithful answer is still wrong.
+
+## Check yourself
+
+<details>
+<summary>An answer scores 100% on faithfulness, but the user says it's no use. How can both be true?</summary>
+
+Everything in it came from the page, but it may not answer the question, or it may leave out the part the user needed. Check relevance and completeness, and check that the page itself is the right one.
+
+</details>
+
+## Sources
+
+* [Ragas: faithfulness](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/) and [answer relevance](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/answer_relevance/)
+* [DeepEval: faithfulness](https://deepeval.com/docs/metrics-faithfulness), checked on 31 December 2026
+* [Zheng and others: Judging LLM-as-a-Judge](https://arxiv.org/abs/2306.05685), on what judges get wrong
+* [Gao and others: Enabling Large Language Models to Generate Text with Citations](https://arxiv.org/abs/2305.14627), on measuring citations

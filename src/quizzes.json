@@ -416,5 +416,101 @@
    "answer": 0,
    "why": "Square them to get 1 and 9, then take the average: 10 ÷ 2 = 5."
   }
+ ],
+ "rag-test-set": [
+  {
+   "question": "Besides the question and the right answer, what should each test record?",
+   "options": [
+    "The model's name",
+    "The time of day",
+    "The right page or passage"
+   ],
+   "answer": 2,
+   "why": "With the page, you can test the search as well as the answer."
+  },
+  {
+   "question": "Why include questions the documents can't answer?",
+   "options": [
+    "To see if the system admits it can't find it",
+    "To make the score lower",
+    "To make the test set longer"
+   ],
+   "answer": 0,
+   "why": "The right reply is “I can't find that”, and models often fail to give it."
+  },
+  {
+   "question": "What's the risk when a model drafts all your test questions?",
+   "options": [
+    "They are always wrong",
+    "They tend to copy the page's own words",
+    "They can't be reused"
+   ],
+   "answer": 1,
+   "why": "Matching words make the search look better than it is."
+  }
+ ],
+ "measuring-answers": [
+  {
+   "question": "An answer makes 5 claims, and the page supports 4. What is its faithfulness?",
+   "options": [
+    "80%",
+    "100%",
+    "20%"
+   ],
+   "answer": 0,
+   "why": "It is the supported claims divided by all claims: 4 ÷ 5."
+  },
+  {
+   "question": "The page is out of date, and the answer matches it exactly. What is true?",
+   "options": [
+    "It is neither faithful nor correct",
+    "It is correct but not faithful",
+    "It is faithful but wrong"
+   ],
+   "answer": 2,
+   "why": "Faithfulness only compares the answer with the page."
+  },
+  {
+   "question": "You use a second model as a judge. What else do you need?",
+   "options": [
+    "A longer answer",
+    "A person who checks some of its marks",
+    "Nothing, judges don't make mistakes"
+   ],
+   "answer": 1,
+   "why": "Judges have their own habits, such as preferring longer answers."
+  }
+ ],
+ "fixing-rag-failures": [
+  {
+   "question": "An answer is wrong. What do you check first?",
+   "options": [
+    "Whether the prompt is clear",
+    "Whether the right page is in the system",
+    "Whether a bigger model helps"
+   ],
+   "answer": 1,
+   "why": "Follow the steps in order. If the page was never loaded, nothing later can help."
+  },
+  {
+   "question": "You fixed five failed questions. What do you run now?",
+   "options": [
+    "Only those five",
+    "Five new ones",
+    "Every question in the test set"
+   ],
+   "answer": 2,
+   "why": "A fix can break a question that used to pass."
+  },
+  {
+   "question": "Why change one thing at a time?",
+   "options": [
+    "So you know which change helped",
+    "So the system runs faster",
+    "So the test set stays small"
+   ],
+   "answer": 0,
+   "why": "If you change two things together, you can't tell which one made the difference."
+  }
  ]
 }
