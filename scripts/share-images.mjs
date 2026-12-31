@@ -4,7 +4,8 @@ import {Resvg} from '@resvg/resvg-js'
 import wawoff from 'wawoff2'
 await mkdir('.vite/fonts',{recursive:true})
 const font=async name=>{const to='.vite/fonts/'+name+'.ttf';await writeFile(to,Buffer.from(await wawoff.decompress(await readFile('node_modules/@fontsource/lexend/files/'+name+'.woff2'))));return to}
-const fontFiles=[await font('lexend-latin-500-normal'),await font('lexend-latin-700-normal')]
+// The second pair holds more signs, such as the rupee sign.
+const fontFiles=await Promise.all(['latin-500','latin-700','latin-ext-500','latin-ext-700'].map(f=>font('lexend-'+f+'-normal')))
 const inline=async(file,type)=>'data:'+type+';base64,'+(await readFile(file)).toString('base64')
 const mascot=await inline('artwork/share-mascot.png','image/png')
 const ink='#14161f'
@@ -14,7 +15,7 @@ const text=(x,y,size,weight,fill,s)=>`<text x="${x}" y="${y}" font-family="Lexen
 const widthOf=(s,size)=>draw(`<svg xmlns="http://www.w3.org/2000/svg" width="4000" height="200">${text(0,120,size,700,ink,s)}</svg>`).getBBox()?.width??0
 /** The largest size at which the title fits the box, with its line breaks. */
 function fit(title,width,maxLines,sizes){
- if(/[^\u0020-\u00ff\u2013-\u2026]/.test(title))throw new Error('The link preview font may lack a sign in "'+title+'". Add a plain version to plainTitles in scripts/generate-pages.mjs.')
+ if(/[^\u0020-\u00ff\u2013-\u2026\u20b9]/.test(title))throw new Error('The link preview font may lack a sign in "'+title+'". Add a plain version to plainTitles in scripts/generate-pages.mjs.')
  for(const size of sizes){
   const lines=['']
   for(const word of title.split(' ')){
