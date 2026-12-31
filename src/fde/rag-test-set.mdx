@@ -1,0 +1,56 @@
+import {TestSetPicture} from '../pictures/TestSet'
+
+**A RAG test set is a list of questions with known right answers, used to check your system again and again.** It's like an exam paper with an answer key. Without the key, you can only say that an answer "looks good".
+
+<TestSetPicture/>
+
+## The idea
+
+Most teams test by typing a few questions and reading the replies. That misses problems, and you can't compare this week with last week. A test set gives everyone the same exam each time.
+
+Each test has three parts:
+
+* **The question**, written the way a real person would ask it.
+* **The right answer**, agreed with someone who knows the subject.
+* **The right page or passage**, so you can test the search as well as the answer.
+
+## Four kinds of question
+
+* **Everyday.** The questions people ask most. These should be the largest group.
+* **Needs two places.** The answer has to be joined from two pages.
+* **Awkward wording.** Typos, slang, short forms, or a question with two meanings.
+* **No answer in the documents.** The right reply is "I can't find that". A 2023 study of six models found that they often failed to refuse when the documents didn't hold the answer.
+
+## Worked example
+
+Four tests for a made-up travel policy:
+
+<div className="table-wrap"><table><thead><tr><th>Question</th><th>Right answer</th><th>Page</th></tr></thead><tbody><tr><td>Can I take a taxi at night?</td><td>Yes, from 10 pm to 6 am</td><td>18</td></tr><tr><td>Is the hotel limit higher in Pune or Delhi?</td><td>Delhi: ₹6,000. Pune is ₹4,000</td><td>7 and 9</td></tr><tr><td>cab aftr 10 ok??</td><td>Yes, until 6 am</td><td>18</td></tr><tr><td>Can I bring my dog to work?</td><td>The policy doesn't say</td><td>none</td></tr></tbody></table></div>
+
+The first and third tests need the same page. If the first passes and the third fails, the search has trouble with everyday wording, not with the policy.
+
+## In a client project
+
+* **Collect before you invent.** Look at support tickets, old emails and search logs. They show what people really ask.
+* **Let a model draft, and a person check.** A model can write questions from your pages quickly. But it tends to copy the page's own words, which makes the search look better than it is.
+* **Keep some questions aside.** Don't look at them while you tune the system. They tell you if it works on questions it wasn't tuned for.
+* **Add every real failure.** The set should keep growing after launch.
+
+## Common mistake
+
+Teams write only questions the documents can answer. The score looks great, and then a customer asks about something that isn't covered, and the system makes up a reply. Include questions with no answer from the first day.
+
+## Check yourself
+
+<details>
+<summary>A client asks how you'll prove the system works. What do you ask them for first?</summary>
+
+Ask for real questions from real users, and for a person who can confirm the right answers and pages. Agree on the pass mark with them before you build, so nobody argues about it later.
+
+</details>
+
+## Sources
+
+* [Chen and others: Benchmarking Large Language Models in Retrieval-Augmented Generation](https://arxiv.org/abs/2309.01431), on noise, missing answers and joining facts
+* [Anthropic: define success and build evaluations](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests), on matching real use and including edge cases
+* [Barnett and others: Seven Failure Points When Engineering a RAG System](https://arxiv.org/abs/2401.05856), on testing that continues once people use the system

@@ -1,0 +1,51 @@
+import {FailurePilesPicture} from '../pictures/FailurePiles'
+
+**Fixing a RAG system starts with finding which step failed.** When a parcel doesn't arrive, you don't replace the whole postal service. You track it, and see where it got stuck.
+
+<FailurePilesPicture/>
+
+## The idea
+
+A wrong answer looks the same whatever caused it. So take each failed test question and follow it through the system, asking four things in order. Stop at the first "no".
+
+1. **Is the right page in the system?** If not, it was never loaded, or it was read badly.
+2. **Did the search find it?** If not, look at how it was cut, or at the search itself.
+3. **Did it reach the model?** It may have been found in place 12 when only the top 5 are sent.
+4. **Did the model use it properly?** If not, look at the instructions, the noise around the page, or the model.
+
+The order matters. There's no point in rewriting the prompt if the page never arrived.
+
+## Worked example
+
+A test set has 40 questions, and 12 fail. That's 28 right, or 70%. The numbers are made up to show the method.
+
+<div className="table-wrap"><table><thead><tr><th>Where it broke</th><th>Failures</th><th>What to try</th></tr></thead><tbody><tr><td>Page missing</td><td>2</td><td>Load it, or fix how it is read</td></tr><tr><td>Not found</td><td>5</td><td>Better chunks, hybrid search, query rewriting</td></tr><tr><td>Too low</td><td>3</td><td>Reranking, or send a few more chunks</td></tr><tr><td>Misused by the model</td><td>2</td><td>Clearer instructions, less noise</td></tr></tbody></table></div>
+
+"Not found" is the biggest pile, so start there. The team adds hybrid search, changes nothing else, and runs all 40 questions again. The five are fixed, but one question that used to pass now fails. The score is 32 out of 40, or **80%**.
+
+That new failure is why you run every question, and not only the ones you were fixing.
+
+## In a client project
+
+* **Save every step.** For each question, keep the rewritten question, the chunks with their places, the final prompt and the answer. Without them, you can only guess.
+* **Write down the starting score.** This is the **baseline**. Every change is compared with it.
+* **Change one thing at a time.** If you change the chunks and the prompt together, you won't know which one helped.
+* **Watch the time and cost too.** A change that adds two points and doubles the wait may not be worth it.
+
+## Common mistake
+
+Teams start with the prompt because it's the easiest thing to change. They add "be accurate" and "don't make things up", and nothing improves, because the right page never reached the model.
+
+## Check yourself
+
+<details>
+<summary>A user reports one wrong answer. What are your first three steps?</summary>
+
+Look up the saved steps for that question. Find the first step that went wrong, starting with whether the page is in the system. Then add the question to the test set, so you can prove the fix works and notice if the problem returns.
+
+</details>
+
+## Sources
+
+* [Barnett and others: Seven Failure Points When Engineering a RAG System](https://arxiv.org/abs/2401.05856), from three real projects. The four questions above are our own shorter version
+* [Ragas: the paper on evaluating RAG](https://arxiv.org/abs/2309.15217), on judging the search and the answer separately
