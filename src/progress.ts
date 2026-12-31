@@ -17,6 +17,8 @@ function readList(){const v=read(LIST);return Array.isArray(v)?[...new Set(v.fil
 function readPending():Changes{const v=read(PENDING);return v&&typeof v==='object'?Object.fromEntries(Object.entries(v).filter(([id,on])=>valid(id)&&typeof on==='boolean')):{}}
 const apply=(list:string[],changes:Changes)=>[...list.filter(id=>changes[id]===undefined),...Object.keys(changes).filter(id=>changes[id])]
 
+/** What the prewritten pages show, before this browser's list is read. */
+const nothingYet:Snapshot={done:[],status:'browser'}
 let snapshot:Snapshot={done:readList(),status:'browser'}
 const listeners=new Set<()=>void>()
 function publish(next:Partial<Snapshot>){snapshot={...snapshot,...next};listeners.forEach(l=>l())}
@@ -72,5 +74,5 @@ export function toggleLesson(id:string){
   if(user)void sync()
 }
 export function useProgress(){
-  return useSyncExternalStore(l=>{listeners.add(l);return()=>{listeners.delete(l)}},()=>snapshot)
+  return useSyncExternalStore(l=>{listeners.add(l);return()=>{listeners.delete(l)}},()=>snapshot,()=>nothingYet)
 }
