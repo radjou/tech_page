@@ -1,0 +1,63 @@
+import {PreparingPicture} from '../pictures/Preparing'
+
+**Preparing documents means turning messy files into clean text with labels, before anything is cut or searched.** A cook washes and trims the vegetables first. Nobody fixes that after the soup is made.
+
+<PreparingPicture/>
+
+## The idea
+
+People see a page with a title, columns and a table. A program often sees only pieces of text and where to print them. A PDF usually doesn't say which words are the heading, which are the page number, or which belong in the same table row. If you skip the cleaning, that mess goes into your chunks.
+
+The work has four steps:
+
+1. **Read.** Get the text out of each file. If a page is a scan, it's only a picture, so it needs **OCR**, which turns pictures of words into text.
+2. **Clean.** Remove what repeats on every page, such as headers, footers and page numbers. Join sentences that were split by a page break.
+3. **Remove copies.** The same policy may sit in three folders. Keep one copy, and only the current version.
+4. **Label.** Save the file name, page, section and date with the text. Later, these let you show sources and filter results.
+
+## Worked example
+
+For this lesson we made a two-page PDF and read it with pypdf, a common Python tool. This is what came out:
+
+> Travel policy - Confidential<br/>
+> Page 18<br/>
+> Taxis<br/>
+> Employees working late may take a taxi<br/>
+> home. Taxis are allowed from<br/>
+> Travel policy - Confidential<br/>
+> Page 19<br/>
+> 10 pm to 6 am. Keep the receipt.
+
+The rule is broken in the middle. If each page becomes its own chunk, no single chunk holds the whole rule. After cleaning:
+
+> **Taxis.** Employees working late may take a taxi home. Taxis are allowed from 10 pm to 6 am. Keep the receipt.<br/>
+> Label: travel policy, pages 18 to 19
+
+## Finding copies
+
+Two files with exactly the same text are easy to find. Near copies are harder, such as last year's version with one number changed. A common method compares short runs of words from each file, and flags pairs that share nearly all of them. Have someone confirm which one is current before you remove anything.
+
+## In a client project
+
+* **Look at the files before you choose a tool.** Open ten of each kind. Scans, two-column pages and tables each need different handling.
+* **Keep tables whole.** A price without its column name means nothing.
+* **Count what went in.** If 500 files were sent and 480 were read, find out what happened to the other 20.
+
+## Common mistake
+
+Teams load the whole shared drive because it's quick. Old versions, drafts and duplicates go in too, and the assistant quotes a rule that ended two years ago. Choose the files with the people who own them.
+
+## Check yourself
+
+<details>
+<summary>A client gives you 5,000 PDFs. What do you do on the first day?</summary>
+
+Take a sample of each kind and read the text that comes out. Check for scans, broken tables, repeated headers and old versions. Then agree with the client which files count, before you load all of them.
+
+</details>
+
+## Sources
+
+* [pypdf: extract text](https://pypdf.readthedocs.io/en/6.18.0/user/extract-text.html), on why PDFs are hard to read, and when OCR is needed
+* [Unstructured: document elements](https://docs.unstructured.io/concepts/document-elements.md), for titles, tables, headers and the labels to keep
+* [Manning, Raghavan and Schütze: near-duplicates](https://nlp.stanford.edu/IR-book/html/htmledition/near-duplicates-and-shingling-1.html), on comparing short runs of words
