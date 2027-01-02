@@ -1,0 +1,13 @@
+{
+  "date": "2027-01-02",
+  "topic": "Security case study",
+  "title": "Did the AI invent that package?",
+  "summary": "AI models that write code sometimes tell you to install software that does not exist.",
+  "body": "What is a package? When programmers need a common feature, such as reading a PDF, they often download code that someone shared online. That is a package, and you install it by its name.\n\nWhat was tested? In a 2024 study, researchers had 16 AI models write 576,000 pieces of code. Then they checked whether the packages in that code really exist.\n\nWhat went wrong? The models named packages 2.23 million times, and about 1 in 5 names was made up. The team then repeated 500 requests that had led to fake names, ten times each. Of the fake names, 43 in 100 came back every time.\n\nWhy care? An attacker could publish harmful code under a fake name that AI keeps suggesting. Anyone who installs it gets the harmful code. The study warned of this risk but did not try it.\n\nWhat can you do? Before you install a package an AI suggests, look it up. Check who made it and whether others use it, because existing is not proof that it is safe. Newer models may do better.",
+  "sources": [
+    {
+      "title": "The 16-model test · Spracklen et al.",
+      "url": "https://arxiv.org/abs/2406.10279"
+    }
+  ]
+}
