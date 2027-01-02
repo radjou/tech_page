@@ -14,6 +14,9 @@ import {Results} from './MeasuringRetrieval'
 import {OneTest} from './TestSet'
 import {Claims} from './MeasuringAnswers'
 import {Piles} from './FailurePiles'
+import {Lane} from './Grounded'
+import {MessyToClean} from './Preparing'
+import {Arrows} from './Similarity'
 // Card pictures. Each is 800 by 400 and reuses the lesson's own drawing where there is one.
 const slab=(y:number,fill:string,side:string,label:string)=><g key={label} stroke={ink} strokeWidth="3" strokeLinejoin="round"><path d={`M70 ${y+44}v26l190 44l190 -44v-26l-190 44z`} fill={side}/><path d={`M70 ${y+44}L260 ${y}L450 ${y+44}L260 ${y+88}Z`} fill={fill}/><path d={`M450 ${y+57}h54`} fill="none"/><rect x="504" y={y+28} width="236" height="58" rx="12" fill={fill}/><g stroke="none"><Text x={622} y={y+68} size={31} bold>{label}</Text></g></g>
 const bars=(x:number,title:string,values:number[])=><g><Box x={x} y={40} w={320} h={320} fill={colour.paper}/><Text x={x+160} y={88} size={31} bold>{title}</Text>{values.map((v,i)=><g key={i}><rect x={x+40+i*84} y={312-v*1.7} width="72" height={Math.max(v*1.7,3)} fill={i===2?colour.yellow:colour.sky} stroke={ink} strokeWidth="3"/><Text x={x+76+i*84} y={300-v*1.7} size={25} bold>{v}%</Text></g>)}<path d={`M${x+28} 312h264`} stroke={ink} strokeWidth="4"/></g>
@@ -21,6 +24,9 @@ const covers:Record<string,[string,ReactNode]>={
  'transformer':['#5cc8ff',<Attention y={22}/>],
  'chunking':['#93a4ff',<CutPage/>],
  'hybrid-search':['#ffc83d',<TwoLists/>],
+ 'grounded-answers':['#93a4ff',<Lane y={108} found/>],
+ 'preparing-documents':['#93a4ff',<MessyToClean y={14}/>],
+ 'similarity-scores':['#ffc83d',<g><rect x="56" y="-20" width="688" height="440" fill="#fff6d8"/><g transform="translate(40 14) scale(.9)"><Arrows o={[98,402]}/></g></g>],
  'rag-test-set':['#c6e84f',<OneTest y={100}/>],
  'measuring-answers':['#c6e84f',<Claims y={68} rows={3}/>],
  'fixing-rag-failures':['#c6e84f',<Piles base={350} h={50}/>],

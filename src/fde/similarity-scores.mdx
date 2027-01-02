@@ -1,0 +1,53 @@
+import {SimilarityPicture} from '../pictures/Similarity'
+
+**A similarity score tells you how close two embeddings are. There are three common ways to measure it: cosine, distance and dot product.** Think of two people on a map. You can ask if they're walking in the same direction, or how many steps apart they are. Those are different questions.
+
+<SimilarityPicture/>
+
+## The idea
+
+An embedding is a list of numbers, so you can draw it as an arrow. An arrow has a direction and a length. Each measure looks at them differently:
+
+* **Cosine similarity** looks only at direction. The same direction scores 1, however long the arrows are. Higher is closer.
+* **Euclidean distance** measures the gap between the two tips. Here, lower is closer.
+* **Dot product** uses direction and length together. Higher is closer, and a long arrow gets extra points.
+
+In many models, direction carries the meaning. Length can reflect something else, such as how often an item appeared in training.
+
+## Worked example
+
+Real embeddings have hundreds of numbers or more. These have two, so you can draw them. The question is (3, 4).
+
+<div className="table-wrap"><table><thead><tr><th>Text</th><th>Vector</th><th>Cosine</th><th>Distance</th><th>Dot</th></tr></thead><tbody><tr><td>Taxi rule</td><td>(6, 8)</td><td><strong>1.00</strong></td><td>5.00</td><td>50</td></tr><tr><td>Airport taxis</td><td>(4, 3)</td><td>0.96</td><td><strong>1.41</strong></td><td>24</td></tr><tr><td>Travel news</td><td>(12, 5)</td><td>0.86</td><td>9.06</td><td><strong>56</strong></td></tr></tbody></table></div>
+
+Same vectors, three different winners. The dot product for "Taxi rule" is 3 × 6 + 4 × 8 = 50. Travel news gets 56 mostly because its arrow is long.
+
+## Making them agree
+
+Shrink or stretch every arrow to length 1. This is called **normalizing**. Now only direction is left, and all three measures put the texts in the same order: Taxi rule, Airport taxis, Travel news.
+
+Many embedding models already return arrows of length 1. Then the choice doesn't change the order, and the dot product is usually the quickest to compute.
+
+## In a client project
+
+* **Use the measure the model was made for.** The model's own page normally says which one.
+* **Check the setting in the database.** The model and the search index must use the same measure.
+* **Don't copy a cut-off from a blog.** "Keep everything above 0.8" may suit one model and fail on another. Find your own with test questions.
+
+## Common mistake
+
+Teams read 0.82 as "82% correct". It isn't a percentage, and it doesn't say the text answers the question. It only helps you compare texts that were scored by the same model.
+
+## Check yourself
+
+<details>
+<summary>After a move to a new database, the results got worse, but the embeddings are the same. What do you check?</summary>
+
+Check which measure the new database uses. If the vectors aren't length 1 and it changed from cosine to dot product, the order changes. Also check that it sorts the right way, because a lower distance is better and a higher cosine is better.
+
+</details>
+
+## Sources
+
+* [Google: measuring similarity from embeddings](https://developers.google.com/machine-learning/clustering/dnn-clustering/supervised-similarity?hl=en), for the three measures, the effect of length, and why they agree at length 1
+* [pgvector documentation](https://github.com/pgvector/pgvector), for the measures a database offers and its advice on vectors of length 1

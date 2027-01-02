@@ -512,5 +512,101 @@
    "answer": 0,
    "why": "If you change two things together, you can't tell which one made the difference."
   }
+ ],
+ "preparing-documents": [
+  {
+   "question": "Why remove headers and page numbers?",
+   "options": [
+    "They repeat and can split a sentence in two",
+    "They use too much colour",
+    "They are always wrong"
+   ],
+   "answer": 0,
+   "why": "In the example, they landed in the middle of the taxi rule."
+  },
+  {
+   "question": "A PDF is a scan. What does it need first?",
+   "options": [
+    "A bigger model",
+    "Smaller chunks",
+    "OCR"
+   ],
+   "answer": 2,
+   "why": "A scan is only a picture, and OCR turns pictures of words into text."
+  },
+  {
+   "question": "Two files are nearly the same. What do you do?",
+   "options": [
+    "Keep both, to be safe",
+    "Have someone confirm which one is current",
+    "Delete the older file name"
+   ],
+   "answer": 1,
+   "why": "Near copies are often old versions, so check before you remove one."
+  }
+ ],
+ "similarity-scores": [
+  {
+   "question": "Which measure looks only at direction?",
+   "options": [
+    "Dot product",
+    "Cosine similarity",
+    "Euclidean distance"
+   ],
+   "answer": 1,
+   "why": "The same direction scores 1, however long the arrows are."
+  },
+  {
+   "question": "All your vectors have length 1. Which measure gives the best order?",
+   "options": [
+    "Only cosine",
+    "Only distance",
+    "They all give the same order"
+   ],
+   "answer": 2,
+   "why": "With equal lengths, only direction is left."
+  },
+  {
+   "question": "A text scores 0.82. What does that tell you?",
+   "options": [
+    "How it compares with others scored by the same model",
+    "That it is 82% correct",
+    "That it answers the question"
+   ],
+   "answer": 0,
+   "why": "A similarity score isn't a percentage or a promise."
+  }
+ ],
+ "grounded-answers": [
+  {
+   "question": "The pages don't contain the answer. What should the assistant do?",
+   "options": [
+    "Answer from memory",
+    "Say it can't find it",
+    "Give the closest page"
+   ],
+   "answer": 1,
+   "why": "Without this way out, the model tends to fill the gap with a guess."
+  },
+  {
+   "question": "How can code catch an invented quote?",
+   "options": [
+    "Look for the exact words on the page",
+    "Ask the model if it is sure",
+    "Count the words in the answer"
+   ],
+   "answer": 0,
+   "why": "If the words aren't on the page, the quote is made up."
+  },
+  {
+   "question": "An answer shows a source number. What is still possible?",
+   "options": [
+    "The page has no text",
+    "Nothing, it is proven",
+    "The page says something else"
+   ],
+   "answer": 2,
+   "why": "A number can point to a real page that doesn't support the sentence."
+  }
  ]
 }

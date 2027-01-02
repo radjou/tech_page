@@ -1,0 +1,57 @@
+import {Code} from '../Code'
+import {GroundedPicture} from '../pictures/Grounded'
+
+**A grounded answer uses only the pages it was given, and shows where each fact came from. If the pages don't have the answer, it says so.** It's like a careful witness: "I saw this, here is the photo", or "I didn't see that".
+
+<GroundedPicture/>
+
+## The idea
+
+A language model has read a huge amount of text, so it can always write something that sounds right. In a company tool, "sounds right" isn't enough. People need to check it.
+
+Grounding has three rules:
+
+* **Use only the pages.** Tell the model to answer from the chunks you send, and not from what it remembers.
+* **Show the source.** Put a number on each chunk, and ask for that number after each fact.
+* **Allow "I can't find that".** If you don't give the model this way out, it tends to fill the gap with a guess.
+
+None of this makes errors impossible. It makes them fewer, and easier to catch.
+
+## Worked example
+
+The instruction to the model can be short:
+
+> Answer only from the numbered sources. After each fact, give its number, like [1]. If the sources don't contain the answer, say "I can't find that in the policy" and stop.
+
+<div className="table-wrap"><table><thead><tr><th>Question</th><th>What the search found</th><th>Grounded answer</th></tr></thead><tbody><tr><td>Can I take a taxi at night?</td><td>[1] Taxis are allowed from 10 pm to 6 am.</td><td>Yes, from 10 pm to 6 am [1]</td></tr><tr><td>Can I bring my dog to work?</td><td>Nothing about pets</td><td>I can't find that in the policy</td></tr></tbody></table></div>
+
+You can also ask the model to copy the exact words it used. Then a few lines of code can check that those words are really on the page:
+
+<Code code={"import re\n\npage = \"Taxis are allowed from 10 pm to 6 am. The limit is ₹800 a trip.\"\n\ndef on_page(quote):\n    tidy = lambda s: re.sub(r\"\\s+\", \" \", s).strip().lower()\n    return tidy(quote) in tidy(page)\n\nprint(on_page(\"allowed from 10 pm to 6 am\"))  # True\nprint(on_page(\"the limit is ₹1,500\"))         # False"}/>
+
+This catches invented quotes without a second model. Some providers can do this step for you. Claude's citations feature, for example, takes the quoted text directly from your document, so the quote can't be made up.
+
+## In a client project
+
+* **Let people open the source.** A link to page 18 is worth more than the words "travel policy".
+* **Make "I can't find that" useful.** Add who to ask, or what the tool does cover.
+* **Count the refusals.** Too many means the search is missing pages. None at all is suspicious.
+
+## Common mistake
+
+Teams see a source number and trust the sentence. The number can point to a real page that says something else. In one 2023 study, even the best models lacked full support from their sources about half the time on one set of questions. Newer models may do better, so measure your own.
+
+## Check yourself
+
+<details>
+<summary>A bank wants a policy assistant that never makes things up. What can you promise?</summary>
+
+You can't promise never. You can promise that every answer shows its source, that quotes are checked by code, that it says when it can't find something, and that you measure how often it's wrong. High-risk answers should go to a person.
+
+</details>
+
+## Sources
+
+* [Anthropic: reduce hallucinations](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations), on allowing "I don't know", using quotes and keeping to the documents
+* [Anthropic: citations](https://platform.claude.com/docs/en/build-with-claude/citations), checked on 1 January 2027
+* [Gao and others: Enabling Large Language Models to Generate Text with Citations](https://arxiv.org/abs/2305.14627), for the 2023 study
